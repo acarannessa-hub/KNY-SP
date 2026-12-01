@@ -28,6 +28,19 @@
         {% block content %}{% endblock %}
     </main>
 
+    <section class="partners" aria-labelledby="partners-heading">
+        <div class="wrap">
+            <h2 id="partners-heading">Our partners and collaborators</h2>
+            <p class="placeholder">[PLACEHOLDER: Partner organizations and groups Kaya Natin! Youth – Candelaria has worked with.]</p>
+        </div>
+        <div class="partner-marquee">
+            <ul class="partner-track">
+                {% for i in range(8) %}<li class="partner-logo"><span class="placeholder">[PARTNER LOGO {{ loop.index }}]</span></li>{% endfor %}
+                {% for i in range(8) %}<li class="partner-logo" aria-hidden="true"><span class="placeholder">[PARTNER LOGO {{ loop.index }}]</span></li>{% endfor %}
+            </ul>
+        </div>
+    </section>
+
     <footer class="site-footer">
         <div class="wrap">
             <div class="footer-grid">
@@ -41,6 +54,7 @@
                         <li><a href="{{ url_for('public_introduction') }}">About the organization</a></li>
                         <li><a href="{{ url_for('public_advocacies') }}">Thematic advocacies</a></li>
                         <li><a href="{{ url_for('public_roster') }}">Roster</a></li>
+                        <li><a href="{{ url_for('public_achievements') }}">Achievements</a></li>
                         <li><a href="{{ url_for('public_events') }}">Events &amp; announcements</a></li>
                         <li><a href="{{ url_for('public_financial_dashboard') }}">Financial transparency</a></li>
                     </ul>

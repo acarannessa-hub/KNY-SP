@@ -59,6 +59,7 @@ body.page-roster         { --line: var(--forest); --line-deep: #1f4f1d; --line-t
 body.page-advocacies     { --line: var(--leaf);   --line-deep: #3f7629; --line-tint: #ebf4e5; --line-head: #3d7a29; }
 body.page-events         { --line: var(--gold);   --line-deep: #7a6000; --line-tint: #fbf4d6; --on-line: var(--night); }
 body.page-transparency   { --line: var(--lagoon); --line-deep: #0d6f80; --line-tint: #e2f4f7; --line-head: #0e7c8f; }
+body.page-achievements   { --line: #e06aa3; --line-deep: #9c2f66; --line-tint: #fbeaf2; --line-head: #b8397a; }
 body.page-contact        { --line: var(--night);  --line-deep: #000000; --line-tint: #ecedf1; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -384,6 +385,7 @@ ul, ol { margin: 0; padding: 0; }
 [data-line="advocacies"]     { --txt: var(--txt-leaf); }
 [data-line="events"]         { --txt: var(--txt-gold); }
 [data-line="transparency"]   { --txt: var(--txt-lagoon); }
+[data-line="achievements"]   { --txt: var(--txt-pink); }
 .site-nav > a[data-line], .nav-menu > button, .nav-dropdown a[data-line], .mobile-nav a[data-line] { color: var(--txt, var(--ink)); font-weight: 800; border: 2px solid transparent; }
 .site-nav > a[data-line]:hover, .nav-menu > button:hover, .nav-dropdown a[data-line]:hover { color: var(--txt, var(--ink)); background: color-mix(in srgb, var(--txt, var(--ink)) 9%, #fff); }
 .site-nav > a[aria-current="page"], .nav-menu.is-current > button, .nav-dropdown a[aria-current="page"], .mobile-nav a[aria-current="page"] {
@@ -637,6 +639,26 @@ body.page-home .btn-ghost { background: rgba(255, 255, 255, 0.75); border-color:
     .page-head { min-height: 0; padding-bottom: 250px; }
     .page-head::after { background: linear-gradient(180deg, rgba(250, 248, 255, 0.92) 0%, rgba(250, 248, 255, 0.8) calc(100% - 300px), rgba(250, 248, 255, 0) calc(100% - 210px)); }
     .page-scene { top: auto; height: 250px; }
+}
+
+/* ---------------- achievements: award cards ---------------- */
+.award-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--s5); list-style: none; }
+.award { display: grid; align-content: start; gap: var(--s2); padding: var(--s4); background: #fff; border: 2px solid var(--rule); border-radius: 24px; }
+.award-media { aspect-ratio: 16 / 10; display: grid; place-items: center; margin-bottom: var(--s2); color: var(--line-deep); font-weight: 800; font-size: var(--t-meta); letter-spacing: 0.1em; border-radius: 16px; background: var(--line-tint) repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.6) 0 14px, transparent 14px 28px); }
+.award-year { justify-self: start; padding: 2px 12px; color: var(--on-line); font: 800 var(--t-meta)/1.4 var(--display); background: var(--line-head, var(--line)); border-radius: 999px; }
+.award-from { color: var(--line-deep); font-weight: 700; font-size: var(--t-ui); }
+
+/* ---------------- partners: logos slide past just above the footer ---------------- */
+.partners { padding: var(--s7) 0 var(--s6); overflow: hidden; background: linear-gradient(#fff, #f6f3ff); border-top: 1px solid var(--rule); }
+.partners h2 { font-size: clamp(22px, 2.4vw, 30px); }
+.partners .wrap > p { margin-top: var(--s2); }
+.partner-marquee { margin-top: var(--s5); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.partner-track { display: flex; gap: var(--s4); width: max-content; padding: 0 calc(var(--s4) / 2); list-style: none; animation: partners-slide 40s linear infinite; }
+.partner-marquee:hover .partner-track { animation-play-state: paused; }
+.partner-logo { flex: 0 0 auto; width: 200px; height: 96px; display: grid; place-items: center; padding: var(--s3); text-align: center; font-size: var(--t-meta); font-weight: 700; background: #fff; border: 2px dashed #cfc8e6; border-radius: 20px; }
+@keyframes partners-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+    .partner-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
 
 /* ---------------- responsive ---------------- */

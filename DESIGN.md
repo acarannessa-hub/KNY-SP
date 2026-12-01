@@ -38,6 +38,7 @@ colors:
   public-text-gold: "#8a6d00"
   public-text-pink: "#b8397a"
   public-display-cyan: "#1897ab"
+  public-pink: "#e06aa3"
   public-ink-2: "#4a4f5e"
   public-platform: "#ffffff"
   public-platform-2: "#f4f4f7"
@@ -303,7 +304,7 @@ Surfaces are friendly and soft: rounded corners, gentle ambient shadows, and a s
 
 The public site takes its light from the organization's logo: an iridescent pastel field (lavender, lagoon, butter, mint, pink) over a fine white grid, forward chevrons drawn in the four official colors, and chunky rounded Nunito type. The home page stands the full name, "Kaya Natin! Youth – Candelaria", over a pixel-art Candelaria countryside of hills, rice-field rows, a glowing sun and swaying coconut palms, then offers four poster-style destination banners with About first. The countryside is pixel art in the idiom of the organization's own posters, set against the smooth holographic light.
 
-Every inner page is a line in one color of the palette (violet, indigo, teal, forest, leaf, gold, lagoon, ink). That color tints the holographic page head, fills the chevron section markers, the current section tab and the primary button. Behind each page head runs a full-bleed, animated pixel-art scene of the page's subject, in a Candelaria town of houses, shops and streets, peopled by small pixel-art youth in everyday clothes. The home sky follows the visitor's clock. Containers are generously rounded (20–28px), borders are soft hairlines, and the site closes on a dark ink footer under the four-color ribbon. Professional and colorful, never cutesy: no script faces, no mascots, no glyph icons.
+Every inner page is a line in one color of the palette (violet, indigo, teal, forest, leaf, gold, lagoon, pink, ink). That color tints the holographic page head, fills the chevron section markers, the current section tab and the primary button. Behind each page head runs a full-bleed, animated pixel-art scene of the page's subject, in a Candelaria town of houses, shops and streets, peopled by small pixel-art youth in everyday clothes. The home sky follows the visitor's clock. Containers are generously rounded (20–28px), borders are soft hairlines, and the site closes on a dark ink footer under the four-color ribbon. Professional and colorful, never cutesy: no script faces, no mascots, no glyph icons.
 
 **Key Characteristics (public site):**
 - Iridescent pastel radial washes over a 40–44px white grid, on the home hero and every page head.
@@ -353,11 +354,11 @@ Deeper steps of the same hues, at 4.5:1 or better on white and on the pastels. W
 - **Text Lagoon** (public-text-lagoon): Transparency's nav label, page head fill and buttons.
 - **Text Leaf** (public-text-leaf): Advocacies' nav label, page fills and buttons.
 - **Text Gold** (public-text-gold): Events' nav label and the Events destination title.
-- **Text Pink** (public-text-pink): one of the five letter colors in "Candelaria"; used nowhere else.
+- **Text Pink** (public-text-pink): one of the five letter colors in "Candelaria", and the head color of the Achievements line (its nav label, page fills and buttons).
 - **Display Cyan** (public-display-cyan): large display type only (24px bold and up, 3:1 on the pastel sky): "Natin!" and the cyan letters of "Candelaria", so the logo's cyan stays cyan at hero size. Never body, UI or small type; those use Text Lagoon.
 
 ### Public Site: Line Colors
-Each inner page sets one line, a deep step and a pale tint: Introduction violet (deep #4f3d96, tint #efebfa), Constitution **Indigo** (public-indigo; deep #2a1d66, tint #ebe8f6), Best practices **Teal** (public-teal; deep #075665, tint #e3f2f4), Roster **Forest** (public-forest; deep #1f4f1d, tint #e6f0e4), Advocacies leaf (deep #3f7629, tint #ebf4e5), Events gold (deep #7a6000, tint #fbf4d6), Transparency lagoon (deep #0d6f80, tint #e2f4f7), Contact **Night** ink (tint #ecedf1). Indigo also serves as the hover for the home primary button and the About banner.
+Each inner page sets one line, a deep step and a pale tint: Introduction violet (deep #4f3d96, tint #efebfa), Constitution **Indigo** (public-indigo; deep #2a1d66, tint #ebe8f6), Best practices **Teal** (public-teal; deep #075665, tint #e3f2f4), Roster **Forest** (public-forest; deep #1f4f1d, tint #e6f0e4), Advocacies leaf (deep #3f7629, tint #ebf4e5), Events gold (deep #7a6000, tint #fbf4d6), Transparency lagoon (deep #0d6f80, tint #e2f4f7), Achievements **Pink** (public-pink; head Text Pink, deep #9c2f66, tint #fbeaf2), Contact **Night** ink (tint #ecedf1). Indigo also serves as the hover for the home primary button and the About banner.
 
 ### Public Site: Field and Neutrals
 - **Pastel field**: Violet (#dccfff), Pink (#ffd2ef), Lagoon (#c4f1f4), Mint (#d4f6d6), Butter (#fff3b8) as soft radial washes on a **Sky** base (public-sky, #f8f6ff; page heads use #faf8ff), under a white grid line at rgba(255, 255, 255, 0.78).
@@ -521,8 +522,8 @@ Pills that point forward.
 - **Text link:** Night 800 text over a 3px line-colored underline bar, with an arrowhead that slides 3px on hover.
 
 ### Public Navigation
-- **Header:** the logo image (46px, 12px corners) and "Kaya Natin! Youth" in Nunito 900 with "CANDELARIA" in small spaced capitals below. Then Home, About (a dropdown for Introduction, Constitution & By-Laws, Best practices, Roster), Advocacies, Events, Transparency, and a Night "Contact us" pill that hovers to Indigo.
-- **Label colors:** each nav label is set in its page's text color (Introduction and About Text Violet, Constitution Indigo, Best practices Teal, Roster Forest, Advocacies Text Leaf, Events Text Gold, Transparency Text Lagoon); "Home" spells its four letters in the four text-safe steps. No dots. Hover is a 9% wash of the label color; the current page adds a 12% wash and a 2px border at 45%.
+- **Header:** the logo image (46px, 12px corners) and "Kaya Natin! Youth" in Nunito 900 with "CANDELARIA" in small spaced capitals below. Then Home, About (a dropdown for Introduction, Constitution & By-Laws, Best practices, Roster, Achievements), Advocacies, Events, Transparency, and a Night "Contact us" pill that hovers to Indigo.
+- **Label colors:** each nav label is set in its page's text color (Introduction and About Text Violet, Constitution Indigo, Best practices Teal, Roster Forest, Advocacies Text Leaf, Achievements Text Pink, Events Text Gold, Transparency Text Lagoon); "Home" spells its four letters in the four text-safe steps. No dots. Hover is a 9% wash of the label color; the current page adds a 12% wash and a 2px border at 45%.
 - **Phones (under 960px):** a 46px circular menu button with a drawn three-line icon reveals the same links, About grouped under a small capitals label, and a full-width Contact button.
 
 ### Chevron (signature, public)
@@ -541,7 +542,7 @@ Stacked, full-width poster rows in a 980px column: chevron tile, a Nunito 900 ti
 Every inner page opens in its own color as light: two radial washes of the line (32% and 22%) with pastel lagoon and pink, on #faf8ff, under a 40px white grid. Night breadcrumb (joined by short bars), the logo mark, the page title and an Ink 2 lead, held legible by a pale wash (#faf8ff at 94% fading to clear by 56% across, or top-down on phones) over the page scene (see Page Scene).
 
 ### Page Scene (signature, public)
-Each inner page head is a moving background, not a picture beside the title: a generated, full-bleed pixel-art SVG (`public_site/templates/_art_<page>.html`, class `page-scene`) on a 260 × 72-cell grid, anchored bottom right (`xMaxYMax slice`) and drawn with `shape-rendering: crispEdges`, people included, in the idiom of the organization's posters and cover banner. Most pages stand in a Candelaria town backdrop: rows of pastel houses, a sari-sari-style shop, mid-rise buildings, street lamps and an asphalt street; a jeepney drives across Introduction and Contact. Each page then shows its subject: Introduction, the rural edge of town (palms, bahay kubo, a farmer in a salakot, a carabao, rice rows); Constitution, a civic hall with columns, scales of justice, the Philippine sun and stars, an open book on a lectern, a gavel; Best practices, a checklist, lightbulb, medal and teammates; Roster, members standing together; Advocacies, young advocates with a megaphone, heart-and-leaf placards, a sapling and a raised arm; Events, banderitas, a calendar, a stage with a microphone, a crowd; Transparency, a bar chart, coin stacks, a peso coin, a magnifier; Contact, envelopes, a phone, speech bubbles, a map pin.
+Each inner page head is a moving background, not a picture beside the title: a generated, full-bleed pixel-art SVG (`public_site/templates/_art_<page>.html`, class `page-scene`) on a 260 × 72-cell grid, anchored bottom right (`xMaxYMax slice`) and drawn with `shape-rendering: crispEdges`, people included, in the idiom of the organization's posters and cover banner. Most pages stand in a Candelaria town backdrop: rows of pastel houses, a sari-sari-style shop, mid-rise buildings, street lamps and an asphalt street; a jeepney drives across Introduction and Contact. Each page then shows its subject: Introduction, the rural edge of town (palms, bahay kubo, a farmer in a salakot, a carabao, rice rows); Constitution, a civic hall with columns, scales of justice, the Philippine sun and stars, an open book on a lectern, a gavel; Best practices, a checklist, lightbulb, medal and teammates; Roster, members standing together; Advocacies, young advocates with a megaphone, heart-and-leaf placards, a sapling and a raised arm; Events, banderitas, a calendar, a stage with a microphone, a crowd; Transparency, a bar chart, coin stacks, a peso coin, a magnifier; Contact, envelopes, a phone, speech bubbles, a map pin; Achievements, a podium with three people, a trophy, a medal, certificates, confetti and twinkling stars over the town.
 
 **Motion vocabulary.** travel (the jeepney and clouds cross the scene), fly (envelopes on an arc), sway and sway-top (palms, banderitas, ±1°), tilt (the scales, ±3°), spin (the Philippine sun, 40s), twinkle (stars), glow, bob, rise (coins, check badges), fall (confetti), pop (speech bubbles), flip (the peso coin), sweep (the magnifier), and a one-time grow (bars). People move only in small whole-pixel steps: idle (a 1-cell bob on a stepped 2s beat, timed per person), hop (performers, stepped 0, -2, -3, -1 cells over 1.1s), waving (two arm frames swapped on a 0.8s step), and audience heads bobbing. No one walks. Under reduced motion everything stops. The scene is decoration (`aria-hidden`).
 
@@ -569,11 +570,17 @@ The home hero follows the visitor's clock. A small inline script sets `data-dayp
 ### Public Fields
 White, 2px strong rule, 12px corners, at least 50px tall, 800-weight labels above. Focus turns the border Night and adds a 4px Logo Gold ring.
 
+### Award Card (public, Achievements)
+A white card (2px soft rule, 24px corners, 16px padding) in an auto-filling grid (260px minimum): a 16:10 photo slot with 16px corners striped in the line tint, a year pill in the line's head color, a title, the awarding body in the line's deep step (Figtree 700), and a short description. Until the organization supplies real awards, every field stays a visible placeholder. The page pairs the cards with a Milestones numbered list.
+
+### Partners Strip (signature, public)
+On every public page, just above the footer: a band fading from white to #f6f3ff under a hairline, the heading "Our partners and collaborators" and a short line, then a marquee of logo tiles (200 × 96px, 20px corners, white with a 2px dashed #cfc8e6 border while they are placeholders). The tile set is duplicated so it slides seamlessly (40s linear, a half-width loop), the edges fade out under an 8% mask, and the slide pauses on hover. Under reduced motion it stops and the row scrolls sideways instead. Real logos replace the placeholders one for one; never invent partner names.
+
 ### Public Footer
 A Night band under the 6px four-color ribbon (hard stops, a quarter each): organization name and description, Explore and Contact link lists in 80–88% white, and a bottom row with the year and the Officers' portal link. The closing call-to-action band uses the same Night and ribbon with a gold button.
 
 ### Motion (public)
-Entrances use `cubic-bezier(0.16, 1, 0.3, 1)` (0.7–0.9s); loops are slow (float 6s, palm sway 6s, sun 7s, live dot 2.4s); hovers are 0.2–0.25s. Under `prefers-reduced-motion` every CSS animation and transition is off and the countryside's SVG animations are paused at their first frame.
+Entrances use `cubic-bezier(0.16, 1, 0.3, 1)` (0.7–0.9s); loops are slow (float 6s, palm sway 6s, sun 7s, live dot 2.4s, partners strip 40s); hovers are 0.2–0.25s. Under `prefers-reduced-motion` every CSS animation and transition is off and the countryside's SVG animations are paused at their first frame.
 
 ## Do's and Don'ts
 

@@ -119,6 +119,15 @@
         ],
         "createdAt": "2026-11-25T13:36:44.474Z",
         "reason": "Claude, verified in browser 2026-11-25: detector cannot resolve the Jinja url_for('public_static') stylesheet link; rendered public sizes are h1 46px, h2 30px, h3 19px, body 16px (public.css type ramp)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public_site/static/css/public.css"
+        ],
+        "createdAt": "2026-11-30T07:38:38.335Z",
+        "reason": "Claude triage: L316 is the full-width four-color ribbon on top of the square footer/CTA bands (documented in DESIGN.md as a public signature), not a side bar on a rounded box"
       }
     ]
   }

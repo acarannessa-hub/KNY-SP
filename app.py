@@ -255,6 +255,14 @@ def public_roster():
     )
 
 
+@app.route("/achievements")
+def public_achievements():
+
+    return render_template(
+        "public/achievements.html"
+    )
+
+
 LOOKER_HOSTS = ("https://lookerstudio.google.com/", "https://datastudio.google.com/")
 
 
