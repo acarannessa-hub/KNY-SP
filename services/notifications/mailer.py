@@ -81,15 +81,16 @@ def _html_body(text):
     )
 
 
-def build_message(cfg, to_email, subject, text):
+def build_message(cfg, to_email, subject, text, reply_to=None, footer=None):
+    """footer=None adds the member notice; pass a string to replace it."""
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = formataddr((cfg.from_name, cfg.user))
     msg["To"] = to_email
-    if cfg.reply_to:
-        msg["Reply-To"] = cfg.reply_to
+    if reply_to or cfg.reply_to:
+        msg["Reply-To"] = reply_to or cfg.reply_to
     msg["Message-ID"] = make_msgid(domain=cfg.user.split("@")[-1] or None)
-    footer = (
+    footer = footer if footer is not None else (
         f"\n\n--\nSent by {ORG_NAME}. You are receiving this because you are "
         "listed as a member of the organization."
     )
@@ -144,8 +145,8 @@ class Mailer:
             ) from None
         self._smtp = smtp
 
-    def send(self, to_email, subject, text):
-        msg = build_message(self.cfg, to_email, subject, text)
+    def send(self, to_email, subject, text, reply_to=None, footer=None):
+        msg = build_message(self.cfg, to_email, subject, text, reply_to=reply_to, footer=footer)
         try:
             self._smtp.send_message(msg)
         except smtplib.SMTPServerDisconnected:

@@ -725,6 +725,9 @@ body.page-home .btn-ghost { background: rgba(255, 255, 255, 0.75); border-color:
     .event-photo { width: 100%; max-width: 420px; }
 }
 
+/* contact form: hidden field that only bots fill in */
+.hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
 /* ---------------- responsive ---------------- */
 @media (max-width: 1080px) {
     .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }

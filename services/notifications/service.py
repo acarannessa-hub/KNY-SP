@@ -33,6 +33,7 @@ KIND_LABELS = {
     "export_request": "Export request (to admins)",
     "export_decision": "Export decision",
     "password_changed": "Password changed notice",
+    "contact_message": "Website contact message",
 }
 
 INTERRUPTED = "Sending was interrupted; this email may not have been delivered."

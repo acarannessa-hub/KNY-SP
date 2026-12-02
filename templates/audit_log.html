@@ -73,7 +73,7 @@
                                             </tbody>
                                         </table>
                                         {% else %}
-                                        <p><strong>{{ "Record as it was when deleted:" if e.action == "delete" else "Record as saved:" }}</strong></p>
+                                        <p><strong>{{ "Record as it was when deleted:" if e.action == "delete" else ("Number of records cleared:" if e.action == "clear" else "Record as saved:") }}</strong></p>
                                         <dl class="audit-snapshot">
                                             {% for key, value in row.snapshot.items() if key != "id" and value not in (None, "") %}
                                             <div><dt>{{ key.replace("_", " ")|capitalize }}</dt><dd>{{ value }}</dd></div>

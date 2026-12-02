@@ -64,6 +64,7 @@ from services.notifications import service as notify
 from services import accounts
 from services import exports
 from services import event_images
+from services import contact
 
 
 # ==================================================
@@ -335,40 +336,35 @@ def local_event_image(name):
     methods=["GET", "POST"]
 )
 def public_contact():
-
+    """Contact form: the message is emailed to the organization (services/contact.py)."""
+    values = {}
     if request.method == "POST":
-
-        name = request.form.get(
-            "name"
-        )
-
-        email = request.form.get(
-            "email"
-        )
-
-        subject = request.form.get(
-            "subject"
-        )
-
-        message = request.form.get(
-            "message"
-        )
-
-        # EMAIL FUNCTION WILL BE ADDED LATER
-
-        flash(
-            "Your message has been submitted successfully.",
-            "success"
-        )
-
-        return redirect(
-            url_for("public_contact")
-        )
-
+        values, errors = contact.clean(request.form)
+        try:
+            if request.form.get("website"):        # hidden field: only bots fill it
+                raise contact.Spam()
+            expired = contact.check_token(app.secret_key, request.form.get("form_token"))
+            if expired:
+                errors.insert(0, expired)
+        except contact.Spam:
+            flash("Thank you. Your message has been sent.", "success")
+            return redirect(url_for("public_contact"))
+        if not errors and contact.over_limit(values["email"]):
+            errors.append("You've sent several messages in the last hour. Please wait a while before sending another.")
+        if not errors:
+            ok, problem = contact.deliver(values)
+            if ok:
+                flash(f"Thank you, {values['name']}. Your message was sent, and we'll reply to {values['email']}.", "success")
+                return redirect(url_for("public_contact"))
+            app.logger.error("Contact message not delivered: %s", problem)
+            errors.append("Sorry, your message couldn't be sent right now. Please try again in a few minutes.")
+        for error in errors:
+            flash(error, "danger")
     return render_template(
-        "public/contact.html"
-    )
-    return render_template("public/contact.html")
+        "public/contact.html",
+        form_token=contact.new_token(app.secret_key),
+        values=values,
+    ), (400 if request.method == "POST" else 200)
 
 
 # ==================================================
@@ -2284,13 +2280,13 @@ AUDIT_ACTION_LABELS = {
     "cancel": "Cancelled", "email": "Emails sent", "password_reset": "Password reset",
     "password_set": "Password set by admin", "reset_link": "Reset link sent",
     "export": "Exported", "request": "Export requested", "approve": "Approved",
-    "reject": "Rejected", "download": "Downloaded",
+    "reject": "Rejected", "download": "Downloaded", "clear": "Cleared all records",
 }
 AUDIT_ENTITY_LABELS = {
     **{key: ledger.label for key, ledger in LEDGERS.items()},
     "members": "Members", "sheet": "Google Sheet",
     "event": "Meeting / event", "notification": "Notifications", "account": "Account",
-    "export": "Export",
+    "export": "Export", "finance": "Finance (all ledgers)",
 }
 AUDIT_PAGE_SIZE = 500
 
@@ -2320,7 +2316,7 @@ def audit_log():
             "action": AUDIT_ACTION_LABELS.get(entry.action, entry.action),
             "entity": AUDIT_ENTITY_LABELS.get(entry.entity, entry.entity),
             "changes": changes,
-            "snapshot": entry.before if entry.action == "delete" else entry.after,
+            "snapshot": entry.before if entry.action in ("delete", "clear") else entry.after,
             "can_restore": (entry.action == "delete" and entry.entity in LEDGERS
                             and entry.before and entry.id not in restored),
             "restored": entry.id in restored,
