@@ -2072,3 +2072,28 @@ body:has(> .app-sidebar) .private-container {
 .photo-current img { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--private-line); }
 .field-hint { color: var(--private-gray); font-size: var(--type-meta); }
 [hidden] { display: none !important; }
+
+/* eye button on any password field: centred without a transform, no hover lift or background */
+.password-field .pw-toggle,
+.password-field .pw-toggle:hover,
+.password-field .pw-toggle:active { top: 0; bottom: 0; width: 40px; height: 40px; min-height: 0; margin: auto 0; padding: 0; color: var(--private-gray); background: transparent; box-shadow: none; transform: none; }
+.password-field .pw-toggle:hover, .password-field .pw-toggle[aria-pressed="true"] { color: var(--private-purple-dark); }
+
+/* sign-in scene keeps its whole picture (no flat-cut palm tops), and short screens stay compact */
+.auth-split > .auth-art { overflow: hidden; }
+.auth-split > .auth-art .countryside { top: auto; height: auto; aspect-ratio: 1600 / 580; min-height: 240px; }
+@media (max-height: 820px) {
+    .auth-split { padding-top: 56px; padding-bottom: 56px; }
+    .auth-center { gap: 14px; }
+    .auth-center .logo-mark { width: 64px; margin-bottom: 6px; }
+    .auth-center .auth-art-top { font-size: 34px; }
+    .auth-center .auth-art-youth { font-size: 15px; }
+    .auth-center .auth-art-place { font-size: 20px; }
+    .auth-center .auth-box-split { padding: 26px 30px; }
+    .auth-center .auth-box-split h1 { font-size: 28px; }
+    .auth-center .auth-box-split .subtitle { margin-bottom: 14px; }
+    .auth-center .auth-box-split form { gap: 10px; }
+}
+@media (max-height: 700px) {
+    .auth-center .auth-art-inner .logo-mark, .auth-center .auth-art-tagline { display: none; }
+}
