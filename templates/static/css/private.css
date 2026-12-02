@@ -2097,3 +2097,179 @@ body:has(> .app-sidebar) .private-container {
 @media (max-height: 700px) {
     .auth-center .auth-art-inner .logo-mark, .auth-center .auth-art-tagline { display: none; }
 }
+
+/* =====================================================================
+   PORTAL REFRESH (2026-12-03): a calm, professional office tool.
+   One typeface (Figtree), ink headings, purple only for actions and the
+   current place, one button system, flat bordered panels, one table style.
+   ===================================================================== */
+:root {
+    --ui-font: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --ink: #1f2130;
+    --ink-2: #5b6170;
+    --ink-3: #8a90a0;
+    --canvas: #f5f5f8;
+    --surface: #ffffff;
+    --hairline: #e3e3ea;
+    --hairline-2: #d4d4de;
+    --accent: #5d4b9a;
+    --accent-hover: #4b3b84;
+    --accent-soft: #efecf8;
+    --danger: #b3263e;
+    --danger-soft: #fbeef0;
+    --private-radius: 10px;
+    --private-shadow: none;
+    --private-shadow-hover: none;
+    --type-headline: 28px;
+    --type-section: 18px;
+    --type-title: 16px;
+    --type-figure: 22px;
+    --type-body: 15px;
+    --type-ui: 14px;
+    --type-meta: 13px;
+    --type-label: 12.5px;
+}
+body { font-family: var(--ui-font); font-size: var(--type-body); color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: var(--ui-font); }
+h1, h2, h3, h4 { font-family: var(--ui-font); color: var(--ink); letter-spacing: -0.01em; }
+h1 { font-size: var(--type-headline); font-weight: 700; line-height: 1.2; }
+h2 { font-size: var(--type-section); font-weight: 700; }
+h3 { font-size: var(--type-title); font-weight: 650; }
+::selection { background: #ddd6f3; color: var(--ink); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+.muted, .field-hint { color: var(--ink-2); }
+td, .num, dd { font-variant-numeric: tabular-nums; }
+
+/* ---- buttons: primary / secondary / danger / text ---- */
+.btn, .button, button, input[type="submit"] {
+    min-height: 38px; padding: 0 16px; gap: 8px;
+    font: 600 var(--type-ui)/1 var(--ui-font); letter-spacing: 0;
+    color: var(--ink); background: var(--surface);
+    border: 1px solid var(--hairline-2); border-radius: 8px;
+    box-shadow: none; transform: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover, .button:hover, button:hover, input[type="submit"]:hover {
+    color: var(--ink); background: #f3f3f7; border-color: #c4c4d0; box-shadow: none; transform: none;
+}
+.btn:active, button:active { transform: none; }
+.btn:focus-visible, button:focus-visible, input[type="submit"]:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.btn-primary, button.btn-primary, input[type="submit"].btn-primary {
+    color: #fff; background: var(--accent); border-color: var(--accent);
+}
+.btn-primary:hover, button.btn-primary:hover { color: #fff; background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary, .secondary, .btn-success { color: var(--ink); background: var(--surface); border-color: var(--hairline-2); }
+.btn-secondary:hover, .secondary:hover, .btn-success:hover { color: var(--ink); background: #f3f3f7; border-color: #c4c4d0; }
+.btn-danger, .delete { color: #fff; background: var(--danger); border-color: var(--danger); }
+.btn-danger:hover, .delete:hover { color: #fff; background: #951d32; border-color: #951d32; }
+.btn-small { min-height: 32px; padding: 0 12px; font-size: var(--type-meta); }
+button:disabled, .btn:disabled, button[disabled] { opacity: 0.5; cursor: not-allowed; }
+/* text buttons inside tables and toolbars */
+.link-btn, button.link-btn {
+    min-height: 30px; padding: 0 8px; color: var(--accent); background: transparent; border: 0;
+    font-weight: 600; border-radius: 6px;
+}
+.link-btn:hover, button.link-btn:hover { color: var(--accent-hover); background: var(--accent-soft); border: 0; }
+.danger-link, .link-danger, button.danger-link { color: var(--danger); }
+.danger-link:hover, button.danger-link:hover, .link-danger:hover { color: #951d32; background: var(--danger-soft); }
+.dialog-x { min-height: 32px; width: 32px; padding: 0; border: 0; background: transparent; color: var(--ink-2); font-size: 20px; }
+.dialog-x:hover { background: #f0f0f5; color: var(--ink); border: 0; }
+
+/* ---- page header: title + text left, actions right; stats as a quiet strip ---- */
+.ledger-header { align-items: flex-end; margin: 4px 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); }
+.ledger-header h1 { margin: 0 0 6px; color: var(--ink); }
+.ledger-header p { color: var(--ink-2); max-width: 64ch; }
+.ledger-stats { gap: 0; border: 1px solid var(--hairline); border-radius: var(--private-radius); background: var(--surface); overflow: hidden; }
+.ledger-stats > div { min-width: 112px; padding: 10px 18px; border: 0; border-radius: 0; background: transparent; }
+.ledger-stats > div + div { border-left: 1px solid var(--hairline); }
+.ledger-stats dt { color: var(--ink-2); font-size: var(--type-meta); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.ledger-stats dd { margin-top: 2px; color: var(--ink); font-size: 20px; font-weight: 700; }
+.ledger-stats > div.stat-emphasis { background: var(--accent-soft); }
+.ledger-stats > div.stat-emphasis dd { color: var(--accent); }
+
+/* ---- surfaces: flat, bordered ---- */
+.card, .panel, .ledger-card, .form-card, .records-card, .export-section {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--private-radius); box-shadow: none;
+}
+.card:hover, .ledger-card:hover { transform: none; box-shadow: none; }
+.panel { padding: 20px 22px; }
+.panel-head { margin-bottom: 14px; }
+.panel-head h2, .panel > h2:first-child, .ledger-toolbar h2 { font-size: var(--type-section); }
+.ledger-toolbar { padding: 14px 18px; gap: 10px; }
+.ledger-toolbar > h2 { margin: 0 auto 0 0; }
+
+/* ---- one table style ---- */
+table { border-collapse: collapse; }
+th, .ledger-table th {
+    padding: 10px 14px; color: var(--ink-2); background: #f7f7fa;
+    font-size: var(--type-meta); font-weight: 600; letter-spacing: 0; text-transform: none; text-align: left;
+    border-bottom: 1px solid var(--hairline);
+}
+td, .ledger-table td { padding: 11px 14px; border-bottom: 1px solid #ededf2; color: var(--ink); }
+tbody tr:hover { background: #fafafc; }
+tbody tr:last-child td { border-bottom: 0; }
+th.is-filtered .col-filter, th.is-sorted .col-filter { background: var(--accent-soft); color: var(--accent); }
+.col-filter { color: inherit; font-weight: 600; }
+
+/* ---- pills: quiet status labels ---- */
+.pill { padding: 2px 9px; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; border-radius: 999px; background: #f0f0f5; color: var(--ink-2); }
+.pill-paid { background: #e8f4ea; color: #2f6a3a; }
+.pill-unpaid { background: var(--danger-soft); color: var(--danger); }
+.sync-badge { font-weight: 600; }
+
+/* ---- forms ---- */
+label, .form-field label { color: var(--ink); font-size: var(--type-ui); font-weight: 600; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea {
+    min-height: 40px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--hairline-2); border-radius: 8px; box-shadow: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.message, .flash { border-radius: 8px; font-weight: 500; }
+
+/* ---- sidebar ---- */
+.app-sidebar { background: var(--surface); border-right: 1px solid var(--hairline); }
+.app-brand { color: var(--ink); font-weight: 700; }
+.app-brand:hover { color: var(--ink); }
+.app-brand-mark { border-radius: 10px; background: var(--accent); }
+.app-nav-label { color: var(--ink-3); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; }
+.app-nav a, .app-account-actions a { color: var(--ink-2); font-weight: 500; min-height: 36px; }
+.app-nav a .icon, .app-account-actions a .icon { color: var(--ink-3); }
+.app-nav a:hover, .app-account-actions a:hover { color: var(--ink); background: #f3f3f7; }
+.app-nav a:hover .icon { color: var(--ink-2); }
+.app-nav a[aria-current="page"], .app-account-actions a[aria-current="page"] { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+.app-nav a[aria-current="page"] .icon { color: var(--accent); }
+
+/* ---- dialogs ---- */
+.ledger-dialog { border: 1px solid var(--hairline); border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(31, 33, 48, 0.35); }
+.dialog-header { border-bottom: 1px solid var(--hairline); }
+.dialog-footer { border-top: 1px solid var(--hairline); background: #fafafc; }
+
+/* ---- empty states ---- */
+.empty-state { color: var(--ink-2); background: #fafafc; border: 1px dashed var(--hairline-2); border-radius: var(--private-radius); }
+
+/* sign-in page keeps its own primary gradient-free button and eye rules above */
+.auth-box form .pw-toggle, .password-field .pw-toggle { border: 0; }
+.col-filter, button.col-filter { min-height: 0; border: 0; padding: 4px 6px; margin: -4px -6px; width: auto; letter-spacing: 0; text-transform: none; font-weight: 600; background: transparent; }
+.col-filter:hover { background: #ececf2; border: 0; }
+.col-menu-option, .app-menu-close, .app-menu-button { border: 0; }
+
+/* headings stay ink everywhere; purple is for actions and the current place */
+.card h2, .card h3, .panel h2, .panel h3, .ledger-card h2, .records-card h2, .export-section h2, .export-section h3,
+.form-card h2, .verify-card h2, .user-filters-card h2, .summary-card .value, .modal-content h3 { color: var(--ink); }
+.totals-list dt, .event-date span { letter-spacing: 0; text-transform: none; font-weight: 600; }
+.totals-list dt { color: var(--ink-2); font-size: var(--type-meta); }
+.event-date span { color: var(--danger); }
+.ledger-card > h2 { padding: 16px 18px 6px; margin: 0; }
+
+/* sidebar fits a laptop screen without clipping */
+.app-sidebar-head { padding: 16px 16px 12px; }
+.app-nav { padding: 0 10px 10px; }
+.app-nav-group + .app-nav-group { margin-top: 12px; }
+.app-nav ul { gap: 1px; }
+.app-nav a, .app-account-actions a { min-height: 32px; padding: 5px 10px; }
+.app-nav-label { margin-bottom: 2px; padding: 0 10px; }
+.app-account { padding: 12px 16px; border-top: 1px solid var(--hairline); }
