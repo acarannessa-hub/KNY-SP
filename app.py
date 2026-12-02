@@ -297,7 +297,8 @@ def public_financial_dashboard():
 def public_events():
     now = datetime.now(timezone.utc)
     try:
-        items = Event.query.filter(Event.is_public.is_(True), Event.status == "scheduled") \
+        items = Event.query.filter(Event.is_public.is_(True), Event.status == "scheduled",
+                                   Event.kind != "meeting") \
             .order_by(Event.starts_at).all()
     except SQLAlchemyError:
         db.session.rollback()
@@ -1338,7 +1339,8 @@ def _event_from_form(form):
                 return None, "“Show until” must be on or after the posting date."
         else:
             show_until = starts_at + timedelta(days=ANNOUNCEMENT_DAYS)
-    is_public = bool(form.get("is_public")) or kind == "announcement"
+    # Meetings are internal: never on the public website. Announcements always are.
+    is_public = kind == "announcement" or (kind == "event" and bool(form.get("is_public")))
     return {
         "title": title[:200],
         "kind": kind,

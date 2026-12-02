@@ -40,7 +40,8 @@
             <input id="{{ prefix }}_show_until" type="date" name="show_until" value="{{ local(e.show_until).strftime('%Y-%m-%d') if e and e.show_until else '' }}">
             <span class="field-hint">Leave empty for 30 days.</span>
         </div>
-        <fieldset class="form-field form-field-full website-fields">
+        <p class="form-field form-field-full muted only-meeting">Meetings stay in the portal only. They never appear on the public website.</p>
+        <fieldset class="form-field form-field-full website-fields not-meeting">
             <legend>Public website</legend>
             <label class="check-row not-announcement"><input type="checkbox" name="is_public" value="1" data-public {% if (e and e.is_public) or (not e and kinds|first != "meeting") %}checked{% endif %}> Show on the website's Events page</label>
             <label class="check-row"><input type="checkbox" name="is_featured" value="1" {% if e and e.is_featured %}checked{% endif %}> Feature it at the top of the Events page</label>
@@ -93,7 +94,7 @@
                         <td class="nowrap">{{ when_text(e.starts_at) }}</td>
                         <td><span class="pill pill-kind-{{ e.kind }}">{{ kinds[e.kind] }}</span> {{ e.title }}</td>
                         <td>{{ e.location or "—" }}</td>
-                        <td>{% if e.is_public %}<span class="pill pill-paid">Shown</span>{% if e.is_featured %} <span class="pill pill-kind-event">Featured</span>{% endif %}{% else %}<span class="muted">Hidden</span>{% endif %}{% if e.image_path %} <span class="muted">· photo</span>{% endif %}</td>
+                        <td>{% if e.kind == "meeting" %}<span class="muted">Portal only</span>{% elif e.is_public %}<span class="pill pill-paid">Shown</span>{% if e.is_featured %} <span class="pill pill-kind-event">Featured</span>{% endif %}{% else %}<span class="muted">Hidden</span>{% endif %}{% if e.image_path %} <span class="muted">· photo</span>{% endif %}</td>
                         <td class="muted">{% if e.kind == "announcement" %}None (until {{ local(e.show_until).strftime('%b %d') if e.show_until else '—' }}){% else %}{{ next_note[e.id] }}{% endif %}</td>
                         <td>{{ sent_counts.get(e.id, 0) }}</td>
                         <td class="row-actions">
@@ -205,12 +206,15 @@
                 var ann = kind.value === "announcement";
                 form.querySelectorAll(".only-announcement").forEach(function (el) { el.hidden = !ann; });
                 form.querySelectorAll(".not-announcement").forEach(function (el) { el.hidden = ann; });
+                var meet = kind.value === "meeting";
+                form.querySelectorAll(".only-meeting").forEach(function (el) { el.hidden = !meet; });
+                form.querySelectorAll(".not-meeting").forEach(function (el) { el.hidden = meet; });
                 time.required = !ann;
                 time.closest(".form-field").hidden = ann;
             }
             kind.addEventListener("change", function () {
                 var pub = form.querySelector("[data-public]");
-                if (pub && !form.dataset.touched) { pub.checked = kind.value !== "meeting"; }
+                if (pub && !form.dataset.touched) { pub.checked = kind.value === "event"; }
                 sync();
             });
             var pub = form.querySelector("[data-public]");

@@ -74,7 +74,7 @@ class PublicEventsTest(unittest.TestCase):
     def test_public_event_with_photo_and_private_meeting(self):
         self.add(title="Coastal Clean-up", kind="event", date=self.future(), time="08:00",
                  location="Candelaria beach", is_public="1", is_featured="1", photo=(png_bytes(), "poster.png"))
-        self.add(title="Officers Meeting", kind="meeting", date=self.future(), time="18:00")
+        self.add(title="Officers Meeting", kind="meeting", date=self.future(), time="18:00", is_public="1", is_featured="1")
         with app.app_context():
             ev = Event.query.filter_by(title="Coastal Clean-up").one()
             self.assertTrue(ev.is_public and ev.is_featured and ev.image_path)
