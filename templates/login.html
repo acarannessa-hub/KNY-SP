@@ -3,39 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - KNY-SP</title>
+    <title>Sign in – Kaya Natin! Youth – Candelaria</title>
+    <link rel="icon" type="image/png" href="{{ url_for('public_static', filename='img/kny-logo.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,800..1000;1,900&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/private.css') }}">
 </head>
-<body>
-    <main class="auth-page">
-        <section class="auth-box">
-            <div class="auth-brand">
-                <span class="auth-brand-mark">KNY</span>
-                <span>Kaya Natin! Youth</span>
+<body class="auth-body">
+    <main class="auth-split">
+        <aside class="auth-art">
+            {% include "public/_countryside.html" %}
+            <div class="auth-art-inner">
+                {% include "public/_logo_mark.html" %}
+                <p class="auth-art-name">
+                    <span class="auth-art-top"><span class="c-violet">Kaya</span> <span class="c-lagoon">Natin!</span></span>
+                    <span class="auth-art-youth">YOUTH</span>
+                    <span class="auth-art-place">Candelaria</span>
+                </p>
+                <p class="auth-art-tagline">Basta't sama-sama, Kaya Natin!</p>
             </div>
-            <h1>Welcome back</h1>
-            <p class="subtitle">Sign in to the KNY-SP Transparency and Financial Monitoring System.</p>
+            <a class="auth-art-back" href="{{ url_for('public_home') }}">Back to the website</a>
+        </aside>
+
+        <section class="auth-box auth-box-split" aria-labelledby="signin-title">
+            <h1 id="signin-title">Welcome back</h1>
+            <p class="subtitle">Sign in to the officers' portal to manage the organization's records.</p>
 
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% for category, message in messages %}
-                <div class="message {{ category }}">{{ message }}</div>
+                <div class="message {{ category }}" role="status">{{ message }}</div>
                 {% endfor %}
             {% endwith %}
 
             <form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-field">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="username" required>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="username" required>
                 </div>
                 <div class="form-field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="pw-toggle" aria-controls="password" aria-pressed="false" aria-label="Show password" title="Show password">
+                            <svg class="pw-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="pw-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 5.6A10 10 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.8 3.6M6.4 6.9C3.9 8.6 2.5 12 2.5 12s3.5 6.5 9.5 6.5a9.6 9.6 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                        </button>
+                    </div>
                 </div>
-                <button class="btn btn-primary" type="submit">Login</button>
+                <button class="btn btn-primary" type="submit">Sign in</button>
             </form>
 
-            <a href="{{ url_for('forgot_password') }}" class="forgot-password">Forgot Password?</a>
+            <a href="{{ url_for('forgot_password') }}" class="forgot-password">Forgot your password?</a>
         </section>
     </main>
+    <script>
+        // Show or hide the typed password.
+        document.querySelectorAll(".pw-toggle").forEach(function (btn) {
+            var input = document.getElementById(btn.getAttribute("aria-controls"));
+            btn.addEventListener("click", function () {
+                var show = input.type === "password";
+                input.type = show ? "text" : "password";
+                btn.setAttribute("aria-pressed", show ? "true" : "false");
+                btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+                btn.title = show ? "Hide password" : "Show password";
+                input.focus();
+            });
+        });
+    </script>
 </body>
 </html>

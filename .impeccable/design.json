@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T01:33:32+00:00",
+  "generatedAt": "2026-12-02T09:55:56+00:00",
   "title": "Design System: Kaya Natin! Youth – Candelaria",
   "extensions": {
     "colorMeta": {
@@ -824,6 +824,11 @@
         "name": "public-logo-mark",
         "value": "drop-shadow(0 4px 10px rgba(117, 98, 181, 0.25))",
         "purpose": "Logo mark (filter) in inner page heads."
+      },
+      {
+        "name": "public-book-sheet",
+        "value": "5px 5px 0 -1px #efe7d3, 10px 10px 0 -2px #e6dcc4, 0 1px 2px rgba(60, 45, 20, 0.12), 0 22px 44px -14px rgba(60, 45, 20, 0.32)",
+        "purpose": "Book page with two paper edges peeking below right."
       }
     ],
     "motion": [
@@ -936,6 +941,16 @@
         "name": "public-partners-slide",
         "value": "40s linear infinite, translateX(-50%) over a duplicated set; paused on hover",
         "purpose": "Partners strip marquee; under reduced motion it stops and scrolls sideways."
+      },
+      {
+        "name": "public-book-turn",
+        "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1), from rotateY(-5deg) translateX(10px) at 55% opacity",
+        "purpose": "Book pages settling in on scroll (IntersectionObserver); off on phones and under reduced motion."
+      },
+      {
+        "name": "portal-auth-float",
+        "value": "6s ease-in-out infinite, 8px",
+        "purpose": "Org name on the sign-in art panel."
       }
     ],
     "breakpoints": [
@@ -1117,6 +1132,21 @@
       "description": "Placeholder partner-logo marquee above the footer: duplicated tiles slide 40s linear, edges fade, pauses on hover, still under reduced motion.",
       "html": "<section class=\"ds-partners\"><h2>Our partners and collaborators</h2><div class=\"ds-marquee\"><ul class=\"ds-track\"><li>[PARTNER LOGO 1]</li><li>[PARTNER LOGO 2]</li><li>[PARTNER LOGO 3]</li><li>[PARTNER LOGO 4]</li><li>[PARTNER LOGO 1]</li><li>[PARTNER LOGO 2]</li><li>[PARTNER LOGO 3]</li><li>[PARTNER LOGO 4]</li></ul></div></section>",
       "css": ":host{--night:#1b1d29;} .ds-partners{padding:32px 0;overflow:hidden;font-family:\"Figtree\",\"Segoe UI\",Arial,sans-serif;background:linear-gradient(#fff,#f6f3ff);border-top:1px solid rgba(27,29,41,.12);} .ds-partners h2{margin:0 16px;font:800 26px/1.1 \"Nunito\",sans-serif;color:var(--night);} .ds-marquee{margin-top:24px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);} .ds-track{display:flex;gap:16px;width:max-content;margin:0;padding:0 8px;list-style:none;animation:ds-slide 40s linear infinite;} .ds-marquee:hover .ds-track{animation-play-state:paused;} .ds-track li{flex:0 0 auto;width:200px;height:96px;display:grid;place-items:center;color:#626777;font-style:italic;font-size:14px;font-weight:700;background:#fff;border:2px dashed #cfc8e6;border-radius:20px;} @keyframes ds-slide{to{transform:translateX(-50%);}} @media (prefers-reduced-motion:reduce){.ds-track{animation:none;} .ds-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;}}"
+    },
+    {
+      "name": "Book Page",
+      "kind": "card",
+      "description": "Constitution and By-Laws sheet: cream paper, binding shade, peeking paper edges, Literata, running head, small-caps article number, diamond ornament, folio.",
+      "html": "<article class=\"ds-sheet\" style=\"--line-head:#3f2c8c\"><p class=\"ds-run\"><span>Kaya Natin! Youth – Candelaria</span><span>Constitution and By-Laws</span></p><h2 class=\"ds-st\"><span class=\"ds-num\">Article I</span>Name and Domicile</h2><p>[PLACEHOLDER: Text of the article, set justified with hyphenation like a printed page.]</p><p class=\"ds-folio\">3</p></article>",
+      "css": ".ds-sheet{position:relative;max-width:560px;padding:48px 52px 40px;color:#2b2620;font:400 17.5px/1.75 \"Literata\",Georgia,serif;background:linear-gradient(90deg,rgba(60,45,20,.12),rgba(60,45,20,.04) 2.5%,transparent 7%),#fbf7ec;border-radius:3px 10px 10px 3px;box-shadow:5px 5px 0 -1px #efe7d3,10px 10px 0 -2px #e6dcc4,0 1px 2px rgba(60,45,20,.12),0 22px 44px -14px rgba(60,45,20,.32);} .ds-run{display:flex;justify-content:space-between;margin:-18px 0 32px;padding-bottom:10px;color:#6b5f4f;font:italic 400 13px/1.3 \"Literata\",Georgia,serif;border-bottom:1px solid rgba(60,45,20,.15);} .ds-run span:first-child{visibility:hidden;} .ds-st{display:grid;justify-items:center;gap:6px;margin:0 0 24px;font:600 30px/1.2 \"Literata\",Georgia,serif;text-align:center;} .ds-st::after{content:\"\";width:56px;height:9px;margin-top:10px;background:var(--line-head);clip-path:polygon(0 40%,42% 40%,50% 0,58% 40%,100% 40%,100% 60%,58% 60%,50% 100%,42% 60%,0 60%);} .ds-num{color:var(--line-head);font-size:15px;font-weight:700;letter-spacing:.22em;font-variant:small-caps;text-transform:lowercase;} .ds-sheet p{margin:12px 0 0;text-align:justify;hyphens:auto;} .ds-folio{margin-top:40px!important;color:#6b5f4f;font:italic 400 14px/1 \"Literata\",Georgia,serif;text-align:center!important;}"
+    },
+    {
+      "name": "Password Field with Eye",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Portal password input with a 40px show/hide eye button (drawn SVG eye / eye-off, aria-pressed).",
+      "html": "<div class=\"ds-pw\"><input type=\"password\" value=\"secret123\" aria-label=\"Password\"><button type=\"button\" class=\"ds-pw-btn\" aria-pressed=\"false\" aria-label=\"Show password\" onclick=\"var p=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',p);this.setAttribute('aria-label',p?'Hide password':'Show password');this.previousElementSibling.type=p?'text':'password'\"><svg class=\"ds-eye\" viewBox=\"0 0 24 24\"><path d=\"M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg><svg class=\"ds-eye-off\" viewBox=\"0 0 24 24\"><path d=\"M3 3l18 18\"/><path d=\"M10.6 5.6A10 10 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.8 3.6M6.4 6.9C3.9 8.6 2.5 12 2.5 12s3.5 6.5 9.5 6.5a9.6 9.6 0 0 0 4.3-1\"/><path d=\"M9.9 9.9a3 3 0 0 0 4.2 4.2\"/></svg></button></div>",
+      "css": ".ds-pw{position:relative;max-width:320px;} .ds-pw input{width:100%;box-sizing:border-box;min-height:44px;padding:10px 52px 10px 12px;font:16px \"Segoe UI\",Aptos,Arial,sans-serif;color:#30323d;background:#fff;border:1px solid rgba(48,50,61,.1);border-radius:8px;} .ds-pw input:focus{border-color:#55b8c7;outline:0;box-shadow:0 0 0 3px rgba(85,184,199,.18);} .ds-pw-btn{position:absolute;top:50%;right:6px;width:40px;height:40px;display:grid;place-items:center;padding:0;color:#68717d;background:transparent;border:0;border-radius:10px;cursor:pointer;transform:translateY(-50%);} .ds-pw-btn:hover,.ds-pw-btn[aria-pressed=\"true\"]{color:#5d4b9a;} .ds-pw-btn:hover{background:#e9e3f5;} .ds-pw-btn:focus-visible{outline:3px solid #7562b5;outline-offset:1px;} .ds-pw-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;} .ds-eye-off,.ds-pw-btn[aria-pressed=\"true\"] .ds-eye{display:none;} .ds-pw-btn[aria-pressed=\"true\"] .ds-eye-off{display:block;}"
     }
   ],
   "narrative": {
@@ -1166,6 +1196,11 @@
       {
         "name": "The Clear Step Rule",
         "body": "Adjacent heading roles differ by at least one clear step (42 → 22 → 18 → 16). Headings wrap balanced, paragraphs wrap pretty; never add a new size without adding it to the ramp.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Serif Rule (public)",
+        "body": "Literata is sanctioned for the Constitution and By-Laws book pages only, the one legal document on the site. Every other public surface stays in Nunito and Figtree.",
         "section": "typography"
       },
       {
@@ -1226,6 +1261,7 @@
       "**Don't** give one public page two line colors, or reuse the portal's Segoe UI ramp, gradient buttons or lavender pills on the public site.",
       "**Don't** type chevrons, arrows or icons as glyphs or emoji.",
       "**Don't** set \"Candelaria\" or any public heading in a script face, and don't add mascots or cartoon type.",
+      "**Don't** use Literata, or any serif, outside the Constitution and By-Laws book pages.",
       "**Don't** redraw the countryside as smooth vector curves or replace it with stock photography; keep it crisp-edged pixel art on one grid.",
       "**Don't** use Display Cyan (#1897ab) below 24px bold.",
       "**Don't** put words, numbers or invented facts in page scenes, or draw them as smooth vector or clip art.",

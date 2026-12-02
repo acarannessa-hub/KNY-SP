@@ -1,6 +1,7 @@
 {% extends "public_base.html" %}
 {% block title %}Constitution and By-Laws – Kaya Natin! Youth{% endblock %}
 {% block body_class %}page-constitution{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap">{% endblock %}
 
 {% set articles = [
     ("article-1", "Article I — Name and Organization", "[PLACEHOLDER: Insert the official name of the organization and relevant organizational information.]", ["Section 1", "Section 2"], []),
@@ -24,28 +25,36 @@
     </div>
 </header>
 
-<section class="section">
-    <div class="wrap doc-layout">
-        <nav class="doc-toc" aria-label="Contents">
-            <p>Contents</p>
-            <ol>
-                <li><a href="#about">About this document</a></li>
-                {% for anchor, title, _, _, _ in articles %}<li><a href="#{{ anchor }}">{{ title.split(" — ")[0] }}: {{ title.split(" — ")[1] }}</a></li>{% endfor %}
-                <li><a href="#by-laws">By-Laws</a></li>
-                <li><a href="#document-information">Document information</a></li>
-            </ol>
-        </nav>
+<section class="section book-section">
+    <div class="wrap">
+        <div class="book">
+            {% set roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"] %}
+            <article class="sheet sheet-contents" id="contents">
+                <p class="sheet-run" aria-hidden="true"><span>Kaya Natin! Youth – Candelaria</span><span>Constitution and By-Laws</span></p>
+                <h2 class="sheet-title">Contents</h2>
+                <ol class="toc">
+                    <li><a href="#about"><span>About this document</span><i aria-hidden="true"></i><span class="toc-page">1</span></a></li>
+                    {% for anchor, title, _, _, _ in articles %}
+                    <li><a href="#{{ anchor }}"><span>{{ title.split(" — ")[0] }}: {{ title.split(" — ")[1] }}</span><i aria-hidden="true"></i><span class="toc-page">{{ loop.index + 1 }}</span></a></li>
+                    {% endfor %}
+                    <li><a href="#by-laws"><span>By-Laws</span><i aria-hidden="true"></i><span class="toc-page">{{ articles|length + 2 }}</span></a></li>
+                    <li><a href="#document-information"><span>Document information</span><i aria-hidden="true"></i><span class="toc-page">{{ articles|length + 3 }}</span></a></li>
+                </ol>
+                <p class="sheet-folio" aria-hidden="true">i</p>
+            </article>
 
-        <div>
-            <article class="article" id="about">
-                <h2>About this document</h2>
+            <article class="sheet" id="about">
+                <p class="sheet-run" aria-hidden="true"><span>Kaya Natin! Youth – Candelaria</span><span>Constitution and By-Laws</span></p>
+                <h2 class="sheet-title">About this document</h2>
                 <p class="placeholder">[PLACEHOLDER: Provide a short introduction to the organization's Constitution and By-Laws.]</p>
                 <p class="placeholder">[PLACEHOLDER: State when the document was established, approved, or last amended.]</p>
+                <p class="sheet-folio" aria-hidden="true">1</p>
             </article>
 
             {% for anchor, title, intro, sections, items in articles %}
-            <article class="article" id="{{ anchor }}">
-                <h2>{{ title }}</h2>
+            <article class="sheet" id="{{ anchor }}">
+                <p class="sheet-run" aria-hidden="true"><span>Kaya Natin! Youth – Candelaria</span><span>Constitution and By-Laws</span></p>
+                <h2 class="sheet-title"><span class="sheet-num">{{ title.split(" — ")[0] }}</span><span class="sr-only"> — </span><span>{{ title.split(" — ")[1] }}</span></h2>
                 <p class="placeholder">{{ intro }}</p>
                 {% for section in sections %}
                 <h3>{{ section }}</h3>
@@ -54,11 +63,13 @@
                 {% if items %}
                 <ul>{% for item in items %}<li class="placeholder">{{ item }}</li>{% endfor %}</ul>
                 {% endif %}
+                <p class="sheet-folio" aria-hidden="true">{{ loop.index + 1 }}</p>
             </article>
             {% endfor %}
 
-            <article class="article" id="by-laws">
-                <h2>By-Laws</h2>
+            <article class="sheet" id="by-laws">
+                <p class="sheet-run" aria-hidden="true"><span>Kaya Natin! Youth – Candelaria</span><span>Constitution and By-Laws</span></p>
+                <h2 class="sheet-title">By-Laws</h2>
                 <p class="placeholder">[PLACEHOLDER: Insert the organization's By-Laws.]</p>
                 <h3>Duties and Responsibilities</h3>
                 <ul>
@@ -68,17 +79,36 @@
                 </ul>
                 <h3>Organizational Procedures</h3>
                 <p class="placeholder">[PLACEHOLDER: Insert organizational procedures.]</p>
+                <p class="sheet-folio" aria-hidden="true">{{ articles|length + 2 }}</p>
             </article>
 
-            <article class="article" id="document-information">
-                <h2>Document information</h2>
+            <article class="sheet" id="document-information">
+                <p class="sheet-run" aria-hidden="true"><span>Kaya Natin! Youth – Candelaria</span><span>Constitution and By-Laws</span></p>
+                <h2 class="sheet-title">Document information</h2>
                 <dl class="doc-facts">
                     <div><dt>Original approval</dt><dd class="placeholder">[Date]</dd></div>
                     <div><dt>Last amendment</dt><dd class="placeholder">[Date]</dd></div>
                     <div><dt>Effective date</dt><dd class="placeholder">[Date]</dd></div>
                 </dl>
+                <p class="sheet-folio" aria-hidden="true">{{ articles|length + 3 }}</p>
             </article>
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Pages settle onto the stack as they scroll into view.
+    (function () {
+        if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+        var book = document.querySelector(".book");
+        if (!book) { return; }
+        document.documentElement.classList.add("js-book");
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        book.querySelectorAll(".sheet").forEach(function (s) { io.observe(s); });
+    })();
+</script>
 {% endblock %}

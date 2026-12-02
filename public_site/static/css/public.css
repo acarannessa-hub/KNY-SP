@@ -661,6 +661,59 @@ body.page-home .btn-ghost { background: rgba(255, 255, 255, 0.75); border-color:
     .partner-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }
 
+/* ---------------- constitution and by-laws: the document as book pages ---------------- */
+.book-section { overflow-x: clip; background: linear-gradient(#f3eefb, #ece6f6); }
+.book { --paper: #fbf7ec; --paper-edge: #efe7d3; --paper-ink: #2b2620; --paper-mute: #6b5f4f; display: grid; gap: var(--s7); max-width: 760px; margin: 0 auto; perspective: 1600px; }
+.sheet {
+    position: relative; padding: 64px 72px 56px; color: var(--paper-ink);
+    font: 400 17.5px/1.75 "Literata", Georgia, serif;
+    background:
+        linear-gradient(90deg, rgba(60, 45, 20, 0.12), rgba(60, 45, 20, 0.04) 2.5%, transparent 7%),
+        var(--paper);
+    border-radius: 3px 10px 10px 3px;
+    box-shadow: 5px 5px 0 -1px var(--paper-edge), 10px 10px 0 -2px #e6dcc4, 0 1px 2px rgba(60, 45, 20, 0.12), 0 22px 44px -14px rgba(60, 45, 20, 0.32);
+    transform-origin: 0 50%;
+}
+.sheet-run { display: flex; justify-content: space-between; gap: var(--s4); margin: -28px 0 var(--s6); padding-bottom: 10px; color: var(--paper-mute); font: italic 400 13px/1.3 "Literata", Georgia, serif; border-bottom: 1px solid #e3d9c3; }
+.sheet:nth-child(even) .sheet-run span:last-child, .sheet:nth-child(odd) .sheet-run span:first-child { visibility: hidden; }
+.sheet-title { display: grid; justify-items: center; gap: 6px; margin-bottom: var(--s5); color: var(--paper-ink); font: 600 clamp(26px, 3vw, 34px)/1.2 "Literata", Georgia, serif; text-align: center; text-wrap: balance; }
+.sheet-num { color: var(--line-head, var(--line)); font-size: 15px; font-weight: 700; letter-spacing: 0.22em; font-variant: small-caps; text-transform: lowercase; }
+.sheet-title::after { content: ""; width: 56px; height: 9px; margin-top: 10px; background: var(--line-head, var(--line)); clip-path: polygon(0 40%, 42% 40%, 50% 0, 58% 40%, 100% 40%, 100% 60%, 58% 60%, 50% 100%, 42% 60%, 0 60%); }
+.sheet > p:not(.sheet-run):not(.sheet-folio), .sheet > ul { margin-top: var(--s3); text-align: justify; hyphens: auto; }
+.sheet .placeholder { color: var(--paper-mute); }
+.sheet h3 { margin-top: var(--s6); color: var(--paper-ink); font: 600 19px/1.35 "Literata", Georgia, serif; }
+.sheet h3 + p { margin-top: var(--s2); }
+.sheet ul { padding-left: 24px; }
+.sheet li + li { margin-top: 6px; }
+.sheet li::marker { color: var(--line-head, var(--line)); }
+.sheet-folio { margin-top: var(--s7); color: var(--paper-mute); font: italic 400 14px/1 "Literata", Georgia, serif; text-align: center; }
+.sheet .doc-facts div { background: #f4eddc; border-top-color: var(--line-head, var(--line)); }
+.sheet .doc-facts dt { color: var(--paper-mute); font-family: var(--text); }
+
+/* contents page with dotted leaders */
+.toc { display: grid; gap: 2px; list-style: none; }
+.toc a { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; color: var(--paper-ink); text-decoration: none; }
+.toc a i { flex: 1; min-width: 24px; border-bottom: 2px dotted #c9bda3; transform: translateY(-5px); }
+.toc a:hover span:first-child { color: var(--line-deep); text-decoration: underline; text-underline-offset: 4px; }
+.toc-page { font-variant-numeric: tabular-nums oldstyle-nums; color: var(--paper-mute); }
+.sheet ::selection { background: #f0dfa8; color: var(--paper-ink); }
+
+/* pages settle onto the stack as they arrive */
+.js-book .sheet { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.js-book .sheet:not(.is-in) { transform: rotateY(-5deg) translateX(10px); opacity: 0.55; }
+
+@media (max-width: 700px) {
+    .book { gap: var(--s6); }
+    .sheet { padding: 44px 24px 36px 30px; font-size: 16.5px; }
+    .sheet-run { margin-top: -18px; }
+    .sheet-run span:first-child { display: none; }
+    .sheet:nth-child(odd) .sheet-run span:last-child { visibility: visible; }
+    .sheet > p:not(.sheet-run):not(.sheet-folio), .sheet > ul { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js-book .sheet:not(.is-in) { transform: none; opacity: 1; }
+}
+
 /* ---------------- responsive ---------------- */
 @media (max-width: 1080px) {
     .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }

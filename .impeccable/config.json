@@ -130,5 +130,6 @@
         "reason": "Claude triage: L316 is the full-width four-color ribbon on top of the square footer/CTA bands (documented in DESIGN.md as a public signature), not a side bar on a rounded box"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }

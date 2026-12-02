@@ -414,11 +414,14 @@ Both load from Google Fonts in `public_base.html`. Sizes come from `--t-*` varia
 - **Meta** (Figtree 700, 14px): section tabs, breadcrumb, notes.
 - **Label** (Figtree 800, 12px, 0.1–0.12em, capitals): table column heads, figure labels, contact field names. Labels name data; they never sit above a heading.
 - **Figures** (Nunito 900, clamp(22px, 2.4vw, 32px), tabular numerals): transparency totals.
+- **Book text** (Literata 400, 17.5px, 1.75; 16.5px on phones): the Constitution and By-Laws only. Article titles Literata 600 clamp(26px, 3vw, 34px) centered; sub-heads Literata 600 19px; running heads italic 13px; folios italic 14px. Literata loads only on that page.
 
 ### Named Rules
 **The Numbers Line Up Rule.** Money and counts always use tabular numerals, right-aligned in tables, with ₱ and two decimals.
 
 **The Clear Step Rule.** Adjacent heading roles differ by at least one clear step (42 → 22 → 18 → 16). Headings wrap balanced, paragraphs wrap pretty; never add a new size without adding it to the ramp.
+
+**The One Serif Rule (public).** Literata is sanctioned for the Constitution and By-Laws book pages only, the one legal document on the site. Every other public surface stays in Nunito and Figtree.
 
 **The Rounded Not Scripted Rule (public).** Personality comes from Nunito's weight and the per-letter color, never from a hand-script face. "Candelaria" stays italic Nunito Black.
 
@@ -432,7 +435,7 @@ Portal spacing runs on a 4px base: 4, 8, 12, 16, 24, 32, 48, 72, 104px (`--space
 
 **Public site (Persuade / Read).** A sticky white header (97% white, 10px backdrop blur, hairline bottom) topped by a 6px four-color ribbon, over a 1200px centered column with a 24px gutter (16px under 560px). The home hero fills the first viewport (100svh less the header) and centers the chevrons, name, tagline and two actions, with the countryside pinned along its bottom edge (1600 × 580 aspect, at least 260px tall). Under 700px the hero is no longer full-height, and the scene keeps at least 250px with its own phone palm set. Below it, the destinations stack in a single 980px column on a pale green-to-white fade.
 
-Inner pages open with the holographic page head (at least 440px tall; breadcrumb, logo mark, title and lead on the left over a pale wash, the page scene full-bleed behind them; at 860px and below the scene becomes a 250px band along the bottom), then the section tabs, then full-width sections 72px apart (48px under 860px) separated by hairlines, alternating white and the page's tint. Long documents (Introduction, Constitution) read in one 860px column; the section tabs are their contents. Two-column splits, feature cards, numbered lists and the contact grid collapse to one column under 860px; the nav becomes a menu button under 960px.
+Inner pages open with the holographic page head (at least 440px tall; breadcrumb, logo mark, title and lead on the left over a pale wash, the page scene full-bleed behind them; at 860px and below the scene becomes a 250px band along the bottom), then the section tabs, then full-width sections 72px apart (48px under 860px) separated by hairlines, alternating white and the page's tint. The Introduction reads in one 860px column; the Constitution and By-Laws read as a 760px stack of book pages on a lavender band. The section tabs are their contents. Two-column splits, feature cards, numbered lists and the contact grid collapse to one column under 860px; the nav becomes a menu button under 960px.
 
 Public spacing runs on `--s1`–`--s9`: 4, 8, 12, 16, 24, 32, 48, 72, 112px.
 
@@ -497,6 +500,7 @@ Friendly, solid and confident.
 - **Style:** white, 1px hairline border, 8px radius, 44px minimum height, labels above in bold.
 - **Focus:** the border turns Lagoon Cyan with a 3px soft cyan ring (rgba(85, 184, 199, 0.18)); keyboard focus elsewhere shows a 3px cyan outline.
 - **Hints and errors:** hints in 13px Quiet Slate below the field; errors arrive as rose flash messages at the top of the page.
+- **Password show/hide:** a 40px eye button inside the right end of every password field (the field reserves 52px), drawn SVG eye and eye-off icons (1.9 stroke), `aria-pressed` with its label switching between "Show password" and "Hide password"; Quiet Slate at rest, purple-deep on a lavender wash on hover and while pressed, a 3px purple focus outline.
 
 ### Navigation
 - **Portal sidebar:** 14px semibold links with an outline icon each (one consistent 1.75-stroke set in `templates/_icons.html`), uppercase 12px group labels, a lavender pill and purple icon for the current page, a purple count badge for waiting export requests. Icons are drawn SVG, never emoji or glyphs.
@@ -509,6 +513,14 @@ Rows on a pale lavender-gray tint, each with a 34px tinted icon square (amber fo
 
 ### Ledger Table (signature)
 The portal's main workhorse: a white card with a toolbar, then a full-width table whose header row is lavender with purple-deep, letter-spaced column titles. Every column title is a button with a ▾ that opens a sort-and-filter menu. Money columns are right-aligned tabular figures, empty cells show a pale "—", and row actions (Edit, Delete) sit right-aligned as link buttons. A stat strip in the page header (uppercase labels over 24px Figure numbers) updates live as filters change.
+
+### Sign-in Page (portal entry)
+The portal's sign-in page is the threshold between the two worlds: a split screen with the public world on the left and the portal's sign-in card on the right.
+- **Left:** the pastel field and white grid, the logo mark, "Kaya Natin!" (Logo Violet and Display Cyan, Nunito 1000), spaced "YOUTH", an italic Text Pink "Candelaria" and the tagline in Text Violet. The name floats 8px on a 6s loop. The pixel countryside runs along the bottom (day only, wide palm set) under a "Back to the website" ghost pill at the top left.
+- **Right:** the portal sign-in card, up to 420px wide, with 20px corners and a soft drop shadow.
+- **Phones (860px and below):** the art becomes a band on top and the card overlaps it by 40px.
+- **Reduced motion:** the float stops.
+This is the only portal page that borrows public tokens.
 
 ### Dialogs
 Centered modal cards (16px radius, up to 680px wide, 480px for confirmations) with a header row (Section-size purple-deep title and a round × close button), a scrolling body and a footer with Cancel and the main action. All add, edit, delete and confirm flows use dialogs, not inline forms.
@@ -576,6 +588,15 @@ A white card (2px soft rule, 24px corners, 16px padding) in an auto-filling grid
 ### Partners Strip (signature, public)
 On every public page, just above the footer: a band fading from white to #f6f3ff under a hairline, the heading "Our partners and collaborators" and a short line, then a marquee of logo tiles (200 × 96px, 20px corners, white with a 2px dashed #cfc8e6 border while they are placeholders). The tile set is duplicated so it slides seamlessly (40s linear, a half-width loop), the edges fade out under an 8% mask, and the slide pauses on hover. Under reduced motion it stops and the row scrolls sideways instead. Real logos replace the placeholders one for one; never invent partner names.
 
+### Book Pages (signature, public, Constitution and By-Laws)
+The legal document reads as a stack of book pages (`.book` / `.sheet`), up to 760px wide with 48px between pages, on a lavender band.
+- **Paper:** cream #fbf7ec with ink #2b2620 and muted #6b5f4f, a soft binding shade along the left edge (brown at 12% fading out by 7%), 3px corners at the spine and 10px at the fore-edge. Two paper edges peek out below right as offset shadows (#efe7d3 at 5px, #e6dcc4 at 10px) over a soft brown drop shadow.
+- **Setting:** Literata, justified with hyphenation on desktop, left-aligned on phones; 64px 72px 56px padding (44px 24px 36px 30px on phones).
+- **Running heads and folios:** the running head alternates like a real book, with the organization's name on the left of even pages and the document title on the right of odd pages, over a hairline. Each page ends in a centered italic folio.
+- **Titles:** centered, with the article number in spaced small caps in the line's head colour above the name, and a drawn rule-with-diamond ornament below.
+- **Contents:** the first page lists each article with dotted leaders and old-style page numbers, linking to the article.
+- **Motion:** pages settle in from a 5° page turn (rotateY, 10px offset, 55% opacity) as they scroll into view (0.9s ease-out); off on phones and under reduced motion. Text selection is a pale gold.
+
 ### Public Footer
 A Night band under the 6px four-color ribbon (hard stops, a quarter each): organization name and description, Explore and Contact link lists in 80–88% white, and a bottom row with the year and the Officers' portal link. The closing call-to-action band uses the same Night and ribbon with a gold button.
 
@@ -611,6 +632,7 @@ Entrances use `cubic-bezier(0.16, 1, 0.3, 1)` (0.7–0.9s); loops are slow (floa
 - **Don't** give one public page two line colors, or reuse the portal's Segoe UI ramp, gradient buttons or lavender pills on the public site.
 - **Don't** type chevrons, arrows or icons as glyphs or emoji.
 - **Don't** set "Candelaria" or any public heading in a script face, and don't add mascots or cartoon type.
+- **Don't** use Literata, or any serif, outside the Constitution and By-Laws book pages.
 - **Don't** redraw the countryside as smooth vector curves or replace it with stock photography; keep it crisp-edged pixel art on one grid.
 - **Don't** use Display Cyan (#1897ab) below 24px bold.
 - **Don't** put words, numbers or invented facts in page scenes, or draw them as smooth vector or clip art.

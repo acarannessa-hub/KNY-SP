@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..1000&family=Figtree:ital,wght@0,400..800;1,400..600&display=swap">
     <link rel="stylesheet" href="{{ url_for('public_static', filename='css/public.css') }}">
+    {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
     {% include "site_header.html" %}

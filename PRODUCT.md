@@ -20,7 +20,7 @@ The site is a real organization website for day-to-day use, not an academic exer
 
 The website for Kaya Natin! Youth – Candelaria, a youth organization in Candelaria. It has two halves:
 
-- A **public site** that introduces the organization (introduction, history, mission and vision, eight thematic advocacies, roster, events, contact) and publishes its finances openly.
+- A **public site** that introduces the organization (introduction, history, mission and vision, constitution and by-laws, eight thematic advocacies, roster, achievements, events, contact), shows the partner organizations it has worked with, and publishes its finances openly.
 - A **private officers' portal** for financial management, user management (members, accounts, notifications) and export management.
 
 Success means officers can keep the books and the roster accurate without spreadsheets drifting out of sync, members are reliably told about dues, meetings and events, and anyone in the community can see where the organization's money comes from and goes.
@@ -44,7 +44,7 @@ Financial transparency is the point, not a feature. The database is the official
 - **Export management:** Excel, CSV and PDF; the monthly summary (no personal data) downloads at once; anything with personal data needs an admin's password or an approved, expiring request.
 - **Removed:** attendance tracking was deliberately removed; do not reintroduce it without a new decision.
 - **Cost:** everything must stay on free tiers. Flag anything that would cost money (Gmail allows about 500 emails a day).
-- **Open:** the public Looker Studio report is not yet connected; the "expected dues per member per quarter" amount is undecided.
+- **Open:** the public Looker Studio report is not yet connected; the "expected dues per member per quarter" amount is undecided; the public contact form does not send messages yet; the organization's original logo file (high-resolution or vector) is still to be supplied.
 
 ## Brand Commitments
 
@@ -57,6 +57,7 @@ Financial transparency is the point, not a feature. The database is the official
 ## Evidence on Hand
 
 - Real financial data: the treasurer's spreadsheets (kept outside the repository; they contain personal data and must never be committed).
+- Achievements (awards, recognitions, milestones) and partner organizations are real but not yet supplied: the Achievements page and the partners logo strip show placeholders until the organization provides names, logos and details. Never invent awards, partners or logos.
 - Public-site text is **mostly not yet written** (the tagline is now real): home, introduction, nature, history, mission, vision, the eight advocacies and their focus areas are placeholders. The organization will supply real text and photos later. Never invent mission statements, advocacy titles, history, testimonials, member names or statistics to fill them.
 
 ## Product Principles
