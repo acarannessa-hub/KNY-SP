@@ -2,6 +2,13 @@
 {% block title %}Announcements & Events – Kaya Natin! Youth{% endblock %}
 {% block body_class %}page-events{% endblock %}
 
+{% macro when(e) -%}
+{{ local(e.starts_at).strftime("%B") }} {{ local(e.starts_at).day }}, {{ local(e.starts_at).year }}
+{%- endmacro %}
+{% macro clock(e) -%}
+{{ (local(e.starts_at).strftime("%I:%M %p")).lstrip("0") }}
+{%- endmacro %}
+
 {% block content %}
 <header class="page-head">
     {% include "_art_events.html" %}
@@ -13,62 +20,87 @@
     </div>
 </header>
 
+{% if featured %}
 <section class="section">
     <div class="wrap">
-        <h2 class="sr-only">Featured announcement</h2>
+        <h2 class="sr-only">Featured</h2>
         <article class="feature">
-            <div class="feature-media" aria-hidden="true">[PLACEHOLDER]</div>
+            {% if featured.image_path %}
+            <img class="feature-photo" src="{{ photo_url(featured.image_path) }}" alt="Photo for {{ featured.title }}" loading="eager">
+            {% else %}
+            <div class="feature-media" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+            </div>
+            {% endif %}
             <div class="feature-body">
-                <span class="pill">Featured</span>
-                <h3 class="placeholder title-lg">[SPECIAL ANNOUNCEMENT / EVENT TITLE]</h3>
+                <h3 class="title-lg">{{ featured.title }}</h3>
                 <div class="event-meta">
-                    <span><strong>Date:</strong> <span class="placeholder">[DATE]</span></span>
-                    <span><strong>Time:</strong> <span class="placeholder">[TIME]</span></span>
-                    <span><strong>Location:</strong> <span class="placeholder">[LOCATION]</span></span>
+                    {% if featured.kind == "announcement" %}
+                    <span><strong>Posted:</strong> {{ when(featured) }}</span>
+                    {% else %}
+                    <span><strong>Date:</strong> {{ when(featured) }}</span>
+                    <span><strong>Time:</strong> {{ clock(featured) }}</span>
+                    {% if featured.location %}<span><strong>Location:</strong> {{ featured.location }}</span>{% endif %}
+                    {% endif %}
                 </div>
-                <p class="placeholder">[PLACEHOLDER: Write a short description of the featured announcement or event.]</p>
-                <p class="placeholder">[PLACEHOLDER: Add additional information, instructions, registration details, or reminders.]</p>
+                {% if featured.description %}<p class="event-text">{{ featured.description }}</p>{% endif %}
             </div>
         </article>
     </div>
 </section>
+{% endif %}
 
 <section class="section section-tint">
     <div class="wrap">
         <div class="section-head"><div><h2>Upcoming events</h2></div></div>
+        {% if events %}
         <ul class="event-list">
-            {% for i in range(3) %}
-            <li class="event">
-                <span class="event-date placeholder">[DATE]<br>[TIME]</span>
+            {% for e in events %}
+            <li class="event{% if e.image_path %} has-photo{% endif %}">
+                <span class="event-date">{{ local(e.starts_at).strftime("%b") }} {{ local(e.starts_at).day }}<br>{{ clock(e) }}</span>
                 <div>
-                    <h3 class="placeholder">[EVENT TITLE]</h3>
-                    <p class="placeholder">[PLACEHOLDER: Short event description.]</p>
-                    <div class="event-meta"><span><strong>Location:</strong> <span class="placeholder">[LOCATION]</span></span></div>
+                    <h3>{{ e.title }}</h3>
+                    {% if e.description %}<p class="event-text">{{ e.description }}</p>{% endif %}
+                    <div class="event-meta">
+                        <span><strong>Date:</strong> {{ when(e) }}</span>
+                        {% if e.location %}<span><strong>Location:</strong> {{ e.location }}</span>{% endif %}
+                    </div>
                 </div>
+                {% if e.image_path %}<img class="event-photo" src="{{ photo_url(e.image_path) }}" alt="Photo for {{ e.title }}" loading="lazy">{% endif %}
             </li>
             {% endfor %}
         </ul>
-        <div class="empty-state mt-5">
-            <h3>No upcoming events</h3>
-            <p class="placeholder">[PLACEHOLDER: Message to display when there are currently no scheduled events.]</p>
+        {% else %}
+        <div class="empty-state">
+            <h3>No upcoming events right now</h3>
+            <p>New activities are posted here as soon as they're scheduled. Check back soon.</p>
         </div>
+        {% endif %}
     </div>
 </section>
 
 <section class="section">
     <div class="wrap">
         <div class="section-head"><div><h2>Special announcements</h2></div></div>
+        {% if announcements %}
         <ul class="event-list">
-            {% for i in range(3) %}
-            <li class="event">
-                <span class="event-date placeholder">[DATE POSTED]</span>
+            {% for a in announcements %}
+            <li class="event{% if a.image_path %} has-photo{% endif %}">
+                <span class="event-date">{{ local(a.starts_at).strftime("%b") }} {{ local(a.starts_at).day }}</span>
                 <div>
-                    <h3 class="placeholder">[ANNOUNCEMENT TITLE]</h3>
-                    <p class="placeholder">[PLACEHOLDER: Announcement content.]</p>
+                    <h3>{{ a.title }}</h3>
+                    {% if a.description %}<p class="event-text">{{ a.description }}</p>{% endif %}
                 </div>
+                {% if a.image_path %}<img class="event-photo" src="{{ photo_url(a.image_path) }}" alt="Photo for {{ a.title }}" loading="lazy">{% endif %}
             </li>
             {% endfor %}
         </ul>
+        {% else %}
+        <div class="empty-state">
+            <h3>No announcements at the moment</h3>
+            <p>Notices from the organization will appear here.</p>
+        </div>
+        {% endif %}
     </div>
 </section>
 {% endblock %}

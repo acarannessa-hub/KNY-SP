@@ -63,6 +63,7 @@ from services.notifications import messages as notify_messages
 from services.notifications import service as notify
 from services import accounts
 from services import exports
+from services import event_images
 
 
 # ==================================================
@@ -294,10 +295,38 @@ def public_financial_dashboard():
 
 @app.route("/events")
 def public_events():
-
+    now = datetime.now(timezone.utc)
+    try:
+        items = Event.query.filter(Event.is_public.is_(True), Event.status == "scheduled") \
+            .order_by(Event.starts_at).all()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Public events could not be loaded.")
+        items = []
+    shown = [e for e in items
+             if _still_current(e, now - (EVENT_GRACE if e.kind != "announcement" else timedelta(0)))]
+    events = [e for e in shown if e.kind != "announcement"]
+    announcements = sorted((e for e in shown if e.kind == "announcement"),
+                           key=lambda e: notify_messages.as_utc(e.starts_at), reverse=True)
+    announcements = [a for a in announcements if notify_messages.as_utc(a.starts_at) <= now]
+    featured = next((e for e in events + announcements if e.is_featured), None)
     return render_template(
-        "public/events.html"
+        "public/events.html",
+        featured=featured,
+        events=[e for e in events if e is not featured],
+        announcements=[a for a in announcements if a is not featured],
+        local=notify_messages.local,
+        photo_url=event_images.url_for_path,
     )
+
+
+@app.route("/event-images/<path:name>")
+def local_event_image(name):
+    """Local development only: photos saved without Supabase Storage."""
+    full = event_images.local_path(name)
+    if not full:
+        abort(404)
+    return send_from_directory(os.path.dirname(full), os.path.basename(full), max_age=86400)
 
 
 @app.route(
@@ -1231,7 +1260,9 @@ def send_reset_link_admin(user_id):
 # unique keys guarantee nobody receives the same email twice.
 # ==================================================
 
-EVENT_KINDS = {"meeting": "Meeting", "event": "Event"}
+EVENT_KINDS = {"meeting": "Meeting", "event": "Event", "announcement": "Announcement"}
+# Announcements are website notices: no automatic reminders, shown until "show until".
+ANNOUNCEMENT_DAYS = 30
 
 
 class _Form(dict):
@@ -1284,21 +1315,57 @@ def _event_from_form(form):
     day = (form.get("date") or "").strip()
     clock = (form.get("time") or "").strip()
     if not title:
-        return None, "Give the meeting or event a title."
+        return None, "Give it a title."
     if kind not in EVENT_KINDS:
-        return None, "Choose Meeting or Event."
+        return None, "Choose Meeting, Event or Announcement."
+    if kind == "announcement" and not clock:
+        clock = "08:00"
     try:
         local_dt = datetime.strptime(f"{day} {clock}", "%Y-%m-%d %H:%M")
     except ValueError:
-        return None, "Enter a valid date and start time."
+        return None, "Enter a valid date and start time." if kind != "announcement" else "Enter the date to post it."
     starts_at = local_dt.replace(tzinfo=notify_messages.MANILA).astimezone(timezone.utc)
+    show_until = None
+    if kind == "announcement":
+        until = (form.get("show_until") or "").strip()
+        if until:
+            try:
+                show_until = (datetime.strptime(until, "%Y-%m-%d").replace(hour=23, minute=59)
+                              .replace(tzinfo=notify_messages.MANILA).astimezone(timezone.utc))
+            except ValueError:
+                return None, "Enter a valid “show until” date."
+            if show_until < starts_at:
+                return None, "“Show until” must be on or after the posting date."
+        else:
+            show_until = starts_at + timedelta(days=ANNOUNCEMENT_DAYS)
+    is_public = bool(form.get("is_public")) or kind == "announcement"
     return {
         "title": title[:200],
         "kind": kind,
         "starts_at": starts_at,
         "location": (form.get("location") or "").strip()[:255] or None,
         "description": (form.get("description") or "").strip() or None,
+        "is_public": is_public,
+        "is_featured": bool(form.get("is_featured")) and is_public,
+        "show_until": show_until,
     }, ""
+
+
+def _apply_event_photo(event, files, form):
+    """Attach, replace or remove the event photo. Returns an error message or ""."""
+    upload = files.get("photo") if files else None
+    if upload and upload.filename:
+        try:
+            new_path = event_images.save(upload)
+        except event_images.ImageError as error:
+            return str(error)
+        if event.image_path:
+            event_images.delete(event.image_path)
+        event.image_path = new_path
+    elif form.get("remove_photo") and event.image_path:
+        event_images.delete(event.image_path)
+        event.image_path = None
+    return ""
 
 
 def _event_snapshot(event):
@@ -1306,7 +1373,8 @@ def _event_snapshot(event):
         "title": event.title, "kind": event.kind,
         "starts_at": notify_messages.when_text(event.starts_at),
         "location": event.location or "", "description": event.description or "",
-        "status": event.status,
+        "status": event.status, "on_website": bool(event.is_public),
+        "featured": bool(event.is_featured), "photo": bool(event.image_path),
     }
 
 
@@ -1316,8 +1384,7 @@ def _event_snapshot(event):
 def manage_events():
     now = datetime.now(timezone.utc)
     events = Event.query.order_by(Event.starts_at).all()
-    upcoming = [e for e in events
-                if e.status == "scheduled" and notify_messages.as_utc(e.starts_at) > now]
+    upcoming = [e for e in events if e.status == "scheduled" and _still_current(e, now)]
     past = sorted((e for e in events if e not in upcoming),
                   key=lambda e: notify_messages.as_utc(e.starts_at), reverse=True)[:50]
     sent_counts = dict(
@@ -1335,6 +1402,7 @@ def manage_events():
         local=notify_messages.local,
         when_text=notify_messages.when_text,
         kinds=EVENT_KINDS,
+        photo_url=event_images.url_for_path,
         reachable_count=len(reachable),
         missing_count=len(missing),
         email_ready=notify_mailer.is_configured(),
@@ -1363,14 +1431,20 @@ def add_event():
         flash(error, "danger")
         return redirect(url_for("manage_events"))
     event = Event(status="scheduled", created_by=_actor_label(), **values)
+    photo_error = _apply_event_photo(event, request.files, request.form)
     db.session.add(event)
     db.session.flush()
     finance_records.audit("create", "event", actor=current_user, record_id=event.id,
                           summary=f"Scheduled {event.kind} “{event.title}”",
                           after=_event_snapshot(event))
     db.session.commit()
-    flash(f"“{event.title}” scheduled. Members get automatic email reminders 3 days and 1 day before.", "success")
-    if request.form.get("announce"):
+    if event.kind == "announcement":
+        flash(f"“{event.title}” posted{' on the website' if event.is_public else ''}.", "success")
+    else:
+        flash(f"“{event.title}” scheduled. Members get automatic email reminders 3 days and 1 day before.", "success")
+    if photo_error:
+        flash(f"Saved without the photo: {photo_error}", "danger")
+    if request.form.get("announce") and event.kind != "announcement":
         batch_id = request.form.get("batch_id") or notify.new_batch_id()
         result = _announce(event, batch_id, notify_messages.event_announcement,
                            "event_announcement", "Announcement")
@@ -1392,11 +1466,14 @@ def edit_event(event_id):
     before = _event_snapshot(event)
     for key, value in values.items():
         setattr(event, key, value)
+    photo_error = _apply_event_photo(event, request.files, request.form)
     finance_records.audit("update", "event", actor=current_user, record_id=event.id,
                           summary=f"Edited {event.kind} “{event.title}”",
                           before=before, after=_event_snapshot(event))
     db.session.commit()
-    flash("Changes saved. Use “Email members” if they should know about the change.", "success")
+    flash("Changes saved." + ("" if event.kind == "announcement" else " Use “Email members” if they should know about the change."), "success")
+    if photo_error:
+        flash(f"Other changes saved, but not the photo: {photo_error}", "danger")
     return redirect(url_for("manage_events"))
 
 
@@ -1458,6 +1535,7 @@ def delete_event(event_id):
     finance_records.audit("delete", "event", actor=current_user, record_id=event.id,
                           summary=f"Deleted {event.kind} “{event.title}”",
                           before=_event_snapshot(event))
+    event_images.delete(event.image_path)
     db.session.delete(event)
     db.session.commit()
     flash("Deleted. Emails already sent stay in the email history.", "success")
@@ -2279,7 +2357,40 @@ def _cron_authorized():
     return hmac.compare_digest(supplied, f"Bearer {secret}")
 
 
+def _still_current(event, now):
+    """Meetings/events: until they start. Announcements: until their show-until day ends."""
+    if event.kind == "announcement":
+        until = notify_messages.as_utc(event.show_until) if event.show_until else None
+        return until is None or until > now
+    return notify_messages.as_utc(event.starts_at) > now
+
+
+EVENT_GRACE = timedelta(hours=12)   # an event stays listed (as "today") until half a day after it starts
+
+
+def cleanup_past_event_images(now=None):
+    """Delete photos of items that are over or cancelled, so storage stays small."""
+    now = now or datetime.now(timezone.utc)
+    removed = 0
+    for event in Event.query.filter(Event.image_path.isnot(None)).all():
+        over = event.status != "scheduled" or (
+            not _still_current(event, now - (EVENT_GRACE if event.kind != "announcement" else timedelta(0))))
+        if over and event_images.delete(event.image_path):
+            event.image_path = None
+            removed += 1
+    if removed:
+        db.session.commit()
+    return removed
+
+
 def _run_reminders_safely():
+    try:
+        removed = cleanup_past_event_images()
+        if removed:
+            app.logger.info("Removed %s finished event photo(s).", removed)
+    except Exception:
+        db.session.rollback()
+        app.logger.exception("Event photo clean-up failed.")
     try:
         return notify.run_daily_reminders()
     except Exception:   # a reminder problem must never break the keep-alive

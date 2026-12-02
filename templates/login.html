@@ -12,19 +12,20 @@
 </head>
 <body class="auth-body">
     <main class="auth-split">
-        <aside class="auth-art">
+        <div class="auth-art" aria-hidden="true">
             {% include "public/_countryside.html" %}
-            <div class="auth-art-inner">
-                {% include "public/_logo_mark.html" %}
-                <p class="auth-art-name">
-                    <span class="auth-art-top"><span class="c-violet">Kaya</span> <span class="c-lagoon">Natin!</span></span>
-                    <span class="auth-art-youth">YOUTH</span>
-                    <span class="auth-art-place">Candelaria</span>
-                </p>
-                <p class="auth-art-tagline">Basta't sama-sama, Kaya Natin!</p>
-            </div>
-            <a class="auth-art-back" href="{{ url_for('public_home') }}">Back to the website</a>
-        </aside>
+        </div>
+        <a class="auth-art-back" href="{{ url_for('public_home') }}">Back to the website</a>
+
+        <div class="auth-center">
+        <div class="auth-art-inner">
+            {% include "public/_logo_mark.html" %}
+            <p class="auth-art-name">
+                <span class="auth-art-top"><span class="c-violet">Kaya</span> <span class="c-lagoon">Natin!</span></span>
+                <span class="auth-art-youth">YOUTH</span>
+                <span class="auth-art-place">Candelaria</span>
+            </p>
+        </div>
 
         <section class="auth-box auth-box-split" aria-labelledby="signin-title">
             <h1 id="signin-title">Welcome back</h1>
@@ -56,6 +57,8 @@
 
             <a href="{{ url_for('forgot_password') }}" class="forgot-password">Forgot your password?</a>
         </section>
+        <p class="auth-art-tagline">Basta't sama-sama, Kaya Natin!</p>
+        </div>
     </main>
     <script>
         // Show or hide the typed password.

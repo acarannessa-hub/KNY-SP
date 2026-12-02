@@ -32,9 +32,30 @@
             <input id="{{ prefix }}_time" type="time" name="time" required value="{{ local(e.starts_at).strftime('%H:%M') if e else '' }}">
         </div>
         <div class="form-field form-field-full">
-            <label for="{{ prefix }}_description">Details for members</label>
-            <textarea id="{{ prefix }}_description" name="description" rows="3" placeholder="Agenda, what to bring, dress code…">{{ e.description or '' if e else '' }}</textarea>
+            <label for="{{ prefix }}_description">Details</label>
+            <textarea id="{{ prefix }}_description" name="description" rows="3" placeholder="Agenda, what to bring, dress code, or the announcement text…">{{ e.description or '' if e else '' }}</textarea>
         </div>
+        <div class="form-field only-announcement">
+            <label for="{{ prefix }}_show_until">Show on the website until</label>
+            <input id="{{ prefix }}_show_until" type="date" name="show_until" value="{{ local(e.show_until).strftime('%Y-%m-%d') if e and e.show_until else '' }}">
+            <span class="field-hint">Leave empty for 30 days.</span>
+        </div>
+        <fieldset class="form-field form-field-full website-fields">
+            <legend>Public website</legend>
+            <label class="check-row not-announcement"><input type="checkbox" name="is_public" value="1" data-public {% if (e and e.is_public) or (not e and kinds|first != "meeting") %}checked{% endif %}> Show on the website's Events page</label>
+            <label class="check-row"><input type="checkbox" name="is_featured" value="1" {% if e and e.is_featured %}checked{% endif %}> Feature it at the top of the Events page</label>
+            <div class="photo-field">
+                <label for="{{ prefix }}_photo">Photo or poster <span class="muted">(optional, JPG/PNG/WebP, up to 4 MB)</span></label>
+                {% if e and e.image_path %}
+                <div class="photo-current">
+                    <img src="{{ photo_url(e.image_path) }}" alt="" width="96" height="64" loading="lazy">
+                    <label class="check-row"><input type="checkbox" name="remove_photo" value="1"> Remove this photo</label>
+                </div>
+                {% endif %}
+                <input id="{{ prefix }}_photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+                <span class="field-hint">Shrunk automatically. Deleted once it's over, to keep storage free.</span>
+            </div>
+        </fieldset>
     </div>
 {% endmacro %}
 
@@ -42,8 +63,8 @@
     <main class="private-container ledger-page">
         <header class="ledger-header">
             <div>
-                <h1>Meetings &amp; events</h1>
-                <p>Schedule a meeting or event and members are emailed a reminder automatically <strong>3 days before</strong> and <strong>the day before</strong> (around 8:00 AM). You can also email them right away.</p>
+                <h1>Meetings, events &amp; announcements</h1>
+                <p>Schedule a meeting or event and members are emailed a reminder automatically <strong>3 days before</strong> and <strong>the day before</strong> (around 8:00 AM). Events and announcements can also appear on the public website's Events page.</p>
             </div>
             <dl class="ledger-stats">
                 <div><dt>Upcoming</dt><dd>{{ upcoming|length }}</dd></div>
@@ -60,22 +81,23 @@
         <section class="card ledger-card">
             <div class="ledger-toolbar">
                 <h2>Upcoming</h2>
-                <button class="btn btn-primary" type="button" data-open="add-event">+ Schedule meeting or event</button>
+                <button class="btn btn-primary" type="button" data-open="add-event">+ Add meeting, event or announcement</button>
             </div>
             {% if upcoming %}
             <div class="table-responsive">
                 <table class="ledger-table">
-                    <thead><tr><th>When</th><th>What</th><th>Where</th><th>Automatic reminders</th><th>Emails sent</th><th class="actions-col"><span class="sr-only">Actions</span></th></tr></thead>
+                    <thead><tr><th>When</th><th>What</th><th>Where</th><th>Website</th><th>Automatic reminders</th><th>Emails sent</th><th class="actions-col"><span class="sr-only">Actions</span></th></tr></thead>
                     <tbody>
                     {% for e in upcoming %}
                     <tr>
                         <td class="nowrap">{{ when_text(e.starts_at) }}</td>
                         <td><span class="pill pill-kind-{{ e.kind }}">{{ kinds[e.kind] }}</span> {{ e.title }}</td>
                         <td>{{ e.location or "—" }}</td>
-                        <td class="muted">{{ next_note[e.id] }}</td>
+                        <td>{% if e.is_public %}<span class="pill pill-paid">Shown</span>{% if e.is_featured %} <span class="pill pill-kind-event">Featured</span>{% endif %}{% else %}<span class="muted">Hidden</span>{% endif %}{% if e.image_path %} <span class="muted">· photo</span>{% endif %}</td>
+                        <td class="muted">{% if e.kind == "announcement" %}None (until {{ local(e.show_until).strftime('%b %d') if e.show_until else '—' }}){% else %}{{ next_note[e.id] }}{% endif %}</td>
                         <td>{{ sent_counts.get(e.id, 0) }}</td>
                         <td class="row-actions">
-                            <button class="link-btn" type="button" data-open="email-{{ e.id }}">Email members</button>
+                            {% if e.kind != "announcement" %}<button class="link-btn" type="button" data-open="email-{{ e.id }}">Email members</button>{% endif %}
                             <button class="link-btn" type="button" data-open="edit-{{ e.id }}">Edit</button>
                             <button class="link-btn danger-link" type="button" data-open="cancel-{{ e.id }}">Cancel</button>
 
@@ -97,7 +119,7 @@
                             </dialog>
 
                             <dialog id="edit-{{ e.id }}" class="ledger-dialog" aria-labelledby="edit-title-{{ e.id }}">
-                                <form method="POST" action="{{ url_for('edit_event', event_id=e.id) }}">
+                                <form method="POST" action="{{ url_for('edit_event', event_id=e.id) }}" enctype="multipart/form-data" data-event-form>
                                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                     <header class="dialog-header"><h2 id="edit-title-{{ e.id }}">Edit {{ kinds[e.kind]|lower }}</h2><button class="dialog-x" type="button" data-close aria-label="Close">×</button></header>
                                     <div class="dialog-body">{{ event_fields(e, "e" ~ e.id) }}</div>
@@ -124,7 +146,7 @@
                 </table>
             </div>
             {% else %}
-            <div class="empty-state"><p>Nothing scheduled. Press <strong>Schedule meeting or event</strong> to add one.</p></div>
+            <div class="empty-state"><p>Nothing scheduled. Press <strong>Add meeting, event or announcement</strong> to add one.</p></div>
             {% endif %}
         </section>
 
@@ -161,19 +183,41 @@
         {% endif %}
 
         <dialog id="add-event" class="ledger-dialog" aria-labelledby="add-event-title">
-            <form method="POST" action="{{ url_for('add_event') }}">
+            <form method="POST" action="{{ url_for('add_event') }}" enctype="multipart/form-data" data-event-form>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="batch_id" value="{{ batch_id }}-new">
-                <header class="dialog-header"><h2 id="add-event-title">Schedule a meeting or event</h2><button class="dialog-x" type="button" data-close aria-label="Close">×</button></header>
+                <header class="dialog-header"><h2 id="add-event-title">Add a meeting, event or announcement</h2><button class="dialog-x" type="button" data-close aria-label="Close">×</button></header>
                 <div class="dialog-body">
                     {{ event_fields() }}
-                    <label class="check-row"><input type="checkbox" name="announce" value="1" {% if not email_ready %}disabled{% endif %}> Also email all members about it now</label>
-                    <p class="muted">Times are Philippine time. Reminders go out automatically 3 days and 1 day before.</p>
+                    <label class="check-row not-announcement"><input type="checkbox" name="announce" value="1" {% if not email_ready %}disabled{% endif %}> Also email all members about it now</label>
+                    <p class="muted">Times are Philippine time. Meetings and events get automatic reminders 3 days and 1 day before; announcements don't.</p>
                 </div>
-                <footer class="dialog-footer"><button class="btn btn-secondary" type="button" data-close>Close</button><button class="btn btn-primary" type="submit">Schedule</button></footer>
+                <footer class="dialog-footer"><button class="btn btn-secondary" type="button" data-close>Close</button><button class="btn btn-primary" type="submit">Save</button></footer>
             </form>
         </dialog>
     </main>
+    <script>
+        // Announcements: no time or reminders, always on the website, with a "show until" date.
+        document.querySelectorAll("[data-event-form]").forEach(function (form) {
+            var kind = form.querySelector("select[name=kind]");
+            var time = form.querySelector("input[name=time]");
+            function sync() {
+                var ann = kind.value === "announcement";
+                form.querySelectorAll(".only-announcement").forEach(function (el) { el.hidden = !ann; });
+                form.querySelectorAll(".not-announcement").forEach(function (el) { el.hidden = ann; });
+                time.required = !ann;
+                time.closest(".form-field").hidden = ann;
+            }
+            kind.addEventListener("change", function () {
+                var pub = form.querySelector("[data-public]");
+                if (pub && !form.dataset.touched) { pub.checked = kind.value !== "meeting"; }
+                sync();
+            });
+            var pub = form.querySelector("[data-public]");
+            if (pub) { pub.addEventListener("change", function () { form.dataset.touched = "1"; }); }
+            sync();
+        });
+    </script>
     <script>window.LEDGER = {};</script>
     <script src="{{ url_for('static', filename='js/ledger.js') }}"></script>
 </body>

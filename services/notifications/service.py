@@ -228,6 +228,7 @@ def run_daily_reminders(now=None, deadline=None):
         return report
     upcoming = Event.query.filter(
         Event.status == "scheduled",
+        Event.kind != "announcement",
         Event.starts_at > now,
         Event.starts_at <= now + timedelta(days=4),
     ).order_by(Event.starts_at).all()

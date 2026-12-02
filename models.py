@@ -634,6 +634,11 @@ class Event(db.Model):
     location = db.Column(db.String(255))
     description = db.Column(db.Text)
     status = db.Column(db.String(20), nullable=False, default="scheduled")
+    # Public website: shown on /events when is_public; featured goes on top.
+    is_public = db.Column(db.Boolean, nullable=False, default=False)
+    is_featured = db.Column(db.Boolean, nullable=False, default=False)
+    image_path = db.Column(db.String(255))      # object in the "event-images" bucket
+    show_until = db.Column(db.DateTime(timezone=True))   # announcements only
     created_by = db.Column(db.String(150))
     created_at = db.Column(
         db.DateTime(timezone=True),
