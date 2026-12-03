@@ -2206,6 +2206,22 @@ def delete_expense(id):
 
 # ---------------- Import (any ledger) ----------------
 
+@app.route("/financial/<ledger_key>/import-template.csv")
+@login_required
+@encoder_required
+def download_import_template(ledger_key):
+    """Blank CSV with the column headings the import understands (no data)."""
+    if ledger_key not in LEDGERS:
+        abort(404)
+    name = LEDGERS[ledger_key].label.replace(" ", "_")
+    filename = f"{name}_Q1_template.csv" if ledger_key == "membership_fees" else f"{name}_template.csv"
+    return Response(
+        finance_ingestion.template_csv(ledger_key),
+        mimetype="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
 @app.route("/financial/<ledger_key>/import", methods=["POST"])
 @login_required
 @encoder_required

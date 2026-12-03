@@ -259,3 +259,26 @@ def _read_xlsx(data):
 
 def _is_blank(values):
     return not any(str(value).strip() for value in values if value is not None)
+
+
+# --------------------------------------------------
+# Blank import templates (header row only)
+# --------------------------------------------------
+MEMBERSHIP_SHEET_COLUMNS = [
+    "Membership_ID", "Last_Name", "First_Name", "Middle_Name", "Year", "Date", "Mem_Type",
+    "Com_or_Pos", "Amount", "Payment_Method", "Reference_Number", "Status", "Balance",
+]
+
+
+def template_columns(ledger_key):
+    """Column headings for a blank import template, in the order the treasurer fills them."""
+    if ledger_key == "membership_fees":
+        return list(MEMBERSHIP_SHEET_COLUMNS)
+    return [column_title(name) for name in LEDGERS[ledger_key].field_names]
+
+
+def template_csv(ledger_key):
+    """A CSV with just the header row. UTF-8 with BOM so Excel opens it cleanly."""
+    out = io.StringIO()
+    csv.writer(out).writerow(template_columns(ledger_key))
+    return ("﻿" + out.getvalue()).encode("utf-8")

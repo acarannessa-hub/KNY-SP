@@ -2,28 +2,26 @@
 name: Kaya Natin! Youth – Candelaria
 description: Public transparency site and officers' portal for a youth organization in Candelaria.
 colors:
-  civic-purple: "#7562b5"
-  civic-purple-deep: "#5d4b9a"
-  lagoon-cyan: "#55b8c7"
-  lagoon-cyan-deep: "#31818c"
-  field-green: "#82b96b"
-  field-green-deep: "#5b8a49"
-  sunlit-yellow: "#d8cf65"
-  lavender-wash: "#e9e3f5"
-  lagoon-wash: "#e2f2f3"
-  field-wash: "#e7f2e2"
-  ink-slate: "#30323d"
-  quiet-slate: "#68717d"
-  desk-white: "#f7f8fa"
+  portal-accent: "#5d4b9a"
+  portal-accent-hover: "#4b3b84"
+  portal-accent-soft: "#efecf8"
+  portal-ink: "#1f2130"
+  portal-ink-2: "#5b6170"
+  portal-ink-3: "#8a90a0"
+  portal-canvas: "#f5f5f8"
   paper-white: "#ffffff"
-  alert-rose: "#a94f5a"
-  alert-rose-ink: "#7d3640"
-  alert-rose-wash: "#f5e5e8"
+  portal-hairline: "#e3e3ea"
+  portal-hairline-2: "#d4d4de"
+  portal-table-head: "#f7f7fa"
+  portal-danger: "#b3263e"
+  portal-danger-hover: "#951d32"
+  portal-danger-soft: "#fbeef0"
+  success-ink: "#2f6a3a"
+  success-wash: "#e8f4ea"
   caution-amber-ink: "#6b4a0b"
   caution-amber-wash: "#fbf0d9"
-  success-ink: "#315c37"
   lagoon-ink: "#1f5f69"
-  sidebar-white: "#fbfaff"
+  lagoon-wash: "#e2f2f3"
   public-violet: "#7562b5"
   public-lagoon: "#1fa2b8"
   public-leaf: "#5a9e3c"
@@ -50,48 +48,43 @@ colors:
   public-sky: "#f8f6ff"
 typography:
   headline:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
-    fontSize: "clamp(30px, 4vw, 42px)"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.025em"
-  section:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
-    fontSize: "22px"
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "28px"
     fontWeight: 700
-    lineHeight: 1.25
+    lineHeight: 1.2
     letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
+  section:
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
     fontSize: "18px"
     fontWeight: 700
-    lineHeight: 1.3
+    letterSpacing: "-0.01em"
+  title:
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 650
   figure:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
-    fontSize: "24px"
-    fontWeight: 800
-    lineHeight: 1.2
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
     fontFeature: "tnum"
   body:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.6
   ui:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
     fontSize: "14px"
-    fontWeight: 700
-    lineHeight: 1.2
+    fontWeight: 600
+    lineHeight: 1
   meta:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
     fontSize: "13px"
-    fontWeight: 400
-    lineHeight: 1.5
+    fontWeight: 500
   label:
-    fontFamily: "Segoe UI, Aptos, Arial, Helvetica, sans-serif"
-    fontSize: "12px"
-    fontWeight: 700
-    letterSpacing: "0.03em"
+    fontFamily: "Figtree, Segoe UI, system-ui, sans-serif"
+    fontSize: "11.5px"
+    fontWeight: 600
+    letterSpacing: "0.04em"
   public-hero-name:
     fontFamily: "Nunito, Segoe UI, sans-serif"
     fontSize: "clamp(58px, 15vw, 108px)"
@@ -148,8 +141,8 @@ typography:
     letterSpacing: "0.1em"
 rounded:
   control: "8px"
-  card: "12px"
-  dialog: "16px"
+  card: "10px"
+  dialog: "12px"
   pill: "999px"
   public-field: "12px"
   public-tile: "18px"
@@ -168,53 +161,70 @@ spacing:
   public-section: "72px"
 components:
   button-primary:
-    backgroundColor: "{colors.civic-purple}"
+    backgroundColor: "{colors.portal-accent}"
     textColor: "{colors.paper-white}"
     typography: "{typography.ui}"
     rounded: "{rounded.control}"
-    padding: "10px 16px"
-    height: "42px"
+    padding: "0 16px"
+    height: "38px"
   button-primary-hover:
-    backgroundColor: "{colors.civic-purple-deep}"
+    backgroundColor: "{colors.portal-accent-hover}"
   button-secondary:
-    backgroundColor: "{colors.lavender-wash}"
-    textColor: "{colors.civic-purple-deep}"
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.portal-ink}"
     typography: "{typography.ui}"
     rounded: "{rounded.control}"
-    padding: "10px 16px"
-    height: "42px"
-  button-secondary-hover:
-    backgroundColor: "{colors.lagoon-wash}"
+    padding: "0 16px"
+    height: "38px"
   button-danger:
-    backgroundColor: "{colors.alert-rose-wash}"
-    textColor: "{colors.alert-rose-ink}"
+    backgroundColor: "{colors.portal-danger}"
+    textColor: "{colors.paper-white}"
     typography: "{typography.ui}"
     rounded: "{rounded.control}"
-    padding: "10px 16px"
+    padding: "0 16px"
+    height: "38px"
+  button-danger-hover:
+    backgroundColor: "{colors.portal-danger-hover}"
+  button-text:
+    textColor: "{colors.portal-accent}"
+    typography: "{typography.ui}"
+    rounded: "6px"
+    padding: "0 8px"
+    height: "30px"
+  button-text-hover:
+    backgroundColor: "{colors.portal-accent-soft}"
+    textColor: "{colors.portal-accent-hover}"
   input-text:
     backgroundColor: "{colors.paper-white}"
-    textColor: "{colors.ink-slate}"
+    textColor: "{colors.portal-ink}"
     rounded: "{rounded.control}"
-    padding: "10px 12px"
-    height: "44px"
-  card:
+    height: "40px"
+  panel:
     backgroundColor: "{colors.paper-white}"
     rounded: "{rounded.card}"
-    padding: "26px"
+    padding: "20px 22px"
   pill-paid:
-    backgroundColor: "{colors.field-wash}"
+    backgroundColor: "{colors.success-wash}"
     textColor: "{colors.success-ink}"
     rounded: "{rounded.pill}"
-    padding: "3px 10px"
+    padding: "2px 9px"
   pill-unpaid:
-    backgroundColor: "{colors.alert-rose-wash}"
-    textColor: "{colors.alert-rose-ink}"
+    backgroundColor: "{colors.portal-danger-soft}"
+    textColor: "{colors.portal-danger}"
     rounded: "{rounded.pill}"
-    padding: "3px 10px"
+    padding: "2px 9px"
   table-header:
-    backgroundColor: "{colors.lavender-wash}"
-    textColor: "{colors.civic-purple-deep}"
-    typography: "{typography.label}"
+    backgroundColor: "{colors.portal-table-head}"
+    textColor: "{colors.portal-ink-2}"
+    typography: "{typography.meta}"
+    padding: "10px 14px"
+  nav-item-current:
+    backgroundColor: "{colors.portal-accent-soft}"
+    textColor: "{colors.portal-accent}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.control}"
+    padding: "5px 10px"
+    height: "32px"
   public-button-primary:
     backgroundColor: "{colors.public-violet}"
     textColor: "{colors.public-platform}"
@@ -285,20 +295,21 @@ components:
 
 ## Overview
 
-This project carries two worlds that share one organization and its four official colors. The **officers' portal** (`templates/`, `static/css/private.css`) is a calm workspace. The **public website** (`public_site/templates/`, `public_site/static/css/public.css`) is the organization's logo made into a place. Each world's rules apply only inside its own templates and stylesheet; never mix their tokens.
+This project carries two worlds that share one organization and its four official colors. The **officers' portal** (`templates/`, `templates/static/css/private.css`, whose final "PORTAL REFRESH (2026-12-03)" layer is normative) is a calm office tool. The **public website** (`public_site/templates/`, `public_site/static/css/public.css`) is the organization's logo made into a place. Each world's rules apply only inside its own templates and stylesheet; never mix their tokens.
 
-**Creative North Star (portal): "The Bright Civic Desk"**
+**Creative North Star (portal): "The Quiet Office"**
 
-A cheerful but businesslike workspace. The organization's four official colors bring youthful energy, but they sit on a clean, efficient desk: near-white surfaces, slate text, generous whitespace and orderly tables. Color guides the eye to what matters (the main action, a status, a total) and never competes with the numbers. The officers' portal is a calm place where volunteers record, review and approve records between activities.
+A calm, professional office tool for volunteers who record, review and approve between activities. One typeface, ink headings, white surfaces on a pale canvas, and hairlines instead of shadows. Purple appears only where you can act or where you are: buttons, links, the current page in the sidebar, an active filter. Everything else is ink and slate, so totals, statuses and the next action stand out without decoration.
 
-Surfaces are friendly and soft: rounded corners, gentle ambient shadows, and a small lift on hover tell people what is clickable without shouting. Density is moderate. Tables carry most of the portal's information, with sticky purple-tinted headers, right-aligned tabular figures and quiet row stripes. Forms open in centered dialogs rather than inline accordions.
+Density is moderate and even. Every page shares one skeleton (page header, stat strip, flat panels), one button system and one table style. Tables carry most of the information, with right-aligned tabular figures and quiet hover rows. Forms open in centered dialogs rather than inline accordions. The portal's brand moment lives on the sign-in page, which borrows the public world; inside, the portal stays plain on purpose.
 
 **Key Characteristics (portal):**
-- Four official brand colors (purple, cyan, green, yellow), led by purple, on near-white.
-- Slate ink, never pure black; muted slate for secondary text.
-- Soft, lifted cards (12px radius, ambient shadow) and 8px-rounded controls.
-- Status is always a tinted pill: green wash for good, rose for problems, amber for caution, cyan for in-between.
-- One system font stack (Segoe UI / Aptos), with bold weights doing the hierarchy work.
+- One typeface, Figtree (400–700), with tabular numerals for every figure.
+- Ink headings (#1f2130) and slate secondary text; no colored titles.
+- Purple (#5d4b9a) only for actions and the current place.
+- Flat white panels with 1px hairlines and 10px corners; no shadows, no hover lift, no gradients.
+- One button system (primary, secondary, danger, text) at 38px with 8px corners.
+- Quiet sentence-case pills and labels; small capitals only for sidebar group labels.
 
 **Creative North Star (public site): "The Logo in Its Own Countryside"**
 
@@ -318,29 +329,25 @@ Every inner page is a line in one color of the palette (violet, indigo, teal, fo
 
 ## Colors
 
-The four official organization colors in two tunings: soft with washes and inks for the portal desk, and saturated logo light with text-safe steps for the public site.
+The organization's official colors in two tunings: a single quiet purple on ink and white for the portal, and saturated logo light with text-safe steps for the public site.
 
-### Primary
-- **Civic Purple** (#7562b5): the organization's lead color. Default buttons, active highlights, the brand mark.
-- **Civic Purple Deep** (#5d4b9a): headings, links, table header text, secondary-button text, button hover. The "voice" color for anything that reads as a title.
+### Primary (portal)
+- **Accent Purple** (portal-accent): primary buttons, links, text buttons, the current sidebar item, an active filter or sort, the emphasized stat value. Hover deepens to **Accent Hover** (portal-accent-hover). **Accent Soft** (portal-accent-soft) tints the current sidebar item, the emphasized stat cell and text-button hovers.
 
-### Secondary
-- **Lagoon Cyan** (#55b8c7): partner to purple in the signature gradient (primary buttons, the Logout pill, the brand mark), focus rings and input focus borders.
-- **Lagoon Cyan Deep** (#31818c): cyan used as text on light backgrounds.
+### Neutral (portal)
+- **Ink** (portal-ink): headings, body text, table cells, labels.
+- **Ink 2** (portal-ink-2): descriptions, stat labels, table header labels, hints.
+- **Ink 3** (portal-ink-3): sidebar group labels and resting sidebar icons.
+- **Canvas** (portal-canvas): the page background.
+- **Paper White** (paper-white): panels, the sidebar, dialogs, inputs, secondary buttons.
+- **Hairlines**: portal-hairline for panel, header and table borders; portal-hairline-2 for input and secondary-button borders (hover #c4c4d0); #ededf2 between table rows.
+- **Table head** (portal-table-head): table header rows. Hover rows and dialog footers use #fafafc.
 
-### Tertiary
-- **Field Green** (#82b96b) and **Field Green Deep** (#5b8a49): success and money-in signals; the third stop of the brand-mark gradient.
-- **Sunlit Yellow** (#d8cf65): the fourth official color. Used sparingly as a highlight; never for text.
-
-### Neutral
-- **Ink Slate** (#30323d): body text and strong labels.
-- **Quiet Slate** (#68717d): descriptions, hints, secondary table text.
-- **Desk White** (#f7f8fa): page background, under a pale lavender gradient at the top of portal pages.
-- **Paper White** (#ffffff): cards, dialogs, inputs, table rows.
-- **Washes**: Lavender (#e9e3f5) for table headers, secondary buttons and hover fills; Lagoon (#e2f2f3) and Field (#e7f2e2) for tinted states.
-- **Status inks and washes**: Alert Rose (#7d3640 on #f5e5e8; solid #a94f5a for danger hover and negative money), Caution Amber (#6b4a0b on #fbf0d9), Success (#315c37 on the field wash), Lagoon ink (#1f5f69 on the lagoon wash for in-between states).
-- **Sidebar White** (#fbfaff): the portal sidebar, one step warmer than the page so navigation reads as its own layer.
-- **Hairline** (rgba(48, 50, 61, 0.1)): card borders, input borders, dividers.
+### Status (portal)
+- **Danger** (portal-danger, hover portal-danger-hover) on **Danger Soft** (portal-danger-soft): danger buttons, danger text links, Unpaid and rejected pills, negative figures.
+- **Success** (success-ink on success-wash): Paid and active pills.
+- **Caution** (caution-amber-ink on caution-amber-wash) and **Lagoon** (lagoon-ink on lagoon-wash): deferred or warning states and in-between states (partial, encoder role); attention-list icon tiles.
+- Neutral pills default to #f0f0f5 with Ink 2 text.
 
 ### Public Site: Official Four (logo light)
 - **Logo Violet** (public-violet): the first chevron, "Kaya" in the hero, the Introduction line, the lead of the four-color ribbon.
@@ -369,9 +376,11 @@ Each inner page sets one line, a deep step and a pale tint: Introduction violet 
 - **Negative money**: #b23a48.
 
 ### Named Rules
-**The Official Four Rule.** Purple, cyan, green and yellow are the organization's official colors. Keep them; don't introduce a new hue for decoration. New states use the existing washes and inks.
+**The Official Four Rule.** Purple, cyan, green and yellow are the organization's official colors. Keep them; don't introduce a new hue for decoration. The portal uses only the purple, as its accent; new portal states use the existing status washes and inks.
 
-**The Wash-Not-Fill Rule.** Status and secondary emphasis use a pale wash with a deep ink of the same hue (for example #315c37 on #e7f2e2). Saturated fills are reserved for the primary action and the brand gradient.
+**The Wash-Not-Fill Rule.** Status and secondary emphasis use a pale wash with a deep ink of the same hue (for example #2f6a3a on #e8f4ea). Saturated fills are reserved for primary and danger buttons.
+
+**The Purple Means Action Rule (portal).** In the portal, purple marks only what you can click or where you are. Headings, labels and figures stay ink.
 
 **The Text-Safe Step Rule (public).** The official four are for shapes: chevrons, ribbons, fills, markers. Type in color always uses its text-safe step (#6650a8, #0e7c8f, #3d7a29, #8a6d00, #b8397a) or the page's line where it already clears 4.5:1. The single exception is Display Cyan (#1897ab), allowed only on display type 24px bold and larger.
 
@@ -379,22 +388,20 @@ Each inner page sets one line, a deep step and a pale tint: Introduction violet 
 
 ## Typography
 
-**Display Font (portal):** Segoe UI (with Aptos, Arial, Helvetica, sans-serif)
-**Body Font (portal):** the same stack
-**Label/Mono Font (portal):** the same stack; figures use tabular numerals
+**Font (portal):** Figtree 400–700 (with Segoe UI, system-ui, sans-serif), loaded from Google Fonts on every portal template. Figures use tabular numerals.
 
-**Character:** One familiar system face that feels native on the Windows laptops and phones officers already use. Hierarchy comes from weight (700–800) and the purple-deep heading color rather than from a second typeface.
+**Character:** One clean, friendly grotesque, the same text face as the public site, so the two worlds feel related without the portal borrowing the public site's display type. Hierarchy comes from size and weight, never from color.
 
 ### Hierarchy
 Every size comes from a CSS variable in `private.css` (`--type-headline` … `--type-label`); no literal font sizes outside the ramp.
-- **Headline** (800, clamp(30px, 4vw, 42px), 1.15, -0.025em): every page title (h1), in Civic Purple Deep.
-- **Section** (700, 22px, 1.25): every h2: card, toolbar and dialog headings.
-- **Title** (700, 18px, 1.3): h3 and the brand name.
-- **Figure** (800, 24px, tabular numerals): stat tiles and finance totals.
-- **Body** (400, 16px, 1.6): paragraphs and table cells; page descriptions are capped near 60–72ch in Quiet Slate.
-- **UI** (700, 14px, 1.2): buttons, navigation links, table actions.
-- **Meta** (400, 13px, 1.5): field hints, the back link, filter menus, audit details.
-- **Label** (700, 12px, 0.03em, uppercase): stat labels, column headers, pills (800).
+- **Headline** (700, 28px, 1.2, -0.01em): every page title (h1), in Ink.
+- **Section** (700, 18px): every h2: panel, toolbar and dialog headings.
+- **Title** (650, 16px): h3.
+- **Figure** (700, 20px in the stat strip, 22px elsewhere, tabular numerals): stats and finance totals.
+- **Body** (400, 15px): paragraphs and table cells; page descriptions are capped near 64ch in Ink 2.
+- **UI** (600, 14px): buttons, labels, navigation links (500 at rest).
+- **Meta** (500–600, 13px): stat labels, table header labels, hints, menus. Sentence case.
+- **Label** (600, 11.5px, 0.04em, small capitals): sidebar group labels only.
 
 ### Public Site
 **Display Font:** Nunito (variable 600–1000, with Segoe UI, sans-serif)
@@ -419,17 +426,19 @@ Both load from Google Fonts in `public_base.html`. Sizes come from `--t-*` varia
 ### Named Rules
 **The Numbers Line Up Rule.** Money and counts always use tabular numerals, right-aligned in tables, with ₱ and two decimals.
 
-**The Clear Step Rule.** Adjacent heading roles differ by at least one clear step (42 → 22 → 18 → 16). Headings wrap balanced, paragraphs wrap pretty; never add a new size without adding it to the ramp.
+**The Clear Step Rule.** Adjacent heading roles differ by at least one clear step (28 → 18 → 16 → 15). Headings wrap balanced, paragraphs wrap pretty; never add a new size without adding it to the ramp.
 
 **The One Serif Rule (public).** Literata is sanctioned for the Constitution and By-Laws book pages only, the one legal document on the site. Every other public surface stays in Nunito and Figtree.
+
+**The Sentence Case Rule (portal).** Portal labels, column headers, stats and pills are sentence case with no letter-spacing. Small capitals appear only in the sidebar group labels.
 
 **The Rounded Not Scripted Rule (public).** Personality comes from Nunito's weight and the per-letter color, never from a hand-script face. "Candelaria" stays italic Nunito Black.
 
 ## Layout
 
-**Portal (Operate).** A fixed 256px sidebar on the left (Sidebar White, hairline right edge) and a content column up to 1180px wide beside it, with 32px top padding. The sidebar groups every destination by job: Overview; Finances; People; Communication; Records. The current page is a lavender pill. The signed-in person and Password / Log out sit at the bottom. Below 960px the sidebar becomes an off-canvas drawer opened from a sticky top bar with a menu button; a dimmed scrim closes it, as does Escape.
+**Portal (Operate).** A fixed 256px white sidebar on the left (hairline right edge) and a content column up to 1180px wide beside it, on the Canvas. The sidebar groups every destination by job: Overview; Finances; People; Communication; Records. Items are compact (32px, 1px apart, 12px between groups) so the whole list fits a laptop screen; the current page is accent text on Accent Soft. The signed-in person and Password / Log out sit at the bottom above a hairline. Below 960px the sidebar becomes an off-canvas drawer opened from a sticky top bar with a menu button; a dimmed scrim closes it, as does Escape.
 
-Every portal page uses the same skeleton: an optional back link (only on true sub-pages, e.g. a ledger back to Finance overview), the page header (title and one-line purpose on the left, stat tiles on the right, the most important tile tinted lavender), flash messages, then white **panels**. The Overview page is a two-column grid (attention, activity and totals on the left; coming up and shortcuts on the right) that stacks below 1100px. Stat tiles become a two-column grid on phones.
+Every portal page uses the same skeleton: an optional back link (only on true sub-pages, e.g. a ledger back to Finance overview), the page header (title and one-line purpose on the left, actions or the stat strip on the right, bottom-aligned, with a hairline and 20px below), flash messages, then flat white **panels**. The stat strip is one bordered box with hairline dividers between cells; the cell that matters most is tinted Accent Soft with an accent value. The Overview page is a two-column grid (attention, activity and totals on the left; coming up and shortcuts on the right) that stacks below 1100px. The stat strip wraps to two columns on phones.
 
 Portal spacing runs on a 4px base: 4, 8, 12, 16, 24, 32, 48, 72, 104px (`--space-*`).
 
@@ -446,14 +455,11 @@ Public spacing runs on `--s1`–`--s9`: 4, 8, 12, 16, 24, 32, 48, 72, 112px.
 
 ## Elevation & Depth
 
-A soft, lifted hybrid. Cards and the header float slightly on ambient slate-tinted shadows. Hover raises interactive cards and buttons by 1–2px with a stronger shadow. Dialogs sit well above the page on a deep shadow over a dimmed slate backdrop. Tables and inputs stay flat.
+The portal is flat. Panels, cards, tables, inputs and buttons carry no shadow and never lift on hover; depth comes from white surfaces on the Canvas and 1px hairlines. The one exception is the dialog, which floats on a soft deep shadow so it reads as above the page.
 
 ### Shadow Vocabulary
-- **Resting card** (`box-shadow: 0 10px 28px rgba(48, 50, 61, 0.08)`): cards, header row, summary tiles.
-- **Lifted card** (`box-shadow: 0 16px 34px rgba(48, 50, 61, 0.13)`): card hover.
-- **Header** (`box-shadow: 0 8px 24px rgba(48, 50, 61, 0.06)`): sticky top bar, with an 8px backdrop blur.
-- **Button hover** (`box-shadow: 0 5px 12px rgba(93, 75, 154, 0.2)`): purple-tinted lift under buttons.
-- **Dialog** (`box-shadow: 0 24px 60px rgba(48, 50, 61, 0.28)`): modal forms over a rgba(48, 50, 61, 0.45) backdrop.
+- **Dialog** (`box-shadow: 0 24px 60px -20px rgba(31, 33, 48, 0.35)`): modal forms, with a 1px hairline border.
+- **Sign-in card** (`box-shadow: 0 22px 50px -18px rgba(48, 50, 61, 0.25)`): the card on the sign-in page.
 
 ### Public Site
 Depth on the public site is mostly light, not shadow: layered pastel washes, the white grid fading out toward the countryside, and the countryside's stacked hills. Shadows are few and violet-tinted.
@@ -466,53 +472,53 @@ Depth on the public site is mostly light, not shadow: layered pastel washes, the
 The header and section tabs use no shadow, only a hairline and blur.
 
 ### Named Rules
-**The Gentle Lift Rule.** Only things you can click lift on hover (1px for buttons, 2px for cards). Static content never moves.
+**The Flat Desk Rule (portal).** Nothing in the portal lifts, glows or casts a shadow except dialogs. Hover changes color only: a slightly darker fill or border, or a soft tint.
 
 ## Shapes
 
-**Portal.** Consistently rounded, never sharp, never blobby: 8px on controls (buttons, inputs, nav links, menus), 12px on portal cards, 16px on dialogs, full pills for statuses and counts. Borders are 1px hairlines in slate at 8–10% opacity. The brand mark is a 46px rounded square (12px) filled with the purple-to-cyan-to-green gradient.
+**Portal.** Quietly rounded: 8px on controls (buttons, inputs, nav items, menus), 6px on text buttons, 10px on panels, cards, the stat strip and empty states, 12px on dialogs, full pills for statuses and counts. Borders are 1px solid hairlines (#e3e3ea, #d4d4de on controls); empty states use a 1px dashed hairline. The brand mark is a 10px-rounded square in solid Accent Purple, with no gradient.
 
 **Public site.** Rounder and bolder. Buttons, nav links, tags and the menu toggle are full pills or circles. Containers step from 12px (fields, flash messages, event dates) to 16px (dropdown), 18px (destination chevron tiles), 20px (report frame, empty state), 24px (panels, feature cards) and 28px (destination banners; 22px on phones). Borders are 2px soft rules (rgba(27, 29, 41, 0.12)); destination banners use a 3px border of their color at 35%. Circles mark numbered stops (56px) and person photos (with an 8px tint halo); section markers are drawn chevrons (20 × 26px). The recurring silhouette is the forward chevron, `polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%)`; buttons and links end in a drawn arrowhead (an 8px rotated corner of 2.5px strokes).
 
 ## Components
 
 ### Buttons
-Friendly, solid and confident.
-- **Shape:** gently rounded (8px), at least 42px tall (34px for the small size), bold 14px labels.
-- **Primary:** the purple-to-cyan gradient (135deg) with white text; hover deepens to purple-deep to purple.
-- **Default:** solid Civic Purple; hover Civic Purple Deep with a 1px lift and a purple shadow.
-- **Secondary:** Lavender wash with purple-deep text; hover shifts to the Lagoon wash.
-- **Danger:** Rose wash with rose ink; hover fills solid rose (#a94f5a) with white text.
-- **Link button:** transparent, purple-deep bold text, lavender wash on hover; used for row actions such as Edit.
+One system, plain and precise.
+- **Shape:** 8px corners, 38px tall (32px small), 0 16px padding (0 12px small), Figtree 600 14px (13px small), no letter-spacing.
+- **Primary:** solid Accent Purple with white text; hover Accent Hover.
+- **Secondary (default):** white with a 1px hairline-2 border and Ink text; hover #f3f3f7 with a #c4c4d0 border.
+- **Danger:** solid Danger with white text; hover #951d32.
+- **Text button:** transparent, accent 600 text, 30px tall with 6px corners; hover tints Accent Soft. Used for row actions such as Edit; the danger variant uses Danger text on Danger Soft.
+- **States:** no shadows, no gradients, no lift; color transitions over 0.15s. Focus is a 2px accent outline with a 2px offset. Disabled is 50% opacity.
 
 ### Chips / Pills
-- **Style:** full pill, 12px bold, wash background with matching deep ink.
-- **States:** Paid or Active (field wash), Partial or Waiting (lagoon wash), Unpaid, Inactive or Rejected (rose wash), Deferred or Expired (amber wash), roles (lavender for admin, lagoon for encoder, gray for viewer).
+- **Style:** full pill, 12px 600, sentence case, 2px 9px padding; neutral #f0f0f5 with Ink 2 by default.
+- **States:** Paid or Active (success wash), Partial or Waiting (lagoon wash), Unpaid, Inactive or Rejected (danger soft), Deferred or Expired (amber wash), roles (accent soft for admin, lagoon for encoder, gray for viewer).
 
 ### Cards / Containers
-- **Corner Style:** 12px.
-- **Background:** near-opaque white (rgba(255, 255, 255, 0.97)).
-- **Shadow Strategy:** resting card shadow; lifted on hover only when the card is interactive.
+- **Corner Style:** 10px.
+- **Background:** white.
+- **Shadow Strategy:** none (see The Flat Desk Rule).
 - **Border:** 1px hairline.
-- **Internal Padding:** 26px.
+- **Internal Padding:** 20px 22px on panels; toolbars 14px 18px.
 
 ### Inputs / Fields
-- **Style:** white, 1px hairline border, 8px radius, 44px minimum height, labels above in bold.
-- **Focus:** the border turns Lagoon Cyan with a 3px soft cyan ring (rgba(85, 184, 199, 0.18)); keyboard focus elsewhere shows a 3px cyan outline.
-- **Hints and errors:** hints in 13px Quiet Slate below the field; errors arrive as rose flash messages at the top of the page.
-- **Password show/hide:** a 40px eye button inside the right end of every password field (the field reserves 52px), drawn SVG eye and eye-off icons (1.9 stroke), `aria-pressed` with its label switching between "Show password" and "Hide password"; Quiet Slate at rest, purple-deep on a lavender wash on hover and while pressed, a 3px purple focus outline.
+- **Style:** white, 1px hairline-2 border, 8px radius, 40px minimum height, Ink 600 14px labels above.
+- **Focus:** the border turns Accent Purple; keyboard focus adds a 2px accent outline.
+- **Hints and errors:** hints in 13px Ink 2 below the field; errors arrive as danger flash messages (8px corners) at the top of the page.
+- **Password show/hide:** a 40px eye button inside the right end of every password field (the field reserves 52px), drawn SVG eye and eye-off icons (1.9 stroke), `aria-pressed` with its label switching between "Show password" and "Hide password"; slate at rest, accent on a lavender wash on hover and accent while pressed, a 3px purple focus outline.
 
 ### Navigation
-- **Portal sidebar:** 14px semibold links with an outline icon each (one consistent 1.75-stroke set in `templates/_icons.html`), uppercase 12px group labels, a lavender pill and purple icon for the current page, a purple count badge for waiting export requests. Icons are drawn SVG, never emoji or glyphs.
+- **Portal sidebar:** white, 14px links (500, Ink 2) with an outline icon each in Ink 3 (one consistent 1.75-stroke set in `templates/_icons.html`), 32px items, group labels in 11.5px small capitals (Ink 3), hover #f3f3f7. The current page is accent 600 text and icon on Accent Soft. A count badge marks waiting export requests. Icons are drawn SVG, never emoji or glyphs.
 
 ### Panels
-The portal's standard container: white, 1px hairline, 12px corners, a barely-there shadow (0 1px 2px), 24px padding, and a header row (Section-size title on the left, one secondary action on the right). Tables inside a panel run edge to edge. Panels never lift on hover.
+The portal's standard container: white, 1px hairline, 10px corners, no shadow, 20px 22px padding, and a header row (Section-size Ink title on the left, one secondary action on the right). Tables inside a panel run edge to edge. Panels never lift on hover.
 
 ### Attention List (signature, portal Overview)
-Rows on a pale lavender-gray tint, each with a 34px tinted icon square (amber for things to act on, lagoon for information), one plain sentence, and one small secondary button naming the action ("Review", "Add emails"). When nothing needs attention it says "All clear" in success green.
+Rows on a pale gray tint, each with a 34px tinted icon square (amber for things to act on, lagoon for information), one plain sentence, and one small secondary button naming the action ("Review", "Add emails"). When nothing needs attention it says "All clear" in success green.
 
 ### Ledger Table (signature)
-The portal's main workhorse: a white card with a toolbar, then a full-width table whose header row is lavender with purple-deep, letter-spaced column titles. Every column title is a button with a ▾ that opens a sort-and-filter menu. Money columns are right-aligned tabular figures, empty cells show a pale "—", and row actions (Edit, Delete) sit right-aligned as link buttons. A stat strip in the page header (uppercase labels over 24px Figure numbers) updates live as filters change.
+The portal's main workhorse: a flat white card with a toolbar (14px 18px, Section-size title on the left, actions on the right), then a full-width table. The header row is #f7f7fa with 13px 600 sentence-case Ink 2 labels over a hairline; rows are divided by #ededf2 and hover to #fafafc. Every column title is a button with a ▾ that opens a sort-and-filter menu; a filtered or sorted column title tints Accent Soft with accent text. Money columns are right-aligned tabular figures, empty cells show a pale "—", and row actions (Edit, Delete) sit right-aligned as text buttons. The stat strip in the page header (sentence-case labels over 20px 700 figures) updates live as filters change.
 
 ### Sign-in Page (portal entry)
 The portal's sign-in page is the threshold between the two worlds: a split screen with the public world on the left and the portal's sign-in card on the right.
@@ -523,7 +529,7 @@ The portal's sign-in page is the threshold between the two worlds: a split scree
 This is the only portal page that borrows public tokens.
 
 ### Dialogs
-Centered modal cards (16px radius, up to 680px wide, 480px for confirmations) with a header row (Section-size purple-deep title and a round × close button), a scrolling body and a footer with Cancel and the main action. All add, edit, delete and confirm flows use dialogs, not inline forms.
+Centered modal cards (12px radius, 1px hairline, the dialog shadow, up to 680px wide, 480px for confirmations) with a header row (Section-size Ink title and a 32px × close button) above a hairline, a scrolling body, and a #fafafc footer above a hairline with Cancel and the main action. All add, edit, delete and confirm flows use dialogs, not inline forms.
 
 ### Public Buttons
 Pills that point forward.
@@ -606,14 +612,15 @@ Entrances use `cubic-bezier(0.16, 1, 0.3, 1)` (0.7–0.9s); loops are slow (floa
 ## Do's and Don'ts
 
 ### Do:
-- **Do** lead with Civic Purple (#7562b5) and reserve the purple-to-cyan gradient for the single most important action on a screen, the Logout pill and the brand mark.
+- **Do** keep portal purple (#5d4b9a) for buttons, links, the current sidebar item and active filters only.
 - **Do** show every status as a wash-and-ink pill from the existing set.
 - **Do** right-align money in tables with tabular numerals, ₱ and two decimals.
 - **Do** put add, edit and confirm forms in dialogs with Cancel on the left and the action on the right.
-- **Do** keep page titles in Civic Purple Deep and descriptions in Quiet Slate.
+- **Do** keep portal page titles in Ink (#1f2130) and descriptions in Ink 2 (#5b6170).
 - **Do** put new portal pages in the sidebar group that matches the job, and build them from the page header + panels skeleton.
 - **Do** publish real totals wherever the public site shows money; show an empty state, never a fake ₱0.00 placeholder.
-- **Do** use the 8 / 12 / 16px radius ladder and the 1px slate hairline for borders.
+- **Do** use the portal's 8 / 10 / 12px radius ladder and 1px hairlines (#e3e3ea, #d4d4de) for borders.
+- **Do** build every portal action from the one button system (primary, secondary, danger, text) at 38px.
 - **Do** give every new public inner page one line color on its body class and build it from the holographic page head with its logo mark and moving page scene, the section tabs and chevron section heads.
 - **Do** set colored public type in the text-safe steps (#6650a8, #0e7c8f, #3d7a29, #8a6d00, #b8397a) and keep the official four for chevrons, ribbons and fills.
 - **Do** draw every chevron and arrowhead in CSS or SVG.
@@ -622,14 +629,15 @@ Entrances use `cubic-bezier(0.16, 1, 0.3, 1)` (0.7–0.9s); loops are slow (floa
 
 ### Don't:
 - **Don't** add hues outside the official four plus the neutral and status palette.
-- **Don't** use pure black text or pure gray borders; use Ink Slate and the slate hairline.
-- **Don't** set yellow (#d8cf65) as text or as a large fill; it is a highlight only.
-- **Don't** make static content move on hover; only clickable elements lift.
+- **Don't** use pure black text or pure gray borders; use the portal Ink and hairlines.
+- **Don't** add gradients, shadows or hover lifts to portal buttons, panels or cards.
+- **Don't** color portal headings, or use uppercase letter-spaced labels anywhere in the portal except sidebar group labels.
+- **Don't** use Segoe UI or a second typeface in the portal; it is Figtree only.
 - **Don't** go back to inline expand-to-edit forms in tables; use the dialog pattern.
 - **Don't** put a colored bar along one edge of a rounded card, or a small uppercase label above a heading.
 - **Don't** give each public page its own inline stylesheet; everything public lives in `public_site/static/css/public.css`.
 - **Don't** use Logo Gold (#e7bf1e) or Logo Leaf (#5a9e3c) as text on white or the pastels.
-- **Don't** give one public page two line colors, or reuse the portal's Segoe UI ramp, gradient buttons or lavender pills on the public site.
+- **Don't** give one public page two line colors, or reuse the portal's flat 38px buttons, hairline panels or sentence-case ramp on the public site.
 - **Don't** type chevrons, arrows or icons as glyphs or emoji.
 - **Don't** set "Candelaria" or any public heading in a script face, and don't add mascots or cartoon type.
 - **Don't** use Literata, or any serif, outside the Constitution and By-Laws book pages.

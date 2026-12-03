@@ -128,6 +128,12 @@
         ],
         "createdAt": "2026-11-30T07:38:38.335Z",
         "reason": "Claude triage: L316 is the full-width four-color ribbon on top of the square footer/CTA bands (documented in DESIGN.md as a public signature), not a side bar on a rounded box"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "literata",
+        "createdAt": "2026-12-03T12:43:44.656Z",
+        "reason": "User asked for the By-Laws to look like book pages (2026-12-02); DESIGN.md records Literata as the One Serif Rule for the Constitution page only"
       }
     ]
   },

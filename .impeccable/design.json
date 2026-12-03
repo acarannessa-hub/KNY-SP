@@ -1,129 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T09:55:56+00:00",
+  "generatedAt": "2026-12-02T10:59:45+00:00",
   "title": "Design System: Kaya Natin! Youth – Candelaria",
   "extensions": {
     "colorMeta": {
-      "civic-purple": {
-        "role": "primary",
-        "displayName": "Civic Purple",
-        "canonical": "#7562b5",
-        "tonalRamp": [
-          "#1d182d",
-          "#352c51",
-          "#4c4076",
-          "#63539a",
-          "#9181c4",
-          "#b3a9d6",
-          "#d6d0e9",
-          "#f1eff8"
-        ]
-      },
-      "civic-purple-deep": {
-        "role": "primary",
-        "displayName": "Civic Purple Deep",
-        "canonical": "#5d4b9a",
-        "tonalRamp": [
-          "#171326",
-          "#2a2245",
-          "#3c3164",
-          "#4f4083",
-          "#7d6fae",
-          "#a69cc7",
-          "#cec9e1",
-          "#efedf5"
-        ]
-      },
-      "lagoon-cyan": {
-        "role": "secondary",
-        "displayName": "Lagoon Cyan",
-        "canonical": "#55b8c7",
-        "tonalRamp": [
-          "#152e32",
-          "#26535a",
-          "#377881",
-          "#489ca9",
-          "#77c6d2",
-          "#a2d8e0",
-          "#cceaee",
-          "#eef8f9"
-        ]
-      },
-      "lagoon-cyan-deep": {
-        "role": "secondary",
-        "displayName": "Lagoon Cyan Deep",
-        "canonical": "#31818c",
-        "tonalRamp": [
-          "#0c2023",
-          "#163a3f",
-          "#20545b",
-          "#2a6e77",
-          "#5a9aa3",
-          "#8ebac0",
-          "#c1d9dc",
-          "#eaf2f4"
-        ]
-      },
-      "field-green": {
-        "role": "tertiary",
-        "displayName": "Field Green",
-        "canonical": "#82b96b",
-        "tonalRamp": [
-          "#202e1b",
-          "#3a5330",
-          "#547846",
-          "#6e9d5b",
-          "#9bc789",
-          "#bad8ae",
-          "#daead3",
-          "#f2f8f0"
-        ]
-      },
-      "field-green-deep": {
-        "role": "tertiary",
-        "displayName": "Field Green Deep",
-        "canonical": "#5b8a49",
-        "tonalRamp": [
-          "#172212",
-          "#293e21",
-          "#3b5a2f",
-          "#4d753e",
-          "#7ca16d",
-          "#a5bf9b",
-          "#cedcc8",
-          "#eff3ed"
-        ]
-      },
-      "sunlit-yellow": {
-        "role": "tertiary",
-        "displayName": "Sunlit Yellow",
-        "canonical": "#d8cf65",
-        "tonalRamp": [
-          "#363419",
-          "#615d2d",
-          "#8c8742",
-          "#b8b056",
-          "#e0d984",
-          "#eae5aa",
-          "#f3f1d1",
-          "#fbfaf0"
-        ]
-      },
-      "lavender-wash": {
-        "role": "neutral",
-        "displayName": "Lavender Wash",
-        "canonical": "#e9e3f5",
-        "tonalRamp": [
-          "#3a393d",
-          "#69666e",
-          "#97949f",
-          "#c6c1d0",
-          "#ede9f7",
-          "#f3f0fa",
-          "#f8f7fc",
-          "#fdfcfe"
-        ]
-      },
       "lagoon-wash": {
         "role": "neutral",
         "displayName": "Lagoon Wash",
@@ -139,66 +19,6 @@
           "#fcfefe"
         ]
       },
-      "field-wash": {
-        "role": "neutral",
-        "displayName": "Field Wash",
-        "canonical": "#e7f2e2",
-        "tonalRamp": [
-          "#3a3c38",
-          "#686d66",
-          "#969d93",
-          "#c4cec0",
-          "#ecf5e8",
-          "#f2f8ef",
-          "#f8fbf6",
-          "#fdfefc"
-        ]
-      },
-      "ink-slate": {
-        "role": "neutral",
-        "displayName": "Ink Slate",
-        "canonical": "#30323d",
-        "tonalRamp": [
-          "#0c0c0f",
-          "#16161b",
-          "#1f2028",
-          "#292a34",
-          "#595b64",
-          "#8d8e94",
-          "#c1c2c5",
-          "#eaeaec"
-        ]
-      },
-      "quiet-slate": {
-        "role": "neutral",
-        "displayName": "Quiet Slate",
-        "canonical": "#68717d",
-        "tonalRamp": [
-          "#1a1c1f",
-          "#2f3338",
-          "#444951",
-          "#58606a",
-          "#868d97",
-          "#acb1b8",
-          "#d2d4d8",
-          "#f0f1f2"
-        ]
-      },
-      "desk-white": {
-        "role": "neutral",
-        "displayName": "Desk White",
-        "canonical": "#f7f8fa",
-        "tonalRamp": [
-          "#3e3e3e",
-          "#6f7070",
-          "#a1a1a2",
-          "#d2d3d4",
-          "#f9f9fb",
-          "#fbfbfc",
-          "#fdfdfe",
-          "#fefefe"
-        ]
-      },
       "paper-white": {
         "role": "neutral",
         "displayName": "Paper White",
@@ -212,36 +32,6 @@
           "#ffffff",
           "#ffffff",
           "#ffffff"
-        ]
-      },
-      "alert-rose-ink": {
-        "role": "neutral",
-        "displayName": "Alert Rose Ink",
-        "canonical": "#7d3640",
-        "tonalRamp": [
-          "#1f0e10",
-          "#38181d",
-          "#51232a",
-          "#6a2e36",
-          "#975e66",
-          "#b89096",
-          "#d8c3c6",
-          "#f2ebec"
-        ]
-      },
-      "alert-rose-wash": {
-        "role": "neutral",
-        "displayName": "Alert Rose Wash",
-        "canonical": "#f5e5e8",
-        "tonalRamp": [
-          "#3d393a",
-          "#6e6768",
-          "#9f9597",
-          "#d0c3c5",
-          "#f7eaed",
-          "#faf1f2",
-          "#fcf7f8",
-          "#fefcfd"
         ]
       },
       "caution-amber-ink": {
@@ -277,31 +67,16 @@
       "success-ink": {
         "role": "neutral",
         "displayName": "Success Ink",
-        "canonical": "#315c37",
+        "canonical": "#2f6a3a",
         "tonalRamp": [
-          "#0c170e",
-          "#162919",
-          "#203c24",
-          "#2a4e2f",
-          "#5a7d5f",
-          "#8ea591",
-          "#c1cec3",
-          "#eaefeb"
-        ]
-      },
-      "alert-rose": {
-        "role": "neutral",
-        "displayName": "Alert Rose",
-        "canonical": "#a94f5a",
-        "tonalRamp": [
-          "#2f1e20",
-          "#512f33",
-          "#784047",
-          "#a24e58",
-          "#bd8087",
-          "#d0aeb3",
-          "#e5d7d8",
-          "#f5f0f0"
+          "#1d2f21",
+          "#2e5235",
+          "#3e7a49",
+          "#4ba55c",
+          "#7ebf8a",
+          "#add1b4",
+          "#d6e5d9",
+          "#f0f5f1"
         ]
       },
       "lagoon-ink": {
@@ -317,21 +92,6 @@
           "#a6d2d8",
           "#d3e6e9",
           "#eff5f6"
-        ]
-      },
-      "sidebar-white": {
-        "role": "neutral",
-        "displayName": "Sidebar White",
-        "canonical": "#fbfaff",
-        "tonalRamp": [
-          "#180f3e",
-          "#24126e",
-          "#2d0ea9",
-          "#3204ec",
-          "#6c4af2",
-          "#a491ed",
-          "#d2caf2",
-          "#eeecf9"
         ]
       },
       "public-violet": {
@@ -693,40 +453,250 @@
           "#ebd1dd",
           "#f6eef2"
         ]
+      },
+      "portal-accent": {
+        "role": "primary",
+        "displayName": "Accent Purple",
+        "canonical": "#5d4b9a",
+        "tonalRamp": [
+          "#221e2e",
+          "#373050",
+          "#4d4177",
+          "#6250a0",
+          "#8e81bb",
+          "#b7afcf",
+          "#dad7e5",
+          "#f1f0f4"
+        ]
+      },
+      "portal-accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "canonical": "#4b3b84",
+        "tonalRamp": [
+          "#211d2f",
+          "#362e51",
+          "#4b3e79",
+          "#5f4ca4",
+          "#8c7ebe",
+          "#b5aed1",
+          "#dad6e5",
+          "#f1f0f5"
+        ]
+      },
+      "portal-accent-soft": {
+        "role": "primary",
+        "displayName": "Accent Soft",
+        "canonical": "#efecf8",
+        "tonalRamp": [
+          "#211b31",
+          "#352a55",
+          "#4a3880",
+          "#5d42ad",
+          "#8b77c5",
+          "#b5aad5",
+          "#d9d5e7",
+          "#f1eff5"
+        ]
+      },
+      "portal-ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1f2130",
+        "tonalRamp": [
+          "#21222b",
+          "#36384a",
+          "#4b4f6d",
+          "#5f6591",
+          "#8c90b0",
+          "#b5b8c9",
+          "#dadbe2",
+          "#f1f1f4"
+        ]
+      },
+      "portal-ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#5b6170",
+        "tonalRamp": [
+          "#242529",
+          "#3b3e45",
+          "#545864",
+          "#6c7384",
+          "#959aa7",
+          "#babdc4",
+          "#dcdde0",
+          "#f2f2f3"
+        ]
+      },
+      "portal-ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#8a90a0",
+        "tonalRamp": [
+          "#242529",
+          "#3b3e45",
+          "#545864",
+          "#6c7284",
+          "#959aa7",
+          "#babdc4",
+          "#dcdde0",
+          "#f2f2f3"
+        ]
+      },
+      "portal-canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#f5f5f8",
+        "tonalRamp": [
+          "#22222a",
+          "#383848",
+          "#4e4e6a",
+          "#63638c",
+          "#8f8fad",
+          "#b7b7c7",
+          "#dadae1",
+          "#f1f1f3"
+        ]
+      },
+      "portal-hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e3ea",
+        "tonalRamp": [
+          "#23232a",
+          "#393946",
+          "#515167",
+          "#676788",
+          "#9292aa",
+          "#b9b9c6",
+          "#dbdbe1",
+          "#f1f1f3"
+        ]
+      },
+      "portal-hairline-2": {
+        "role": "neutral",
+        "displayName": "Hairline 2",
+        "canonical": "#d4d4de",
+        "tonalRamp": [
+          "#232329",
+          "#3a3a46",
+          "#525266",
+          "#696987",
+          "#9393a9",
+          "#b9b9c5",
+          "#dbdbe0",
+          "#f1f1f3"
+        ]
+      },
+      "portal-table-head": {
+        "role": "neutral",
+        "displayName": "Table Head",
+        "canonical": "#f7f7fa",
+        "tonalRamp": [
+          "#21212c",
+          "#35354a",
+          "#4a4a6e",
+          "#5d5d93",
+          "#8b8bb2",
+          "#b5b5ca",
+          "#d9d9e2",
+          "#f1f1f4"
+        ]
+      },
+      "portal-danger": {
+        "role": "neutral",
+        "displayName": "Danger",
+        "canonical": "#b3263e",
+        "tonalRamp": [
+          "#36171c",
+          "#5e222c",
+          "#8e293b",
+          "#c32d46",
+          "#d5677a",
+          "#dda1ab",
+          "#ebd1d5",
+          "#f6eeef"
+        ]
+      },
+      "portal-danger-hover": {
+        "role": "neutral",
+        "displayName": "Danger Hover",
+        "canonical": "#951d32",
+        "tonalRamp": [
+          "#36161c",
+          "#5f212b",
+          "#90273a",
+          "#c62a45",
+          "#d76579",
+          "#dea0ab",
+          "#ebd1d5",
+          "#f7eeef"
+        ]
+      },
+      "portal-danger-soft": {
+        "role": "neutral",
+        "displayName": "Danger Soft",
+        "canonical": "#fbeef0",
+        "tonalRamp": [
+          "#35181c",
+          "#5c232c",
+          "#8c2c3b",
+          "#c03046",
+          "#d26a7a",
+          "#dca3ab",
+          "#ead2d5",
+          "#f6eeef"
+        ]
+      },
+      "success-wash": {
+        "role": "neutral",
+        "displayName": "Success Wash",
+        "canonical": "#e8f4ea",
+        "tonalRamp": [
+          "#1e2f21",
+          "#2f5035",
+          "#40774a",
+          "#4fa15d",
+          "#80bc8a",
+          "#afd0b4",
+          "#d7e5d9",
+          "#f0f5f1"
+        ]
       }
     },
     "typographyMeta": {
       "headline": {
         "displayName": "Headline",
-        "purpose": "Every page title (h1)."
+        "purpose": "Every portal page title (h1), Ink."
       },
       "section": {
         "displayName": "Section",
-        "purpose": "Every h2: card, toolbar and dialog headings."
+        "purpose": "Every portal h2: panel, toolbar and dialog headings."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "h3 and the brand name."
+        "purpose": "Portal h3."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Stat tiles and finance totals, tabular numerals."
+        "purpose": "Stat strip values and finance totals, tabular numerals."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Paragraphs and table cells."
+        "purpose": "Portal paragraphs and table cells."
       },
       "ui": {
         "displayName": "UI",
-        "purpose": "Buttons, navigation, row actions."
+        "purpose": "Buttons, labels, navigation links."
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Hints, back link, menus, audit details."
+        "purpose": "Sentence-case stat labels, table header labels, hints, menus."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase stat labels, column headers, pills."
+        "purpose": "Sidebar group labels only (small capitals)."
       },
       "public-hero-name": {
         "displayName": "Public Hero Name",
@@ -771,29 +741,14 @@
     },
     "shadows": [
       {
-        "name": "card-rest",
-        "value": "0 10px 28px rgba(48, 50, 61, 0.08)",
-        "purpose": "Cards, header row, summary tiles."
-      },
-      {
-        "name": "card-lift",
-        "value": "0 16px 34px rgba(48, 50, 61, 0.13)",
-        "purpose": "Interactive card hover."
-      },
-      {
-        "name": "header",
-        "value": "0 8px 24px rgba(48, 50, 61, 0.06)",
-        "purpose": "Sticky top bar (with 8px backdrop blur)."
-      },
-      {
-        "name": "button-lift",
-        "value": "0 5px 12px rgba(93, 75, 154, 0.2)",
-        "purpose": "Button hover."
-      },
-      {
         "name": "dialog",
-        "value": "0 24px 60px rgba(48, 50, 61, 0.28)",
-        "purpose": "Modal dialogs over a rgba(48,50,61,0.45) backdrop."
+        "value": "0 24px 60px -20px rgba(31, 33, 48, 0.35)",
+        "purpose": "Portal modal dialogs (the only portal shadow)."
+      },
+      {
+        "name": "portal-signin-card",
+        "value": "0 22px 50px -18px rgba(48, 50, 61, 0.25)",
+        "purpose": "Sign-in card."
       },
       {
         "name": "public-panel",
@@ -834,8 +789,8 @@
     "motion": [
       {
         "name": "state",
-        "value": "0.18s ease",
-        "purpose": "Hover color, shadow and 1-2px lift on clickable elements."
+        "value": "0.15s ease",
+        "purpose": "Portal hover color and border changes; no lift."
       },
       {
         "name": "public-ease-out",
@@ -997,65 +952,72 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The single most important action on a screen.",
-      "html": "<button class=\"ds-btn-primary\">Save changes</button>",
-      "css": ".ds-btn-primary { font-family: 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; min-height: 42px; padding: 10px 16px; font-size: 14px; font-weight: 700; color: #fff; border: 1px solid transparent; border-radius: 8px; background: linear-gradient(135deg, #7562b5, #55b8c7); cursor: pointer; transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; } .ds-btn-primary:hover { background: linear-gradient(135deg, #5d4b9a, #7562b5); box-shadow: 0 5px 12px rgba(93,75,154,0.2); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 3px solid rgba(85,184,199,0.65); outline-offset: 2px; }"
+      "description": "The main action on a portal screen: solid accent, 38px, no shadow or lift.",
+      "html": "<button class=\"ds-btn-primary\">Add entry</button>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;font:600 14px/1 var(--ui-font);border:1px solid;border-radius:8px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease;} .ds-btn-primary{color:#fff;background:var(--accent);border-color:var(--accent);} .ds-btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);} .ds-btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Supporting actions such as Cancel, Import file and Members.",
+      "description": "Default portal button: white with a hairline border (Cancel, Import file, Members).",
       "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
-      "css": ".ds-btn-secondary { font-family: 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; min-height: 42px; padding: 10px 16px; font-size: 14px; font-weight: 700; color: #5d4b9a; border: 1px solid transparent; border-radius: 8px; background: #e9e3f5; cursor: pointer; transition: background 0.18s ease, transform 0.18s ease; } .ds-btn-secondary:hover { background: #e2f2f3; transform: translateY(-1px); } .ds-btn-secondary:focus-visible { outline: 3px solid rgba(85,184,199,0.65); outline-offset: 2px; }"
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;font:600 14px/1 var(--ui-font);border:1px solid;border-radius:8px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease;} .ds-btn-secondary{color:var(--ink);background:#fff;border-color:var(--hairline-2);} .ds-btn-secondary:hover{background:#f3f3f7;border-color:#c4c4d0;} .ds-btn-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Danger Button",
       "kind": "button",
       "refersTo": "button-danger",
-      "description": "Destructive confirmations: delete, reject, deactivate.",
-      "html": "<button class=\"ds-btn-danger\">Delete record</button>",
-      "css": ".ds-btn-danger { font-family: 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; min-height: 42px; padding: 10px 16px; font-size: 14px; font-weight: 700; color: #7d3640; border: 1px solid transparent; border-radius: 8px; background: #f5e5e8; cursor: pointer; transition: background 0.18s ease, color 0.18s ease; } .ds-btn-danger:hover { background: #a94f5a; color: #fff; } .ds-btn-danger:focus-visible { outline: 3px solid rgba(85,184,199,0.65); outline-offset: 2px; }"
+      "description": "Destructive confirmations: solid red.",
+      "html": "<button class=\"ds-btn-danger\">Delete</button>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-btn-danger{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;font:600 14px/1 var(--ui-font);border:1px solid;border-radius:8px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease;} .ds-btn-danger{color:#fff;background:var(--danger);border-color:var(--danger);} .ds-btn-danger:hover{background:#951d32;border-color:#951d32;} .ds-btn-danger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Row and toolbar actions: accent text, soft tint on hover; danger variant in red.",
+      "html": "<span><button class=\"ds-link\">Edit</button> <button class=\"ds-link ds-link-danger\">Delete</button></span>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-link{min-height:30px;padding:0 8px;font:600 14px/1 var(--ui-font);color:var(--accent);background:transparent;border:0;border-radius:6px;cursor:pointer;transition:background-color .15s ease,color .15s ease;} .ds-link:hover{color:var(--accent-hover);background:var(--accent-soft);} .ds-link-danger{color:var(--danger);} .ds-link-danger:hover{color:#951d32;background:var(--danger-soft);} .ds-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input-text",
-      "description": "Form fields with the label above.",
-      "html": "<label class=\"ds-field\"><span>Email for notifications</span><input class=\"ds-input\" placeholder=\"name@example.com\"></label>",
-      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; color: #30323d; } .ds-input { min-height: 44px; padding: 10px 12px; font: 400 16px 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; color: #30323d; border: 1px solid rgba(48,50,61,0.1); border-radius: 8px; background: #fff; transition: border-color 0.18s ease, box-shadow 0.18s ease; } .ds-input:focus { border-color: #55b8c7; outline: 0; box-shadow: 0 0 0 3px rgba(85,184,199,0.18); }"
+      "description": "Portal field: 40px, hairline border, accent border on focus, label above.",
+      "html": "<label class=\"ds-field\"><span>Amount</span><input type=\"text\" placeholder=\"0.00\"></label>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-field{display:grid;gap:6px;font-family:var(--ui-font);} .ds-field span{color:var(--ink);font-size:14px;font-weight:600;} .ds-field input{min-height:40px;padding:0 12px;font:15px var(--ui-font);color:var(--ink);background:#fff;border:1px solid var(--hairline-2);border-radius:8px;} .ds-field input:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Status Pills",
       "kind": "chip",
       "refersTo": "pill-paid",
-      "description": "Every status is a wash background with a deep ink of the same hue.",
-      "html": "<span class=\"ds-pill ds-pill-paid\">Paid</span> <span class=\"ds-pill ds-pill-partial\">Waiting</span> <span class=\"ds-pill ds-pill-unpaid\">Unpaid</span> <span class=\"ds-pill ds-pill-deferred\">Expired</span>",
-      "css": ".ds-pill { display: inline-block; padding: 3px 10px; font: 800 12px 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; border-radius: 999px; } .ds-pill-paid { background: #e7f2e2; color: #315c37; } .ds-pill-partial { background: #e2f2f3; color: #1f5f69; } .ds-pill-unpaid { background: #f5e5e8; color: #7d3640; } .ds-pill-deferred { background: #fbf0d9; color: #6b4a0b; }"
+      "description": "Quiet sentence-case status labels: wash with a deep ink of the same hue.",
+      "html": "<span class=\"ds-pills\"><span class=\"ds-pill ds-paid\">Paid</span><span class=\"ds-pill ds-partial\">Partial</span><span class=\"ds-pill ds-unpaid\">Unpaid</span><span class=\"ds-pill\">Inactive</span></span>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-pills{display:inline-flex;gap:6px;font-family:var(--ui-font);} .ds-pill{padding:2px 9px;font-size:12px;font-weight:600;border-radius:999px;background:#f0f0f5;color:var(--ink-2);} .ds-paid{background:#e8f4ea;color:#2f6a3a;} .ds-partial{background:#e2f2f3;color:#1f5f69;} .ds-unpaid{background:var(--danger-soft);color:var(--danger);}"
     },
     {
       "name": "Card",
       "kind": "card",
-      "refersTo": "card",
-      "description": "White container for sections; lifts on hover only when clickable.",
-      "html": "<article class=\"ds-card\"><h3>Fundraising</h3><p>Track funds raised through organizational fundraising activities.</p></article>",
-      "css": ".ds-card { max-width: 320px; padding: 26px; font-family: 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; background: rgba(255,255,255,0.97); border: 1px solid rgba(48,50,61,0.1); border-radius: 12px; box-shadow: 0 10px 28px rgba(48,50,61,0.08); transition: transform 0.18s ease, box-shadow 0.18s ease; } .ds-card:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(48,50,61,0.13); } .ds-card h3 { margin: 0 0 8px; font-size: 20px; color: #5d4b9a; } .ds-card p { margin: 0; color: #68717d; line-height: 1.6; }"
+      "refersTo": "panel",
+      "description": "Flat white panel: 1px hairline, 10px corners, no shadow, header row with one secondary action.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><h2>Coming up</h2><button>View all</button></div><p>Clean-up drive · Sat 14 Dec</p></section>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-panel{max-width:420px;padding:20px 22px;font:15px var(--ui-font);color:var(--ink);background:#fff;border:1px solid var(--hairline);border-radius:10px;} .ds-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;} .ds-panel h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;} .ds-panel button{min-height:32px;padding:0 12px;font:600 13px var(--ui-font);color:var(--ink);background:#fff;border:1px solid var(--hairline-2);border-radius:8px;cursor:pointer;} .ds-panel button:hover{background:#f3f3f7;} .ds-panel p{margin:0;color:var(--ink-2);}"
     },
     {
       "name": "Top Navigation",
       "kind": "nav",
-      "refersTo": "",
-      "description": "Sticky white bar with the KNY mark, bold links and a gradient Logout pill.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\"><span class=\"ds-mark\">KNY</span>Kaya Natin! Youth</span><span class=\"ds-links\"><a href=\"#\">Manage Finances</a><a href=\"#\">Members</a><a href=\"#\">Exports</a><a href=\"#\" class=\"ds-logout\">Logout</a></span></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 20px; font-family: 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; background: rgba(255,255,255,0.97); border-bottom: 1px solid rgba(48,50,61,0.1); box-shadow: 0 8px 24px rgba(48,50,61,0.06); } .ds-brand { display: inline-flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 800; color: #5d4b9a; } .ds-mark { width: 46px; height: 46px; display: grid; place-items: center; font-size: 12px; color: #fff; border-radius: 12px; background: linear-gradient(135deg, #7562b5, #55b8c7, #82b96b); } .ds-links { display: flex; gap: 4px; } .ds-links a { padding: 9px 12px; font-size: 14px; font-weight: 700; color: #30323d; text-decoration: none; border-radius: 8px; transition: background 0.18s ease; } .ds-links a:hover { background: #e9e3f5; color: #5d4b9a; } .ds-links a.ds-logout { color: #fff; background: linear-gradient(135deg, #7562b5, #55b8c7); }"
+      "description": "Portal sidebar: white, compact 32px items, small-caps group labels, current page in accent on a soft tint, solid accent brand mark.",
+      "html": "<nav class=\"ds-side\"><div class=\"ds-brand\"><span class=\"ds-mark\">KN</span>Officers' portal</div><p class=\"ds-group\">Finances</p><a href=\"#\" aria-current=\"page\">Finance overview</a><a href=\"#\">Ledger</a><a href=\"#\">Exports</a><p class=\"ds-group\">People</p><a href=\"#\">Members</a></nav>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-side{display:grid;gap:1px;width:240px;padding:16px 10px;font-family:var(--ui-font);background:#fff;border-right:1px solid var(--hairline);} .ds-brand{display:flex;align-items:center;gap:10px;margin:0 6px 12px;color:var(--ink);font-weight:700;} .ds-mark{width:32px;height:32px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;background:var(--accent);border-radius:10px;} .ds-group{margin:12px 0 2px;padding:0 10px;color:var(--ink-3);font-size:11.5px;font-weight:600;letter-spacing:.04em;font-variant:small-caps;} .ds-side a{display:flex;align-items:center;min-height:32px;padding:5px 10px;color:var(--ink-2);font-size:14px;font-weight:500;text-decoration:none;border-radius:8px;} .ds-side a:hover{color:var(--ink);background:#f3f3f7;} .ds-side a[aria-current=\"page\"]{color:var(--accent);font-weight:600;background:var(--accent-soft);} .ds-side a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}"
     },
     {
       "name": "Ledger Table",
       "kind": "custom",
       "refersTo": "table-header",
-      "description": "The portal's signature table: lavender header with filter carets, right-aligned money.",
-      "html": "<table class=\"ds-table\"><thead><tr><th>Date ▾</th><th>Activity ▾</th><th class=\"num\">Amount ▾</th><th></th></tr></thead><tbody><tr><td>2026-06-06</td><td>Sample Fun Run</td><td class=\"num\">₱2,300.00</td><td><button class=\"ds-link\">Edit</button></td></tr><tr><td>2026-08-21</td><td>Sample Anniversary</td><td class=\"num\">₱298.00</td><td><button class=\"ds-link\">Edit</button></td></tr></tbody></table>",
-      "css": ".ds-table { width: 100%; border-collapse: collapse; font: 400 14px 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; color: #30323d; background: #fff; } .ds-table th { padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 800; letter-spacing: 0.035em; text-transform: uppercase; color: #5d4b9a; background: #e9e3f5; } .ds-table td { padding: 11px 14px; border-top: 1px solid rgba(48,50,61,0.08); } .ds-table tbody tr:nth-child(even) td { background: #faf9fd; } .ds-table .num { text-align: right; font-variant-numeric: tabular-nums; } .ds-link { padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: #5d4b9a; font: 700 14px 'Segoe UI', Aptos, Arial, Helvetica, sans-serif; cursor: pointer; } .ds-link:hover { background: #e9e3f5; }"
+      "description": "The portal table: #f7f7fa sentence-case header, hairline rows, light hover, right-aligned tabular money.",
+      "html": "<table class=\"ds-ledger\"><thead><tr><th>Date</th><th>Description</th><th class=\"ds-num\">Amount</th></tr></thead><tbody><tr><td>02 Dec</td><td>Sponsorship</td><td class=\"ds-num\">₱2,500.00</td></tr><tr><td>28 Nov</td><td>Event supplies</td><td class=\"ds-num ds-neg\">−₱840.00</td></tr></tbody></table>",
+      "css": ":host{--ui-font:\"Figtree\",\"Segoe UI\",system-ui,sans-serif;--ink:#1f2130;--ink-2:#5b6170;--ink-3:#8a90a0;--hairline:#e3e3ea;--hairline-2:#d4d4de;--accent:#5d4b9a;--accent-hover:#4b3b84;--accent-soft:#efecf8;--danger:#b3263e;--danger-soft:#fbeef0;} .ds-ledger{width:100%;max-width:520px;border-collapse:collapse;font:15px var(--ui-font);color:var(--ink);background:#fff;border:1px solid var(--hairline);border-radius:10px;overflow:hidden;} .ds-ledger th{padding:10px 14px;color:var(--ink-2);background:#f7f7fa;font-size:13px;font-weight:600;text-align:left;border-bottom:1px solid var(--hairline);} .ds-ledger td{padding:11px 14px;border-bottom:1px solid #ededf2;} .ds-ledger tbody tr:last-child td{border-bottom:0;} .ds-ledger tbody tr:hover{background:#fafafc;} .ds-num{text-align:right!important;font-variant-numeric:tabular-nums;} .ds-neg{color:var(--danger);}"
     },
     {
       "name": "Public Primary Button",
@@ -1150,14 +1112,15 @@
     }
   ],
   "narrative": {
-    "northStar": "The Bright Civic Desk (portal) / The Logo in Its Own Countryside (public site)",
-    "overview": "This project carries two worlds that share one organization and its four official colors. The **officers' portal** (`templates/`, `static/css/private.css`) is a calm workspace. The **public website** (`public_site/templates/`, `public_site/static/css/public.css`) is the organization's logo made into a place. Each world's rules apply only inside its own templates and stylesheet; never mix their tokens.\n\nA cheerful but businesslike workspace. The organization's four official colors bring youthful energy, but they sit on a clean, efficient desk: near-white surfaces, slate text, generous whitespace and orderly tables. Color guides the eye to what matters (the main action, a status, a total) and never competes with the numbers. The officers' portal is a calm place where volunteers record, review and approve records between activities.\n\nSurfaces are friendly and soft: rounded corners, gentle ambient shadows, and a small lift on hover tell people what is clickable without shouting. Density is moderate. Tables carry most of the portal's information, with sticky purple-tinted headers, right-aligned tabular figures and quiet row stripes. Forms open in centered dialogs rather than inline accordions.\n\nThe public site takes its light from the organization's logo: an iridescent pastel field (lavender, lagoon, butter, mint, pink) over a fine white grid, forward chevrons drawn in the four official colors, and chunky rounded Nunito type. The home page stands the full name, \"Kaya Natin! Youth – Candelaria\", over a pixel-art Candelaria countryside of hills, rice-field rows, a glowing sun and swaying coconut palms, then offers four poster-style destination banners with About first. The countryside is pixel art in the idiom of the organization's own posters, set against the smooth holographic light.\n\nEvery inner page is a line in one color of the palette (violet, indigo, teal, forest, leaf, gold, lagoon, pink, ink). That color tints the holographic page head, fills the chevron section markers, the current section tab and the primary button. Behind each page head runs a full-bleed, animated pixel-art scene of the page's subject, in a Candelaria town of houses, shops and streets, peopled by small pixel-art youth in everyday clothes. The home sky follows the visitor's clock. Containers are generously rounded (20–28px), borders are soft hairlines, and the site closes on a dark ink footer under the four-color ribbon. Professional and colorful, never cutesy: no script faces, no mascots, no glyph icons.",
+    "northStar": "The Quiet Office (portal) / The Logo in Its Own Countryside (public site)",
+    "overview": "This project carries two worlds that share one organization and its four official colors. The **officers' portal** (`templates/`, `templates/static/css/private.css`, whose final \"PORTAL REFRESH (2026-12-03)\" layer is normative) is a calm office tool. The **public website** (`public_site/templates/`, `public_site/static/css/public.css`) is the organization's logo made into a place. Each world's rules apply only inside its own templates and stylesheet; never mix their tokens.\n\nA calm, professional office tool for volunteers who record, review and approve between activities. One typeface, ink headings, white surfaces on a pale canvas, and hairlines instead of shadows. Purple appears only where you can act or where you are: buttons, links, the current page in the sidebar, an active filter. Everything else is ink and slate, so totals, statuses and the next action stand out without decoration.\n\nDensity is moderate and even. Every page shares one skeleton (page header, stat strip, flat panels), one button system and one table style. Tables carry most of the information, with right-aligned tabular figures and quiet hover rows. Forms open in centered dialogs rather than inline accordions. The portal's brand moment lives on the sign-in page, which borrows the public world; inside, the portal stays plain on purpose.\n\nThe public site takes its light from the organization's logo: an iridescent pastel field (lavender, lagoon, butter, mint, pink) over a fine white grid, forward chevrons drawn in the four official colors, and chunky rounded Nunito type. The home page stands the full name, \"Kaya Natin! Youth – Candelaria\", over a pixel-art Candelaria countryside of hills, rice-field rows, a glowing sun and swaying coconut palms, then offers four poster-style destination banners with About first. The countryside is pixel art in the idiom of the organization's own posters, set against the smooth holographic light.\n\nEvery inner page is a line in one color of the palette (violet, indigo, teal, forest, leaf, gold, lagoon, pink, ink). That color tints the holographic page head, fills the chevron section markers, the current section tab and the primary button. Behind each page head runs a full-bleed, animated pixel-art scene of the page's subject, in a Candelaria town of houses, shops and streets, peopled by small pixel-art youth in everyday clothes. The home sky follows the visitor's clock. Containers are generously rounded (20–28px), borders are soft hairlines, and the site closes on a dark ink footer under the four-color ribbon. Professional and colorful, never cutesy: no script faces, no mascots, no glyph icons.",
     "keyCharacteristics": [
-      "Four official brand colors (purple, cyan, green, yellow), led by purple, on near-white.",
-      "Slate ink, never pure black; muted slate for secondary text.",
-      "Soft, lifted cards (12px radius, ambient shadow) and 8px-rounded controls.",
-      "Status is always a tinted pill: green wash for good, rose for problems, amber for caution, cyan for in-between.",
-      "One system font stack (Segoe UI / Aptos), with bold weights doing the hierarchy work.",
+      "One typeface, Figtree (400–700), with tabular numerals for every figure.",
+      "Ink headings (#1f2130) and slate secondary text; no colored titles.",
+      "Purple (#5d4b9a) only for actions and the current place.",
+      "Flat white panels with 1px hairlines and 10px corners; no shadows, no hover lift, no gradients.",
+      "One button system (primary, secondary, danger, text) at 38px with 8px corners.",
+      "Quiet sentence-case pills and labels; small capitals only for sidebar group labels.",
       "Iridescent pastel radial washes over a 40–44px white grid, on the home hero and every page head.",
       "The drawn chevron (a clip-path shape, never a glyph) in violet, lagoon, leaf and gold.",
       "Nunito 800–1000 for display, Figtree for text, both from Google Fonts.",
@@ -1170,12 +1133,17 @@
     "rules": [
       {
         "name": "The Official Four Rule",
-        "body": "Purple, cyan, green and yellow are the organization's official colors. Keep them; don't introduce a new hue for decoration. New states use the existing washes and inks.",
+        "body": "Purple, cyan, green and yellow are the organization's official colors. Keep them; don't introduce a new hue for decoration. The portal uses only the purple, as its accent; new portal states use the existing status washes and inks.",
         "section": "colors"
       },
       {
         "name": "The Wash-Not-Fill Rule",
-        "body": "Status and secondary emphasis use a pale wash with a deep ink of the same hue (for example #315c37 on #e7f2e2). Saturated fills are reserved for the primary action and the brand gradient.",
+        "body": "Status and secondary emphasis use a pale wash with a deep ink of the same hue (for example #2f6a3a on #e8f4ea). Saturated fills are reserved for primary and danger buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Purple Means Action Rule (portal)",
+        "body": "In the portal, purple marks only what you can click or where you are. Headings, labels and figures stay ink.",
         "section": "colors"
       },
       {
@@ -1195,12 +1163,17 @@
       },
       {
         "name": "The Clear Step Rule",
-        "body": "Adjacent heading roles differ by at least one clear step (42 → 22 → 18 → 16). Headings wrap balanced, paragraphs wrap pretty; never add a new size without adding it to the ramp.",
+        "body": "Adjacent heading roles differ by at least one clear step (28 → 18 → 16 → 15). Headings wrap balanced, paragraphs wrap pretty; never add a new size without adding it to the ramp.",
         "section": "typography"
       },
       {
         "name": "The One Serif Rule (public)",
         "body": "Literata is sanctioned for the Constitution and By-Laws book pages only, the one legal document on the site. Every other public surface stays in Nunito and Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule (portal)",
+        "body": "Portal labels, column headers, stats and pills are sentence case with no letter-spacing. Small capitals appear only in the sidebar group labels.",
         "section": "typography"
       },
       {
@@ -1219,8 +1192,8 @@
         "section": "layout"
       },
       {
-        "name": "The Gentle Lift Rule",
-        "body": "Only things you can click lift on hover (1px for buttons, 2px for cards). Static content never moves.",
+        "name": "The Flat Desk Rule (portal)",
+        "body": "Nothing in the portal lifts, glows or casts a shadow except dialogs. Hover changes color only: a slightly darker fill or border, or a soft tint.",
         "section": "elevation"
       },
       {
@@ -1235,14 +1208,15 @@
       }
     ],
     "dos": [
-      "**Do** lead with Civic Purple (#7562b5) and reserve the purple-to-cyan gradient for the single most important action on a screen, the Logout pill and the brand mark.",
+      "**Do** keep portal purple (#5d4b9a) for buttons, links, the current sidebar item and active filters only.",
       "**Do** show every status as a wash-and-ink pill from the existing set.",
       "**Do** right-align money in tables with tabular numerals, ₱ and two decimals.",
       "**Do** put add, edit and confirm forms in dialogs with Cancel on the left and the action on the right.",
-      "**Do** keep page titles in Civic Purple Deep and descriptions in Quiet Slate.",
+      "**Do** keep portal page titles in Ink (#1f2130) and descriptions in Ink 2 (#5b6170).",
       "**Do** put new portal pages in the sidebar group that matches the job, and build them from the page header + panels skeleton.",
       "**Do** publish real totals wherever the public site shows money; show an empty state, never a fake ₱0.00 placeholder.",
-      "**Do** use the 8 / 12 / 16px radius ladder and the 1px slate hairline for borders.",
+      "**Do** use the portal's 8 / 10 / 12px radius ladder and 1px hairlines (#e3e3ea, #d4d4de) for borders.",
+      "**Do** build every portal action from the one button system (primary, secondary, danger, text) at 38px.",
       "**Do** give every new public inner page one line color on its body class and build it from the holographic page head with its logo mark and moving page scene, the section tabs and chevron section heads.",
       "**Do** set colored public type in the text-safe steps (#6650a8, #0e7c8f, #3d7a29, #8a6d00, #b8397a) and keep the official four for chevrons, ribbons and fills.",
       "**Do** draw every chevron and arrowhead in CSS or SVG.",
@@ -1251,14 +1225,15 @@
     ],
     "donts": [
       "**Don't** add hues outside the official four plus the neutral and status palette.",
-      "**Don't** use pure black text or pure gray borders; use Ink Slate and the slate hairline.",
-      "**Don't** set yellow (#d8cf65) as text or as a large fill; it is a highlight only.",
-      "**Don't** make static content move on hover; only clickable elements lift.",
+      "**Don't** use pure black text or pure gray borders; use the portal Ink and hairlines.",
+      "**Don't** add gradients, shadows or hover lifts to portal buttons, panels or cards.",
+      "**Don't** color portal headings, or use uppercase letter-spaced labels anywhere in the portal except sidebar group labels.",
+      "**Don't** use Segoe UI or a second typeface in the portal; it is Figtree only.",
       "**Don't** go back to inline expand-to-edit forms in tables; use the dialog pattern.",
       "**Don't** put a colored bar along one edge of a rounded card, or a small uppercase label above a heading.",
       "**Don't** give each public page its own inline stylesheet; everything public lives in `public_site/static/css/public.css`.",
       "**Don't** use Logo Gold (#e7bf1e) or Logo Leaf (#5a9e3c) as text on white or the pastels.",
-      "**Don't** give one public page two line colors, or reuse the portal's Segoe UI ramp, gradient buttons or lavender pills on the public site.",
+      "**Don't** give one public page two line colors, or reuse the portal's flat 38px buttons, hairline panels or sentence-case ramp on the public site.",
       "**Don't** type chevrons, arrows or icons as glyphs or emoji.",
       "**Don't** set \"Candelaria\" or any public heading in a script face, and don't add mascots or cartoon type.",
       "**Don't** use Literata, or any serif, outside the Constitution and By-Laws book pages.",

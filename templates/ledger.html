@@ -84,6 +84,7 @@
                     <button type="button" class="link-btn" id="clear-filters" hidden>Clear filters</button>
                 </div>
                 <div class="toolbar-actions">
+                    <a class="btn btn-secondary" href="{{ url_for('download_import_template', ledger_key=ledger_key) }}" download>Download template</a>
                     <button class="btn btn-secondary" type="button" data-open="import-dialog">Import file</button>
                     <button class="btn btn-primary" type="button" data-action="add">+ Add record</button>
                 </div>
@@ -218,6 +219,7 @@
                 {% else %}
                 <p>Upload the treasurer's sheet as it is. Columns like Date, Activity, Amount, Payment_Method and Reference_Number are recognized, and values like "P 3,000.00", "N/A" or 08/23/26 are cleaned.</p>
                 {% endif %}
+                <p class="import-template-note">Starting from scratch? <a href="{{ url_for('download_import_template', ledger_key=ledger_key) }}" download>Download the CSV template</a>, fill in one row per {{ "member" if ledger_key == "membership_fees" else "record" }}, then upload it here.{% if ledger_key == "membership_fees" %} Keep the quarter in the file name (e.g. Membership_Fees_Q2.csv) or choose it below.{% endif %} Dates can be written as YYYY-MM-DD or MM/DD/YYYY.</p>
                 <p class="muted">Nothing is saved until you review the preview and press Confirm.</p>
                 <div class="form-field">
                     <label for="import_file">CSV or Excel (.xlsx) file</label>
