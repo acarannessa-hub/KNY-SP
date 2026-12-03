@@ -31,7 +31,7 @@
             <div class="kpi"><dt>Sponsorships</dt><dd>{{ peso(finance.sponsorships) }}</dd></div>
             <div class="kpi"><dt>Membership fees</dt><dd>{{ peso(finance.membership_fees) }}</dd></div>
             <div class="kpi"><dt>Total expenses</dt><dd>{{ peso(finance.expenses) }}</dd></div>
-            <div class="kpi kpi-balance"><dt>Balance</dt><dd class="{{ 'is-negative' if finance.balance < 0 else '' }}">{{ peso(finance.balance) }}</dd></div>
+            <div class="kpi kpi-balance{{ ' is-deficit' if finance.balance < 0 else '' }}"><dt>Balance</dt><dd>{{ peso(finance.balance) }}</dd>{% if finance.balance < 0 %}<p class="kpi-note">More spent than raised so far</p>{% endif %}</div>
         </dl>
         {% else %}
         <div class="empty-state"><h3>Figures are temporarily unavailable</h3><p>Please check back in a few minutes.</p></div>

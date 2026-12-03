@@ -262,6 +262,11 @@ ul, ol { margin: 0; padding: 0; }
 .kpi.kpi-balance { padding-left: var(--s4); color: var(--on-line); background: var(--line-head, var(--line)); border-left: 0; }
 .kpi.kpi-balance dt, .kpi.kpi-balance dd { color: var(--on-line); }
 .kpi.kpi-balance dt::before { background: var(--on-line); }
+/* a negative balance: the whole tile turns deep red and the figure stays white, so it is always readable */
+.kpi.kpi-balance.is-deficit { background: #9c2f45; }
+.kpi.kpi-balance.is-deficit dt, .kpi.kpi-balance.is-deficit dd { color: #fff; }
+.kpi.kpi-balance.is-deficit dt::before { background: #fff; }
+.kpi.kpi-balance .kpi-note { margin: 6px 0 0; color: rgba(255, 255, 255, 0.88); font-size: var(--t-meta); font-weight: 600; }
 .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
 .bar-list { display: grid; gap: var(--s4); list-style: none; }
 .bar-row { display: grid; gap: 8px; }
