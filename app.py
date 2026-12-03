@@ -277,6 +277,9 @@ def _looker_report_urls():
     url = (os.getenv("LOOKER_STUDIO_URL") or "").strip()
     if not url.startswith(LOOKER_HOSTS) or "/reporting/" not in url:
         return None, None
+    # Accept the editor's link too: drop "?…", "#…" and a trailing /edit or /view.
+    url = re.sub(r"[?#].*$", "", url).rstrip("/")
+    url = re.sub(r"/(edit|view|preview)$", "", url)
     if "/embed/reporting/" in url:
         return url.replace("/embed/reporting/", "/reporting/", 1), url
     return url, url.replace("/reporting/", "/embed/reporting/", 1)
