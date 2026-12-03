@@ -9,33 +9,42 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/private.css') }}">
     <style>
-        .import-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 20px; }
-        .import-summary div { background: #fff; border: 1px solid #e3def0; border-radius: 10px; padding: 12px 14px; }
-        .import-summary strong { display: block; font-size: var(--type-figure); font-weight: 800; font-variant-numeric: tabular-nums; color: #5d4b9a; }
-        .import-summary span { font-size: var(--type-meta); color: var(--private-gray); }
-        .import-section { margin-bottom: 22px; }
-        .import-section h2 { display: flex; gap: 10px; align-items: baseline; }
-        .import-section h2 small { font-size: var(--type-meta); font-weight: 400; color: var(--private-gray); }
-        .problem { color: #7d3640; font-size: var(--type-ui); margin: 2px 0; }
-        .fix-input { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+        .import-section .ledger-toolbar { justify-content: flex-start; gap: 12px; }
+        .import-section .ledger-toolbar h2 { margin: 0; }
+        .import-section .tick-all { margin-left: auto; }
+        .import-section td:nth-child(2) { white-space: nowrap; }
+        .problem { color: var(--danger); font-size: var(--type-ui); margin: 2px 0; }
+        .fix-input { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
         .fix-input input[type=date], .fix-input input[type=number] { max-width: 180px; }
-        .corrections { font-size: var(--type-meta); color: var(--private-gray); margin: 0; padding-left: 18px; }
-        .muted { color: var(--private-gray); font-size: var(--type-ui); }
-        .sticky-actions { position: sticky; bottom: 0; background: #faf9fd; border-top: 1px solid #e3def0; padding: 12px 16px; border-radius: 0 0 12px 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .corrections { font-size: var(--type-meta); color: var(--ink-2); margin: 0; padding-left: 18px; }
+        .sticky-actions { position: sticky; bottom: 12px; z-index: 5; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: flex-end; padding: 12px 18px; background: #fff; border: 1px solid var(--hairline); border-radius: 10px; box-shadow: 0 10px 28px -16px rgba(31, 33, 48, 0.35); }
+        .sticky-cancel { margin-right: auto; font-weight: 600; }
+        .fix-check { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 0; font-weight: 600; cursor: pointer; }
+        .fix-check input[type=checkbox] { width: 18px; height: 18px; min-width: 0; min-height: 0; flex: 0 0 auto; margin: 0; padding: 0; border: 0; box-shadow: none; accent-color: var(--accent); }
         td.num { text-align: right; font-variant-numeric: tabular-nums; }
     </style>
 </head>
 <body>
     {% include "private_header.html" %}
-    <main class="private-container">
+    <main class="private-container ledger-page">
         <a class="back" href="{{ url_for(ledger_key) }}">← Back to {{ ledger.label }}</a>
-        <header class="page-heading">
-            <h1>Review import: {{ ledger.label }}</h1>
-            <p>
-                File <strong>{{ filename }}</strong>{% if preview.quarter %}, dues period <strong>{{ preview.quarter }}</strong>{% endif %}.
-                Nothing has been saved yet. Fix what you can below, press <em>Check again</em>,
-                then <em>Confirm import</em> to save the ready rows.
-            </p>
+        <header class="ledger-header">
+            <div>
+                <h1>Review import: {{ ledger.label }}</h1>
+                <p>
+                    File <strong>{{ filename }}</strong>{% if preview.quarter %}, dues period <strong>{{ preview.quarter }}</strong>{% endif %}.
+                    Nothing has been saved yet. Fix what you can below, press <em>Check again</em>,
+                    then <em>Confirm import</em> to save the ready rows.
+                </p>
+            </div>
+            <dl class="ledger-stats" aria-label="Import summary">
+                <div class="stat-emphasis"><dt>Ready to import</dt><dd>{{ preview.ready|length }}</dd></div>
+                <div><dt>Need your input</dt><dd>{{ preview.review|length }}</dd></div>
+                <div><dt>Errors (skipped)</dt><dd>{{ preview.skipped|length }}</dd></div>
+                <div><dt>Duplicates (skipped)</dt><dd>{{ preview.duplicates|length }}</dd></div>
+                {% if preview.dues %}<div><dt>Dues lines{% if preview.dues_updates %} ({{ preview.dues_updates }} updates){% endif %}</dt><dd>{{ preview.dues|length }}</dd></div>{% endif %}
+                {% if preview.new_members %}<div><dt>New members</dt><dd>{{ preview.new_members|length }}</dd></div>{% endif %}
+            </dl>
         </header>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -44,21 +53,13 @@
             {% endfor %}
         {% endwith %}
 
-        <section class="import-summary" aria-label="Import summary">
-            <div><strong>{{ preview.ready|length }}</strong><span>ready to import</span></div>
-            <div><strong>{{ preview.review|length }}</strong><span>need your input</span></div>
-            <div><strong>{{ preview.skipped|length }}</strong><span>have errors (skipped)</span></div>
-            <div><strong>{{ preview.duplicates|length }}</strong><span>duplicates (skipped)</span></div>
-            {% if preview.dues %}<div><strong>{{ preview.dues|length }}</strong><span>dues status lines{% if preview.dues_updates %} ({{ preview.dues_updates }} update existing){% endif %}</span></div>{% endif %}
-            {% if preview.new_members %}<div><strong>{{ preview.new_members|length }}</strong><span>new members to create</span></div>{% endif %}
-        </section>
 
         <form method="POST" action="{{ url_for('confirm_financial_import', ledger_key=ledger_key) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="token" value="{{ token }}">
 
             {% if preview.review %}
-            <section class="card records-card import-section">
-                <h2>Needs your input <small>these rows are not imported until fixed</small></h2>
+            <section class="card ledger-card import-section">
+                <div class="ledger-toolbar"><h2>Needs your input</h2><span class="muted">these rows are not imported until fixed</span><button type="button" class="link-btn tick-all" data-tick="create_member_" hidden>Tick all “Create this member”</button></div>
                 <div class="table-responsive">
                     <table>
                         <thead><tr><th>Row</th><th>Date</th><th>Record</th><th>Details</th><th class="num">Amount</th><th>What to do</th></tr></thead>
@@ -82,9 +83,9 @@
                                             <label for="fix_amount_{{ item.row }}">Amount</label>
                                             <input type="number" step="0.01" min="0.01" id="fix_amount_{{ item.row }}" name="fix_amount_{{ item.row }}" value="{{ fix.get('amount', '') }}">
                                         {% elif kind == "member" %}
-                                            <label><input type="checkbox" name="create_member_{{ item.row }}" value="1" {% if fix.get('create_member') %}checked{% endif %}> Create this member</label>
+                                            <label class="check-row fix-check"><input type="checkbox" name="create_member_{{ item.row }}" value="1" {% if fix.get('create_member') %}checked{% endif %}> Create this member</label>
                                         {% elif kind == "conflict" %}
-                                            <label><input type="checkbox" name="treat_as_paid_{{ item.row }}" value="1" {% if fix.get('treat_as_paid') %}checked{% endif %}> Record as PAID</label>
+                                            <label class="check-row fix-check"><input type="checkbox" name="treat_as_paid_{{ item.row }}" value="1" {% if fix.get('treat_as_paid') %}checked{% endif %}> Record as PAID</label>
                                         {% endif %}
                                         </div>
                                     {% endfor %}
@@ -98,8 +99,8 @@
             {% endif %}
 
             {% if preview.ready %}
-            <section class="card records-card import-section">
-                <h2>Ready to import <small>{{ preview.ready|selectattr('corrections')|list|length }} with automatic corrections</small></h2>
+            <section class="card ledger-card import-section">
+                <div class="ledger-toolbar"><h2>Ready to import</h2><span class="muted">{{ preview.ready|selectattr('corrections')|list|length }} with automatic corrections</span></div>
                 <div class="table-responsive">
                     <table>
                         <thead><tr><th>Row</th><th>Date</th><th>Record</th><th>Details</th><th class="num">Amount</th><th>Cleaned automatically</th></tr></thead>
@@ -125,16 +126,16 @@
             {% endif %}
 
             {% if preview.new_members %}
-            <section class="card import-section">
-                <h2>New members</h2>
+            <section class="card ledger-card import-section">
+                <div class="ledger-toolbar"><h2>New members</h2></div>
                 <p class="muted">These people will be added to Members with a generated ID (KNYC-YYYY-NNN). You can edit their IDs on the Members page afterwards.</p>
                 <p>{{ preview.new_members|join(", ") }}</p>
             </section>
             {% endif %}
 
             {% if preview.skipped or preview.duplicates %}
-            <section class="card records-card import-section">
-                <h2>Not imported</h2>
+            <section class="card ledger-card import-section">
+                <div class="ledger-toolbar"><h2>Not imported</h2></div>
                 <div class="table-responsive">
                     <table>
                         <thead><tr><th>Row</th><th>Reason</th></tr></thead>
@@ -148,14 +149,27 @@
             {% endif %}
 
             <div class="sticky-actions">
+                <a class="sticky-cancel" href="{{ url_for(ledger_key) }}">Cancel</a>
                 <button class="btn btn-secondary" type="submit" name="action" value="check">Check again</button>
                 <button class="btn btn-primary" type="submit" name="action" value="confirm"
                     {% if not preview.ready and not preview.dues %}disabled{% endif %}>
                     Confirm import ({{ preview.ready|length }} row{{ "" if preview.ready|length == 1 else "s" }})
                 </button>
-                <a href="{{ url_for(ledger_key) }}">Cancel</a>
             </div>
         </form>
     </main>
+    <script>
+        // One click ticks every "Create this member" box (shown only when there are some).
+        document.querySelectorAll(".tick-all").forEach(function (btn) {
+            var boxes = document.querySelectorAll('input[type=checkbox][name^="' + btn.dataset.tick + '"]');
+            if (boxes.length < 2) { return; }
+            btn.hidden = false;
+            btn.addEventListener("click", function () {
+                var all = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+                boxes.forEach(function (b) { b.checked = !all; });
+                btn.textContent = all ? "Tick all “Create this member”" : "Untick all";
+            });
+        });
+    </script>
 </body>
 </html>

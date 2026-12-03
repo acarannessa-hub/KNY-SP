@@ -2465,3 +2465,4 @@ button.link-btn.link-danger:hover, button.link-btn.danger-link:hover { color: #9
 .attention-item { background: #fafafc; border: 1px solid var(--hairline); border-radius: 8px; }
 .attention-icon { background: var(--accent-soft); color: var(--accent); border-radius: 8px; }
 .ledger-card > .range-bar { margin: 0; }
+td input[type="checkbox"], td input[type="radio"] { min-width: 0; min-height: 0; width: 18px; height: 18px; padding: 0; }
