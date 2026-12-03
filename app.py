@@ -65,6 +65,7 @@ from services import accounts
 from services import exports
 from services import event_images
 from services import contact
+from services import backup
 
 
 # ==================================================
@@ -323,6 +324,12 @@ def public_events():
         local=notify_messages.local,
         photo_url=event_images.url_for_path,
     )
+
+
+@app.errorhandler(404)
+def page_not_found(error):
+    """Friendly 404 in the public site's style."""
+    return render_template("public/404.html"), 404
 
 
 @app.route("/event-images/<path:name>")
@@ -1889,10 +1896,18 @@ def _ledger_rows(ledger_key, records):
     return rows
 
 
+LEDGER_RECENT_DAYS = 31   # tables open on the past month; "Show all" lists everything
+
+
 def _ledger_page(ledger_key, template="ledger.html", **extra):
     model = finance_records.MODELS[ledger_key]
     date_column = getattr(model, LEDGERS[ledger_key].date_field)
     records = model.query.order_by(date_column.desc(), model.id.desc()).all()
+    show_all = request.args.get("range") == "all"
+    since = notify_messages.today_in_manila(datetime.now(timezone.utc)) - timedelta(days=LEDGER_RECENT_DAYS)
+    recent = [r for r in records if getattr(r, LEDGERS[ledger_key].date_field) and
+              getattr(r, LEDGERS[ledger_key].date_field) >= since]
+    shown = records if show_all else recent
     required, optional = finance_ingestion.expected_columns(ledger_key)
     ui = LEDGER_UI[ledger_key]
     add_ep, edit_ep, delete_ep = ui["endpoints"]
@@ -1904,7 +1919,11 @@ def _ledger_page(ledger_key, template="ledger.html", **extra):
         ledger=LEDGERS[ledger_key],
         ledger_key=ledger_key,
         ui=ui,
-        rows=_ledger_rows(ledger_key, records),
+        rows=_ledger_rows(ledger_key, shown),
+        all_count=len(records),
+        recent_count=len(recent),
+        show_all=show_all,
+        recent_since=since,
         total_amount=sum((r.amount for r in records), Decimal("0")),
         add_url=url_for(add_ep),
         edit_url_pattern=url_for(edit_ep, id=0).replace("/0/", "/__ID__/"),
@@ -2300,6 +2319,7 @@ AUDIT_ACTION_LABELS = {
     "password_set": "Password set by admin", "reset_link": "Reset link sent",
     "export": "Exported", "request": "Export requested", "approve": "Approved",
     "reject": "Rejected", "download": "Downloaded", "clear": "Cleared all records",
+    "backup": "Full backup downloaded",
 }
 AUDIT_ENTITY_LABELS = {
     **{key: ledger.label for key, ledger in LEDGERS.items()},
@@ -2598,6 +2618,30 @@ def exports_page():
         pending=pending,
         local=notify_messages.local,
     )
+
+
+@app.route("/admin/backup", methods=["POST"])
+@login_required
+@admin_required
+def download_backup():
+    """Admins: everything in one ZIP (data.json + spreadsheets). Needs the admin's password."""
+    try:
+        ok = password_is_correct(current_user, request.form.get("password", ""))
+    except supabase_auth.AuthError as error:
+        flash(str(error), "danger")
+        return redirect(url_for("exports_page") + "#backup")
+    if not ok:
+        flash("Incorrect password. A full backup contains personal data, so it needs your password.", "danger")
+        return redirect(url_for("exports_page") + "#backup")
+    data, counts = backup.build_zip(made_by=current_user.email)
+    total = sum(counts.values())
+    finance_records.audit("backup", "export", actor=current_user,
+                          summary=f"Downloaded a full data backup ({total} rows across {len(counts)} tables)",
+                          after=counts)
+    db.session.commit()
+    stamp = notify_messages.local(datetime.now(timezone.utc)).strftime("%Y-%m-%d_%H%M")
+    return Response(data, mimetype="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="kny-backup-{stamp}.zip"'})
 
 
 @app.route("/admin/export-requests")

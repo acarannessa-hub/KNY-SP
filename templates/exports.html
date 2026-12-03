@@ -93,6 +93,22 @@
             </div>
         </form>
 
+        {% if current_user.role == "admin" %}
+        <section class="card form-card" id="backup" aria-labelledby="backup-title">
+            <h2 id="backup-title">Full backup</h2>
+            <p>Download everything in one ZIP file: members, accounts, all finance records and dues, events, the email history, export requests and the audit log. Keep it somewhere private, such as the organization's Google Drive. A monthly backup is a good habit.</p>
+            <form method="POST" action="{{ url_for('download_backup') }}" class="backup-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="form-field">
+                    <label for="backup_password">Your password <span class="req" aria-hidden="true">*</span></label>
+                    <input type="password" id="backup_password" name="password" autocomplete="current-password" required>
+                    <span class="field-hint">It contains personal data, so it needs your password. The download is recorded in the Audit Log.</span>
+                </div>
+                <div class="form-actions"><button class="btn btn-secondary" type="submit">Download backup (.zip)</button></div>
+            </form>
+        </section>
+        {% endif %}
+
         <section class="card ledger-card">
             <div class="ledger-toolbar">
                 <h2>My requests</h2>

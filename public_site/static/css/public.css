@@ -728,6 +728,32 @@ body.page-home .btn-ghost { background: rgba(255, 255, 255, 0.75); border-color:
 /* contact form: hidden field that only bots fill in */
 .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
+
+/* ---------------- 404: lost on the road ---------------- */
+.missing-hero { min-height: calc(100svh - 80px); }
+.missing-hero .logo-mark { width: 96px; margin: 0 auto var(--s3); }
+.missing-code { font: 1000 clamp(84px, 16vw, 168px)/0.9 var(--display); letter-spacing: -0.04em; color: var(--violet); margin: 0; }
+.missing-code { background: none; }
+.missing-title { margin-top: var(--s3); font: 900 clamp(28px, 4vw, 44px)/1.1 var(--display); color: var(--ink); text-wrap: balance; }
+.missing-text { max-width: 46ch; margin: var(--s3) auto 0; color: #474c5b; font-size: var(--t-lead, 19px); }
+.missing-hero .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s5); }
+
+
+/* ---------------- skeleton loading between pages ---------------- */
+.page-skeleton { position: fixed; right: 0; bottom: 0; z-index: 950; overflow: hidden; background: #faf8ff; opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s linear 0.18s; }
+.page-skeleton.is-on { opacity: 1; visibility: visible; transition: opacity 0.18s ease; }
+.page-skeleton .sk-wrap { width: min(100% - 48px, 1100px); margin: 40px auto; display: grid; gap: 14px; }
+.page-skeleton .sk { border-radius: 10px; background: linear-gradient(90deg, #ece8f6 0%, #f7f5fc 50%, #ece8f6 100%); background-size: 200% 100%; animation: sk-shimmer 1.3s ease-in-out infinite; }
+.page-skeleton .sk-title { width: 38%; height: 34px; }
+.page-skeleton .sk-line { width: 64%; height: 14px; }
+.page-skeleton .sk-short { width: 44%; }
+.page-skeleton .sk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; }
+.page-skeleton .sk-card { height: 120px; }
+.page-skeleton .sk-row { height: 44px; }
+@keyframes sk-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (max-width: 700px) { .page-skeleton .sk-grid { grid-template-columns: 1fr; } .page-skeleton .sk-card { height: 80px; } }
+@media (prefers-reduced-motion: reduce) { .page-skeleton .sk { animation: none; } .page-skeleton, .page-skeleton.is-on { transition: none; } }
+
 /* ---------------- responsive ---------------- */
 @media (max-width: 1080px) {
     .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }

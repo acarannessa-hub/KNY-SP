@@ -2351,3 +2351,41 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 @media (prefers-reduced-motion: reduce) {
     .auth-art .countryside .star { animation: none; }
 }
+
+/* ledger tables open on the past month */
+.range-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 18px; color: var(--ink-2); font-size: var(--type-meta); background: #fafafc; border-bottom: 1px solid var(--hairline); }
+.range-bar a { font-weight: 600; }
+
+/* ---------------- skeleton loading between pages ---------------- */
+.page-skeleton { position: fixed; right: 0; bottom: 0; z-index: 950; overflow: hidden; background: var(--canvas); opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s linear 0.18s; }
+.page-skeleton.is-on { opacity: 1; visibility: visible; transition: opacity 0.18s ease; }
+.page-skeleton .sk-wrap { width: min(100% - 48px, 1100px); margin: 40px auto; display: grid; gap: 14px; }
+.page-skeleton .sk { border-radius: 10px; background: linear-gradient(90deg, #ebebf1 0%, #f6f6f9 50%, #ebebf1 100%); background-size: 200% 100%; animation: sk-shimmer 1.3s ease-in-out infinite; }
+.page-skeleton .sk-title { width: 38%; height: 34px; }
+.page-skeleton .sk-line { width: 64%; height: 14px; }
+.page-skeleton .sk-short { width: 44%; }
+.page-skeleton .sk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; }
+.page-skeleton .sk-card { height: 120px; }
+.page-skeleton .sk-row { height: 44px; }
+@keyframes sk-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (max-width: 700px) { .page-skeleton .sk-grid { grid-template-columns: 1fr; } .page-skeleton .sk-card { height: 80px; } }
+@media (prefers-reduced-motion: reduce) { .page-skeleton .sk { animation: none; } .page-skeleton, .page-skeleton.is-on { transition: none; } }
+
+/* ---- clean-up: old colour names now point at the refresh palette, so every older rule matches ---- */
+:root {
+    --private-purple-dark: var(--accent);
+    --private-light-purple: var(--accent-soft);
+    --private-dark: var(--ink);
+    --private-gray: var(--ink-2);
+    --private-line: var(--hairline);
+    --private-background: var(--canvas);
+    --private-light-cyan: #e6f3f5;
+    --private-light-green: #e8f4ea;
+}
+button.link-btn.link-danger, button.link-btn.danger-link, a.link-danger { color: var(--danger); }
+button.link-btn.link-danger:hover, button.link-btn.danger-link:hover { color: #951d32; background: var(--danger-soft); }
+.pill-role-admin { background: var(--accent-soft); color: var(--accent); }
+.pill-partial, .pill-deferred { background: #fbf2dc; color: #7a5a0e; }
+.attention-item { background: #fafafc; border: 1px solid var(--hairline); border-radius: 8px; }
+.attention-icon { background: var(--accent-soft); color: var(--accent); border-radius: 8px; }
+.ledger-card > .range-bar { margin: 0; }

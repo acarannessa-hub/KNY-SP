@@ -57,7 +57,7 @@
                 <p>{{ ui.description }}</p>
             </div>
             <dl class="ledger-stats">
-                <div><dt>Records</dt><dd id="stat-count">{{ rows|length }}</dd></div>
+                <div><dt>Records</dt><dd id="stat-count">{{ all_count }}</dd></div>
                 <div><dt>Total</dt><dd id="stat-total">₱{{ "{:,.2f}".format(total_amount) }}</dd></div>
                 {% if sheets_mirror_enabled %}
                 <div>
@@ -90,6 +90,17 @@
                 </div>
             </div>
 
+            {% if all_count %}
+            <div class="range-bar">
+                {% if show_all %}
+                <span>Showing all {{ all_count }} record{{ "" if all_count == 1 else "s" }}.</span>
+                <a href="{{ request.path }}">Show only the past month</a>
+                {% else %}
+                <span>Showing the past month (since {{ recent_since.strftime("%b") }} {{ recent_since.day }}): {{ recent_count }} of {{ all_count }} record{{ "" if all_count == 1 else "s" }}.</span>
+                {% if recent_count < all_count %}<a href="{{ request.path }}?range=all">Show all records</a>{% endif %}
+                {% endif %}
+            </div>
+            {% endif %}
             <div class="table-responsive">
                 <table id="ledger-table" class="ledger-table filterable" data-stats="1">
                     <thead>
@@ -125,7 +136,12 @@
                     </tbody>
                 </table>
             </div>
-            {% if not rows %}
+            {% if not rows and all_count %}
+            <div class="empty-state">
+                <p><strong>Nothing recorded in the past month.</strong></p>
+                <p><a href="{{ request.path }}?range=all">Show all {{ all_count }} record{{ "" if all_count == 1 else "s" }}</a>, or add a new one with <em>+ Add record</em>.</p>
+            </div>
+            {% elif not rows %}
             <div class="empty-state">
                 <p><strong>No {{ ledger.label|lower }} records yet.</strong></p>
                 <p>Add one with <em>+ Add record</em>, or bring in the treasurer's spreadsheet with <em>Import file</em>.</p>

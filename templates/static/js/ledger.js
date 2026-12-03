@@ -248,10 +248,12 @@
     };
 
     if (table) {
+        // Header stats show all-time totals; while a filter is on they show the filtered rows.
+        var allTimeCount = $("stat-count").textContent, allTimeTotal = $("stat-total").textContent;
         var ledgerGrid = new FilterGrid(table, function (visible, totalRows, filtered) {
             var total = visible.reduce(function (sum, row) { return sum + (parseFloat(row.dataset.amount) || 0); }, 0);
-            $("stat-count").textContent = visible.length;
-            $("stat-total").textContent = peso.format(total);
+            $("stat-count").textContent = filtered ? visible.length : allTimeCount;
+            $("stat-total").textContent = filtered ? peso.format(total) : allTimeTotal;
             var showing = $("ledger-showing");
             showing.hidden = !filtered;
             showing.textContent = "Showing " + visible.length + " of " + totalRows;
