@@ -13,6 +13,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/private.css') }}">
+    <script>
+        // The sign-in sky follows the visitor's clock, like the home page. ?sky= previews one.
+        (function () {
+            var pick = (location.search.match(/[?&]sky=(morning|day|sunset|night)(?:&|$)/) || [])[1];
+            function daypart() {
+                var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+                return h >= 5 && h < 9.5 ? "morning" : h >= 9.5 && h < 16 ? "day" : h >= 16 && h < 18.75 ? "sunset" : "night";
+            }
+            function apply() { document.documentElement.setAttribute("data-daypart", pick || daypart()); }
+            apply();
+            setInterval(apply, 600000);
+        })();
+    </script>
 </head>
 <body class="auth-body">
     <main class="auth-split">
