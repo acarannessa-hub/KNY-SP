@@ -1158,13 +1158,28 @@ def edit_member(member_id):
         return redirect(url_for("manage_members"))
 
     before = _member_snapshot(member)
-    if values["membership_id"] != member.membership_id:
-        for account in member.users:
-            account.membership_id = values["membership_id"]
-        for fee in member.membership_fees:
-            fee.membership_id = values["membership_id"]
+    new_id = values.pop("membership_id")
+    old_id = member.membership_id
     for key, value in values.items():
         setattr(member, key, value)
+    if new_id != old_id:
+        # Change only the member's ID: the database carries it to their portal account,
+        # payments and dues (ON UPDATE CASCADE). Updating those first would point them
+        # at an ID that doesn't exist yet, which the database refuses.
+        try:
+            member.membership_id = new_id
+            db.session.flush()
+            NotificationLog.query.filter_by(membership_id=old_id).update(
+                {"membership_id": new_id}, synchronize_session=False)
+            db.session.flush()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Could not change membership ID %s -> %s", old_id, new_id)
+            flash("The membership ID couldn't be changed. The database needs the "
+                  "2026-12-05_membership_id_cascade update; nothing was saved.", "danger")
+            return redirect(url_for("manage_members"))
+        db.session.expire_all()
+        member = db.session.get(Member, member_id)
     after = _member_snapshot(member)
     if after != before:
         _audit_and_commit("update", "members", member.membership_id,
