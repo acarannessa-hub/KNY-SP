@@ -528,29 +528,32 @@ def login():
 
     if request.method == "POST":
 
-        email = request.form.get(
-            "email",
-            ""
-        ).strip()
+        # Officers sign in with their membership ID (e.g. KNYC-001). The account's
+        # email is looked up here and only used behind the scenes; email is what
+        # people type on the "Forgot your password?" page.
+        membership_id = request.form.get("membership_id", "").strip()
+        password = request.form.get("password", "")
 
-        password = request.form.get(
-            "password",
-            ""
-        )
+        account = Profile.query.filter(
+            db.func.upper(Profile.membership_id) == membership_id.upper()
+        ).first() if membership_id else None
 
         # Supabase Auth checks the password. We never see or store a hash.
-        try:
-            auth_user = supabase_auth.sign_in(email, password)
-        except supabase_auth.AuthError as error:
-            flash(str(error), "danger")
-            return redirect(url_for("login"))
+        auth_user = None
+        if account is not None and account.email:
+            try:
+                auth_user = supabase_auth.sign_in(account.email, password)
+            except supabase_auth.AuthError as error:
+                flash(str(error), "danger")
+                return redirect(url_for("login"))
 
         if auth_user is None:
+            # Same answer for an unknown ID and a wrong password.
             flash(
-                "Invalid email or password.",
+                "Invalid membership ID or password.",
                 "danger"
             )
-            return redirect(url_for("login"))
+            return render_template("login.html", membership_id=membership_id), 401
 
         # The password is right; now find this login's profile (role/status).
         profile = db.session.get(Profile, auth_user["id"])
@@ -578,6 +581,37 @@ def login():
     return render_template(
         "login.html"
     )
+
+ACCESS_LABELS = {"admin": "admin", "encoder": "encoder", "viewer": "viewer"}
+
+
+@app.route("/me")
+@login_required
+def my_info():
+    """Every signed-in member's own record: details, dues, payments, what's coming up."""
+    member = current_user.member
+    if member is None:
+        flash("Your account isn't linked to a member record yet. Ask an admin to link it.", "danger")
+        return redirect(url_for("dashboard"))
+    dues = Due.query.filter_by(membership_id=member.membership_id).order_by(
+        Due.year.desc(), Due.quarter.desc()).all()
+    payments = MembershipFee.query.filter_by(membership_id=member.membership_id).order_by(
+        MembershipFee.payment_date.desc()).all()
+    now = datetime.now(timezone.utc)
+    upcoming = [e for e in Event.query.filter(Event.status == "scheduled", Event.kind != "announcement")
+                .order_by(Event.starts_at).all() if notify_messages.as_utc(e.starts_at) > now][:5]
+    return render_template(
+        "my_info.html",
+        member=member,
+        dues=dues,
+        payments=payments,
+        upcoming=upcoming,
+        owed=sum((d.balance for d in dues if d.balance and d.balance > 0), Decimal("0")),
+        paid_total=sum((p.amount for p in payments), Decimal("0")),
+        when_text=notify_messages.when_text,
+        access_labels=ACCESS_LABELS,
+    )
+
 
 # ==================================================
 # DASHBOARD
@@ -874,9 +908,9 @@ SYSTEM_ROLES = {
     "viewer": "Viewer",
 }
 SYSTEM_ROLE_HELP = {
-    "admin": "Everything: finances, members, accounts, notifications, audit log.",
-    "encoder": "Adds and edits financial records.",
-    "viewer": "Can log in and view the dashboard and public transparency page.",
+    "admin": "Everything: finances, communications, members, accounts, exports, backups and the audit log.",
+    "encoder": "Finances (add, edit, import) and communications (meetings, events, reminders, warnings).",
+    "viewer": "View only: finances without other people's names, meetings and events, their own info; can request exports.",
 }
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -938,39 +972,59 @@ def manage_members():
     members = Member.query.order_by(Member.last_name, Member.first_name).all()
     rows = []
     for member in members:
-        accounts_for = [a for a in member.users or []]
-        account = next((a for a in accounts_for if a.status == "active"), None) or (accounts_for[0] if accounts_for else None)
+        account = _member_account(member)
+        values = _member_snapshot(member)
+        values["access"] = account.role if account and account.status == "active" else "none"
         rows.append({
             "member": member,
             "account": account,
             "notify_email": member.notify_email,
-            "values": _member_snapshot(member),
+            "values": values,
         })
     active = [r for r in rows if r["member"].status == "active"]
-    org_roles = sorted({m.org_role for m in members if m.org_role} | {"Member"})
     return render_template(
         "manage_members.html",
         rows=rows,
-        org_roles=org_roles,
+        org_role_choices=ORG_ROLE_CHOICES,
+        access_choices=MEMBER_ACCESS,
         stats={
             "active": len(active),
             "with_email": sum(1 for r in active if r["notify_email"]),
-            "with_login": sum(1 for r in active if r["account"] is not None),
+            "with_login": sum(1 for r in active if r["account"] is not None and r["account"].status == "active"),
             "inactive": len(rows) - len(active),
         },
         focus=request.args.get("q", "").strip(),
     )
 
 
+ORG_ROLE_CHOICES = ["Executive officer", "Committee head", "Committee member", "Official member"]
+MEMBER_ACCESS = {"none": "No access", "viewer": "Viewer", "encoder": "Encoder", "admin": "Admin"}
+
+
+def _org_role_from_form(form):
+    """One of ORG_ROLE_CHOICES, or the text typed for "Others (specify)"."""
+    choice = (form.get("org_role_choice") or "").strip()
+    if choice in ORG_ROLE_CHOICES:
+        return choice, ""
+    if choice == "Others":
+        other = (form.get("org_role_other") or "").strip()[:100]
+        return other, ("" if other else "Type the organization role for “Others”.")
+    legacy = (form.get("org_role") or "").strip()[:100]
+    return (legacy or "Official member"), ""
+
+
 def _member_form(form):
+    org_role, role_error = _org_role_from_form(form)
     values = {
         "membership_id": (form.get("membership_id") or "").strip(),
         "first_name": (form.get("first_name") or "").strip(),
         "middle_name": (form.get("middle_name") or "").strip() or None,
         "last_name": (form.get("last_name") or "").strip(),
-        "org_role": (form.get("org_role") or "Member").strip() or "Member",
+        "org_role": org_role or "Official member",
         "status": form.get("status") or "active",
     }
+    if role_error:
+        return values, role_error
     email, email_error = _member_email(form.get("email"))
     values["email"] = email
     if not all((values["membership_id"], values["first_name"], values["last_name"])):
@@ -980,6 +1034,85 @@ def _member_form(form):
     if values["status"] not in {"active", "inactive"}:
         return values, "Choose a valid member status."
     return values, ""
+
+
+def _member_account(member):
+    accounts_for = list(member.users or [])
+    return next((a for a in accounts_for if a.status == "active"), None) or (accounts_for[0] if accounts_for else None)
+
+
+def _apply_member_access(member, access):
+    """Give, change or switch off a member's portal access. Returns [(message, category)]."""
+    if access not in MEMBER_ACCESS:
+        return []
+    account = _member_account(member)
+    name = member.full_name
+    if access == "none":
+        if not account or account.status != "active":
+            return []
+        if account.id == current_user.id:
+            return [("You can't switch off your own access. Ask another admin to do it.", "danger")]
+        if account.role == "admin" and _other_active_admins(account.id) == 0:
+            return [("This is the only active admin. Make someone else an admin first.", "danger")]
+        before = _account_snapshot(account)
+        account.status = "inactive"
+        finance_records.audit("update", "account", actor=current_user, record_id=account.id,
+                              summary=f"Switched off portal access for {name}",
+                              before=before, after=_account_snapshot(account))
+        db.session.commit()
+        return [(f"{name}'s portal access was switched off.", "success")]
+
+    if account:
+        if account.role == access and account.status == "active":
+            return []
+        if account.id == current_user.id and access != "admin":
+            return [("You can't remove your own admin access. Ask another admin to do it.", "danger")]
+        if (account.role == "admin" and account.status == "active" and access != "admin"
+                and _other_active_admins(account.id) == 0):
+            return [("This is the only active admin. Make someone else an admin first.", "danger")]
+        before = _account_snapshot(account)
+        account.role = access
+        account.status = "active"
+        finance_records.audit("update", "account", actor=current_user, record_id=account.id,
+                              summary=f"Set {name}'s portal access to {MEMBER_ACCESS[access]}",
+                              before=before, after=_account_snapshot(account))
+        db.session.commit()
+        return [(f"{name} now has {MEMBER_ACCESS[access].lower()} access.", "success")]
+
+    # No account yet: create one and email an invitation to set a password.
+    email = (member.email or "").strip().lower()
+    if member.status != "active":
+        return [("Only active members can get portal access.", "danger")]
+    if not email or not EMAIL_PATTERN.match(email):
+        return [("To give portal access, add the member's email first: the invitation to set a password goes there.", "danger")]
+    if not notify_mailer.is_configured():
+        return [("Email isn't connected, so the invitation can't be sent. Use Portal accounts → Create account instead.", "danger")]
+    if Profile.query.filter(db.func.lower(Profile.email) == email).first():
+        return [("Another account already uses that email.", "danger")]
+    try:
+        auth_id = supabase_auth.create_user(email, accounts.random_password())
+    except supabase_auth.AuthError as auth_error:
+        return [(str(auth_error), "danger")]
+    try:
+        profile = Profile(id=auth_id, membership_id=member.membership_id, email=email,
+                          role=access, status="active")
+        db.session.add(profile)
+        db.session.flush()
+        finance_records.audit("create", "account", actor=current_user, record_id=profile.id,
+                              summary=f"Created {SYSTEM_ROLES[access]} account for {name} ({email})",
+                              after=_account_snapshot(profile))
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Could not save the profile for a new login.")
+        supabase_auth.delete_user(auth_id)
+        return [("The portal account could not be saved. Nothing was created.", "danger")]
+    status = accounts.send_invite(profile, _account_link, current_user.email, SYSTEM_ROLES[access])
+    if status == "sent":
+        return [(f"{name} was given {MEMBER_ACCESS[access].lower()} access and emailed a link to set a password "
+                 f"(valid 3 days). They sign in with their membership ID {member.membership_id}.", "success")]
+    return [("Portal access was created, but the invitation email could not be sent. "
+             "Use Portal accounts → Send reset link.", "warning")]
 
 
 @app.route("/admin/members/add", methods=["POST"])
@@ -1001,6 +1134,8 @@ def add_member():
                       f"Added member {member.full_name} ({member.membership_id})",
                       after=_member_snapshot(member))
     flash(f"{member.full_name} added.", "success")
+    for message, category in _apply_member_access(member, request.form.get("access", "none")):
+        flash(message, category)
     return redirect(url_for("manage_members"))
 
 
@@ -1036,6 +1171,8 @@ def edit_member(member_id):
                           f"Edited member {member.full_name} ({member.membership_id})",
                           before=before, after=after)
     flash("Member saved.", "success")
+    for message, category in _apply_member_access(member, request.form.get("access", "")):
+        flash(message, category)
     return redirect(url_for("manage_members"))
 
 
@@ -1388,7 +1525,6 @@ def _event_snapshot(event):
 
 @app.route("/admin/events")
 @login_required
-@admin_required
 def manage_events():
     now = datetime.now(timezone.utc)
     events = Event.query.order_by(Event.starts_at).all()
@@ -1432,7 +1568,7 @@ def _announce(event, batch_id, builder, kind, what):
 
 @app.route("/admin/events/add", methods=["POST"])
 @login_required
-@admin_required
+@encoder_required
 def add_event():
     values, error = _event_from_form(request.form)
     if error:
@@ -1464,7 +1600,7 @@ def add_event():
 
 @app.route("/admin/events/<int:event_id>/edit", methods=["POST"])
 @login_required
-@admin_required
+@encoder_required
 def edit_event(event_id):
     event = db.get_or_404(Event, event_id)
     values, error = _event_from_form(request.form)
@@ -1487,7 +1623,7 @@ def edit_event(event_id):
 
 @app.route("/admin/events/<int:event_id>/email", methods=["POST"])
 @login_required
-@admin_required
+@encoder_required
 def email_event(event_id):
     event = db.get_or_404(Event, event_id)
     if event.status != "scheduled":
@@ -1511,7 +1647,7 @@ def email_event(event_id):
 
 @app.route("/admin/events/<int:event_id>/cancel", methods=["POST"])
 @login_required
-@admin_required
+@encoder_required
 def cancel_event(event_id):
     event = db.get_or_404(Event, event_id)
     if event.status != "cancelled":
@@ -1537,7 +1673,7 @@ def cancel_event(event_id):
 
 @app.route("/admin/events/<int:event_id>/delete", methods=["POST"])
 @login_required
-@admin_required
+@encoder_required
 def delete_event(event_id):
     event = db.get_or_404(Event, event_id)
     finance_records.audit("delete", "event", actor=current_user, record_id=event.id,
@@ -1555,7 +1691,7 @@ NOTIFY_HISTORY_SIZE = 500
 
 @app.route("/admin/notifications")
 @login_required
-@admin_required
+@encoder_required
 def notifications():
     entries = NotificationLog.query.order_by(
         NotificationLog.created_at.desc(), NotificationLog.id.desc()
@@ -1583,7 +1719,7 @@ def notifications():
 
 @app.route("/admin/notifications/test", methods=["POST"])
 @login_required
-@admin_required
+@encoder_required
 def send_test_email():
     member = current_user.member
     name = notify.first_name(member) if member else "there"
@@ -1600,7 +1736,7 @@ def send_test_email():
 
 @app.route("/admin/notifications/dues", methods=["GET", "POST"])
 @login_required
-@admin_required
+@encoder_required
 def dues_reminders():
     default_year, default_quarter = notify.current_quarter()
     source = request.form if request.method == "POST" else request.args
@@ -1659,7 +1795,7 @@ def dues_reminders():
 
 @app.route("/admin/notifications/warning", methods=["GET", "POST"])
 @login_required
-@admin_required
+@encoder_required
 def send_warning():
     members = notify.active_members()
     if request.method == "POST":
@@ -1707,7 +1843,7 @@ def send_warning():
 
 @app.route("/admin/notifications/pending/dismiss", methods=["POST"])
 @login_required
-@admin_required
+@encoder_required
 def dismiss_pending_batch():
     session.pop("notify_pending", None)
     return redirect(_safe_back_url())
@@ -1870,22 +2006,43 @@ def _form_value(value):
     return str(value)
 
 
+# Viewers see the finance pages read-only, without other people's names: the
+# public dashboard never shows sponsor names either. Their own payments read "You".
+VIEWER_HIDDEN_COLUMNS = {"sponsor_name"}
+
+
+def is_viewer():
+    return getattr(current_user, "role", None) == "viewer"
+
+
+def _ledger_columns(ledger_key):
+    columns = LEDGER_UI[ledger_key]["columns"]
+    if is_viewer():
+        columns = [c for c in columns if c[0] not in VIEWER_HIDDEN_COLUMNS]
+    return columns
+
+
 def _ledger_rows(ledger_key, records):
-    """Each record as display cells + the values the Edit form needs."""
-    ui = LEDGER_UI[ledger_key]
+    """Each record as display cells + the values the Edit form needs (none for viewers)."""
     names = LEDGERS[ledger_key].field_names
+    viewer = is_viewer()
+    own_id = getattr(current_user, "membership_id", None)
     rows = []
     for record in records:
         values = {name: _form_value(getattr(record, name)) for name in names}
         cells = {}
-        for field, _, _ in ui["columns"]:
-            if field == "member":
+        for field, _, _ in _ledger_columns(ledger_key):
+            if field == "member" and viewer:
+                cells[field] = "You" if record.membership_id == own_id else "Another member"
+            elif field == "member":
                 member = getattr(record, "member", None)
                 cells[field] = f"{record.membership_id} — {member.full_name}" if member else record.membership_id
             elif field == "period":
                 cells[field] = f"{record.year or ''}-{record.quarter}".strip("-")
             else:
                 cells[field] = values.get(field, "")
+        if viewer:
+            values = {}
         rows.append({
             "id": record.id,
             "values": values,
@@ -1909,7 +2066,7 @@ def _ledger_page(ledger_key, template="ledger.html", **extra):
               getattr(r, LEDGERS[ledger_key].date_field) >= since]
     shown = records if show_all else recent
     required, optional = finance_ingestion.expected_columns(ledger_key)
-    ui = LEDGER_UI[ledger_key]
+    ui = dict(LEDGER_UI[ledger_key], columns=_ledger_columns(ledger_key))
     add_ep, edit_ep, delete_ep = ui["endpoints"]
     categories = sorted({
         c for (c,) in db.session.query(Expense.category).distinct() if c
@@ -1934,6 +2091,7 @@ def _ledger_page(ledger_key, template="ledger.html", **extra):
         import_optional_columns=optional,
         categories=categories,
         sheets_mirror_enabled=finance_sheets_mirror.is_enabled(),
+        read_only=is_viewer(),
         **extra
     )
 
@@ -2089,7 +2247,6 @@ def confirm_financial_import(ledger_key):
 
 @app.route("/financial/fundraising")
 @login_required
-@encoder_required
 def fundraising():
     return _ledger_page("fundraising")
 
@@ -2119,7 +2276,6 @@ def delete_fundraising(id):
 
 @app.route("/financial/sponsorships")
 @login_required
-@encoder_required
 def sponsorships():
     return _ledger_page("sponsorships")
 
@@ -2149,7 +2305,6 @@ def delete_sponsorship(id):
 
 @app.route("/financial/membership-fees")
 @login_required
-@encoder_required
 def membership_fees():
     members = Member.query.filter_by(
         status="active"
@@ -2157,7 +2312,10 @@ def membership_fees():
     all_members = Member.query.order_by(
         Member.membership_id
     ).all()
-    dues = Due.query.order_by(
+    dues_query = Due.query
+    if is_viewer():      # viewers see only their own dues lines
+        dues_query = dues_query.filter(Due.membership_id == current_user.membership_id)
+    dues = dues_query.order_by(
         Due.year.desc(), Due.quarter.desc(), Due.status, Due.membership_id
     ).all()
     return _ledger_page(
@@ -2200,7 +2358,6 @@ def import_membership_fees():
 
 @app.route("/financial/expenses")
 @login_required
-@encoder_required
 def expenses():
     return _ledger_page("expenses")
 
@@ -2257,7 +2414,6 @@ def import_financial_records(ledger_key):
 
 @app.route("/financial/sheet-status")
 @login_required
-@encoder_required
 def finance_sheet_status():
     """JSON: does the Google Sheet match the database? Read-only."""
     ledger_key = request.args.get("ledger", "").strip()

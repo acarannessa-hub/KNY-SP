@@ -64,6 +64,7 @@
 {% endmacro %}
 
     {% include "private_header.html" %}
+    {% set can_edit = current_user.role in ["admin", "encoder"] %}
     <main class="private-container ledger-page">
         <header class="ledger-header">
             <div>
@@ -78,19 +79,19 @@
 
         {% include "_notify_top.html" %}
 
-        {% if missing_count %}
+        {% if missing_count and can_edit %}
         <p class="muted">{{ missing_count }} active member(s) have no email yet and won't be reminded. <a href="{{ url_for('manage_members') }}">Add emails on the Members page</a>.</p>
         {% endif %}
 
         <section class="card ledger-card">
             <div class="ledger-toolbar">
                 <h2>Upcoming</h2>
-                <button class="btn btn-primary" type="button" data-open="add-event">+ Add meeting, event or announcement</button>
+                {% if can_edit %}<button class="btn btn-primary" type="button" data-open="add-event">+ Add meeting, event or announcement</button>{% endif %}
             </div>
             {% if upcoming %}
             <div class="table-responsive">
                 <table class="ledger-table">
-                    <thead><tr><th>When</th><th>What</th><th>Where</th><th>Website</th><th>Automatic reminders</th><th>Emails sent</th><th class="actions-col"><span class="sr-only">Actions</span></th></tr></thead>
+                    <thead><tr><th>When</th><th>What</th><th>Where</th><th>Website</th><th>Automatic reminders</th><th>Emails sent</th>{% if can_edit %}<th class="actions-col"><span class="sr-only">Actions</span></th>{% endif %}</tr></thead>
                     <tbody>
                     {% for e in upcoming %}
                     <tr>
@@ -100,6 +101,7 @@
                         <td>{% if e.kind == "meeting" %}<span class="muted">Portal only</span>{% elif e.is_public %}<span class="pill pill-paid">Shown</span>{% if e.is_featured %} <span class="pill pill-kind-event">Featured</span>{% endif %}{% else %}<span class="muted">Hidden</span>{% endif %}{% if e.image_path %} <span class="muted">· photo</span>{% endif %}</td>
                         <td class="muted">{% if e.kind == "announcement" %}None (until {{ local(e.show_until).strftime('%b %d') if e.show_until else '—' }}){% else %}{{ next_note[e.id] }}{% endif %}</td>
                         <td>{{ sent_counts.get(e.id, 0) }}</td>
+                        {% if can_edit %}
                         <td class="row-actions">
                             {% if e.kind != "announcement" %}<button class="link-btn" type="button" data-open="email-{{ e.id }}">Email members</button>{% endif %}
                             <button class="link-btn" type="button" data-open="edit-{{ e.id }}">Edit</button>
@@ -144,6 +146,7 @@
                                 </form>
                             </dialog>
                         </td>
+                        {% endif %}
                     </tr>
                     {% endfor %}
                     </tbody>
@@ -159,7 +162,7 @@
             <h2>Past and cancelled</h2>
             <div class="table-responsive">
                 <table class="ledger-table">
-                    <thead><tr><th>When</th><th>What</th><th>Status</th><th>Emails sent</th><th class="actions-col"><span class="sr-only">Actions</span></th></tr></thead>
+                    <thead><tr><th>When</th><th>What</th><th>Status</th><th>Emails sent</th>{% if can_edit %}<th class="actions-col"><span class="sr-only">Actions</span></th>{% endif %}</tr></thead>
                     <tbody>
                     {% for e in past %}
                     <tr>
@@ -167,6 +170,7 @@
                         <td><span class="pill pill-kind-{{ e.kind }}">{{ kinds[e.kind] }}</span> {{ e.title }}</td>
                         <td>{% if e.status == "cancelled" %}<span class="pill pill-unpaid">Cancelled</span>{% else %}Done{% endif %}</td>
                         <td>{{ sent_counts.get(e.id, 0) }}</td>
+                        {% if can_edit %}
                         <td class="row-actions">
                             <button class="link-btn danger-link" type="button" data-open="delete-{{ e.id }}">Delete</button>
                             <dialog id="delete-{{ e.id }}" class="ledger-dialog" aria-labelledby="delete-title-{{ e.id }}">
@@ -178,6 +182,7 @@
                                 </form>
                             </dialog>
                         </td>
+                        {% endif %}
                     </tr>
                     {% endfor %}
                     </tbody>
@@ -186,6 +191,7 @@
         </section>
         {% endif %}
 
+        {% if can_edit %}
         <dialog id="add-event" class="ledger-dialog" aria-labelledby="add-event-title">
             <form method="POST" action="{{ url_for('add_event') }}" enctype="multipart/form-data" data-event-form>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -199,6 +205,7 @@
                 <footer class="dialog-footer"><button class="btn btn-secondary" type="button" data-close>Close</button><button class="btn btn-primary" type="submit">Save</button></footer>
             </form>
         </dialog>
+        {% endif %}
     </main>
     <script>
         // Announcements: no time or reminders, always on the website, with a "show until" date.

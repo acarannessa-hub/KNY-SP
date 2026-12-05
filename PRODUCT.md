@@ -39,7 +39,7 @@ Financial transparency is the point, not a feature. The database is the official
 ## Capabilities and Constraints
 
 - **Financial management:** four ledgers (fundraising, sponsorships, membership fees, expenses) plus quarterly dues status; add/edit/delete with validation and duplicate checks; CSV/Excel import; database-versus-Google-Sheet sync check; audit log with restore.
-- **User management:** member roster with notification emails; portal accounts with roles admin, encoder and viewer; email invitations and self-service password reset by one-time link; safeguards against removing the last admin.
+- **User management:** member roster with notification emails and organization roles (executive officer, committee head, committee member, official member, or others specified); each member's portal access is set on the Members page: admin (everything), encoder (finances and communications), viewer (view only, mainly their own info on My info, finances without other people's names, and export requests). Officers sign in with their membership ID and password; email is used only for invitations and "Forgot your password?" reset links. Safeguards against removing the last admin.
 - **Notifications:** meetings and events with automatic reminders, dues reminders per quarter, warnings, and a full email history.
 - **Export management:** Excel, CSV and PDF; the monthly summary (no personal data) downloads at once; anything with personal data needs an admin's password or an approved, expiring request.
 - **Removed:** attendance tracking was deliberately removed; do not reintroduce it without a new decision.

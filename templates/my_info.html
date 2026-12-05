@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My info - KNY-SP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/private.css') }}">
+</head>
+<body>
+    {% include "private_header.html" %}
+    <main class="private-container ledger-page">
+        <header class="ledger-header">
+            <div>
+                <h1>My info</h1>
+                <p>Your membership details, dues and payments as the organization has them on record. If something is wrong, tell the treasurer or an admin.</p>
+            </div>
+            <dl class="ledger-stats">
+                <div class="{{ 'stat-emphasis' if owed > 0 else '' }}"><dt>Balance owed</dt><dd class="{{ 'is-negative' if owed > 0 else '' }}">₱{{ "{:,.2f}".format(owed) }}</dd></div>
+                <div><dt>Total paid</dt><dd>₱{{ "{:,.2f}".format(paid_total) }}</dd></div>
+            </dl>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}
+        {% endwith %}
+
+        <section class="card form-card">
+            <h2>Membership</h2>
+            <dl class="info-list">
+                <div><dt>Name</dt><dd>{{ member.full_name }}</dd></div>
+                <div><dt>Membership ID</dt><dd>{{ member.membership_id }}</dd></div>
+                <div><dt>Organization role</dt><dd>{{ member.org_role or "—" }}</dd></div>
+                <div><dt>Status</dt><dd>{{ member.status|capitalize }}</dd></div>
+                <div><dt>Email for notices</dt><dd>{{ member.email or current_user.email or "—" }}</dd></div>
+                <div><dt>Portal access</dt><dd>{{ access_labels.get(current_user.role, current_user.role)|capitalize }}</dd></div>
+            </dl>
+        </section>
+
+        <section class="card ledger-card">
+            <div class="ledger-toolbar"><h2>Dues by quarter</h2></div>
+            {% if dues %}
+            <div class="table-responsive">
+                <table class="ledger-table">
+                    <thead><tr><th>Period</th><th class="num">Due</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr></thead>
+                    <tbody>
+                    {% for d in dues %}
+                    <tr>
+                        <td>{{ d.year }}-{{ d.quarter }}</td>
+                        <td class="num">₱{{ "{:,.2f}".format(d.amount_due) }}</td>
+                        <td class="num">₱{{ "{:,.2f}".format(d.amount_paid) }}</td>
+                        <td class="num">₱{{ "{:,.2f}".format(d.balance) }}</td>
+                        <td><span class="pill pill-{{ d.status }}">{{ d.status|capitalize }}</span></td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state"><p>No dues recorded for you yet.</p></div>
+            {% endif %}
+        </section>
+
+        <section class="card ledger-card">
+            <div class="ledger-toolbar"><h2>My payments</h2></div>
+            {% if payments %}
+            <div class="table-responsive">
+                <table class="ledger-table">
+                    <thead><tr><th>Paid on</th><th>Period</th><th>Method</th><th class="num">Amount</th></tr></thead>
+                    <tbody>
+                    {% for p in payments %}
+                    <tr>
+                        <td class="nowrap">{{ p.payment_date }}</td>
+                        <td>{{ p.year }}-{{ p.quarter }}</td>
+                        <td>{{ p.payment_method or "—" }}</td>
+                        <td class="num">₱{{ "{:,.2f}".format(p.amount) }}</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state"><p>No payments recorded for you yet.</p></div>
+            {% endif %}
+        </section>
+
+        <section class="card ledger-card">
+            <div class="ledger-toolbar"><h2>Coming up</h2><a class="btn btn-secondary" href="{{ url_for('manage_events') }}">All meetings &amp; events</a></div>
+            {% if upcoming %}
+            <div class="table-responsive">
+                <table class="ledger-table">
+                    <thead><tr><th>When</th><th>What</th><th>Where</th></tr></thead>
+                    <tbody>
+                    {% for e in upcoming %}
+                    <tr><td class="nowrap">{{ when_text(e.starts_at) }}</td><td>{{ e.title }}</td><td>{{ e.location or "—" }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state"><p>Nothing scheduled right now.</p></div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

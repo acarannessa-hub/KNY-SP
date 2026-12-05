@@ -156,13 +156,14 @@ def password_reset(first_name, link, minutes):
     return subject, body
 
 
-def account_invite(first_name, link, email, role_label, hours):
+def account_invite(first_name, link, login_id, role_label, hours):
     subject = f"Your account on the {ORG_NAME} website"
     role = f" as {role_label}" if role_label else ""
     body = (
         f"Hi {first_name},\n\n"
         f"An account has been created for you{role} on the {ORG_NAME} website.\n\n"
-        f"Your login email: {email}\n\n"
+        f"You sign in with your membership ID: {login_id}\n"
+        "(Your email is only used if you ever forget your password.)\n\n"
         "To start, choose your own password with this link:\n\n"
         f"{link}\n\n"
         f"The link works once and expires in {hours} hours. If it expires, use "

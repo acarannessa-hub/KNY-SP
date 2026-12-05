@@ -4,23 +4,24 @@
 {% set nav_groups = [
     ("", [
         ("dashboard", "Overview", "home", ["dashboard"], True),
+        ("my_info", "My info", "users", ["my_info"], current_user.member is not none),
     ]),
     ("Finances", [
         ("financial_management", "Finance overview", "wallet", ["financial_management", "confirm_financial_import", "import_financial_records"], role in ["admin", "encoder", "viewer"]),
-        ("fundraising", "Fundraising", "trending-up", ["fundraising"], role in ["admin", "encoder"]),
-        ("sponsorships", "Sponsorships", "heart", ["sponsorships"], role in ["admin", "encoder"]),
-        ("membership_fees", "Membership fees", "receipt", ["membership_fees"], role in ["admin", "encoder"]),
-        ("expenses", "Expenses", "trending-down", ["expenses"], role in ["admin", "encoder"]),
+        ("fundraising", "Fundraising", "trending-up", ["fundraising"], True),
+        ("sponsorships", "Sponsorships", "heart", ["sponsorships"], True),
+        ("membership_fees", "Membership fees", "receipt", ["membership_fees"], True),
+        ("expenses", "Expenses", "trending-down", ["expenses"], True),
     ]),
     ("People", [
         ("manage_members", "Members", "users", ["manage_members"], role == "admin"),
         ("manage_users", "Portal accounts", "key", ["manage_users"], role == "admin"),
     ]),
     ("Communication", [
-        ("manage_events", "Meetings & events", "calendar", ["manage_events"], role == "admin"),
-        ("dues_reminders", "Dues reminders", "bell", ["dues_reminders"], role == "admin"),
-        ("send_warning", "Warnings", "alert", ["send_warning"], role == "admin"),
-        ("notifications", "Email history", "mail", ["notifications"], role == "admin"),
+        ("manage_events", "Meetings & events", "calendar", ["manage_events"], True),
+        ("dues_reminders", "Dues reminders", "bell", ["dues_reminders"], role in ["admin", "encoder"]),
+        ("send_warning", "Warnings", "alert", ["send_warning"], role in ["admin", "encoder"]),
+        ("notifications", "Email history", "mail", ["notifications"], role in ["admin", "encoder"]),
     ]),
     ("Records", [
         ("exports_page", "Exports", "download", ["exports_page"], True),
@@ -29,10 +30,10 @@
     ]),
 ] %}
 <header class="app-topbar">
-    <a class="app-brand" href="{{ url_for('dashboard') }}"><span class="app-brand-mark" aria-hidden="true">KNY</span><span>Kaya Natin! Youth</span></a>
     <button class="app-menu-button" type="button" aria-controls="app-sidebar" aria-expanded="false" data-sidebar-toggle>
         {{ icon("menu") }}<span class="sr-only">Open menu</span>
     </button>
+    <a class="app-brand" href="{{ url_for('dashboard') }}"><span class="app-brand-mark" aria-hidden="true">KNY</span><span>Kaya Natin! Youth</span></a>
 </header>
 <aside class="app-sidebar" id="app-sidebar" aria-label="Portal navigation">
     <div class="app-sidebar-head">

@@ -2466,3 +2466,17 @@ button.link-btn.link-danger:hover, button.link-btn.danger-link:hover { color: #9
 .attention-icon { background: var(--accent-soft); color: var(--accent); border-radius: 8px; }
 .ledger-card > .range-bar { margin: 0; }
 td input[type="checkbox"], td input[type="radio"] { min-width: 0; min-height: 0; width: 18px; height: 18px; padding: 0; }
+
+/* phones and tablets: the menu button sits at the top-left, beside the brand */
+@media (max-width: 960px) {
+    .app-topbar { justify-content: flex-start; gap: 10px; padding-left: 10px; }
+    .app-topbar .app-menu-button { order: -1; margin-left: 0; }
+}
+
+/* "My info": label / value list */
+.info-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 24px; margin: 12px 0 0; }
+.info-list dt { color: var(--ink-2); font-size: var(--type-meta); font-weight: 500; }
+.info-list dd { margin: 2px 0 0; font-weight: 600; }
+#m_org_role_other { margin-top: 8px; }
+.access-help ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: var(--type-meta); }
+.access-help li + li { margin-top: 2px; }

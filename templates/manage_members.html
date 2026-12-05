@@ -21,7 +21,7 @@
             <dl class="ledger-stats">
                 <div><dt>Active</dt><dd>{{ stats.active }}</dd></div>
                 <div><dt>With email</dt><dd>{{ stats.with_email }}</dd></div>
-                <div><dt>With login</dt><dd>{{ stats.with_login }}</dd></div>
+                <div><dt>With portal access</dt><dd>{{ stats.with_login }}</dd></div>
             </dl>
         </header>
 
@@ -50,7 +50,7 @@
             <div class="table-responsive">
                 <table class="ledger-table filterable" id="members-table">
                     <thead><tr>
-                        {% for heading in ["Name", "Membership ID", "Org role", "Email", "Login", "Status"] %}
+                        {% for heading in ["Name", "Membership ID", "Org role", "Email", "Access", "Status"] %}
                         <th data-kind="text"><button type="button" class="col-filter" aria-haspopup="true" aria-expanded="false">{{ heading }}<span class="caret" aria-hidden="true">▾</span></button></th>
                         {% endfor %}
                         <th class="actions-col"><span class="sr-only">Actions</span></th>
@@ -69,7 +69,7 @@
                         {% else %}
                         <td data-value=""><span class="empty">—</span></td>
                         {% endif %}
-                        <td data-value="{{ row.account.role|capitalize if row.account else '' }}">{% if row.account %}<span class="pill pill-role-{{ row.account.role }}">{{ row.account.role|capitalize }}</span>{% if row.account.status != "active" %} <span class="muted">(off)</span>{% endif %}{% else %}<span class="empty">—</span>{% endif %}</td>
+                        <td data-value="{{ row.account.role|capitalize if row.account and row.account.status == 'active' else 'No access' }}">{% if row.account and row.account.status == "active" %}<span class="pill pill-role-{{ row.account.role }}">{{ row.account.role|capitalize }}</span>{% else %}<span class="muted">No access</span>{% endif %}</td>
                         <td data-value="{{ m.status|capitalize }}"><span class="pill {{ 'pill-paid' if m.status == 'active' else 'pill-unpaid' }}">{{ m.status|capitalize }}</span></td>
                         <td class="row-actions"><button class="link-btn" type="button" data-member-edit>Edit</button></td>
                     </tr>
@@ -108,9 +108,12 @@
                     <input id="m_membership_id" name="membership_id" maxlength="64" required placeholder="e.g. KNYC-2026-014">
                 </div>
                 <div class="form-field">
-                    <label for="m_org_role">Organization role</label>
-                    <input id="m_org_role" name="org_role" maxlength="100" list="org-roles" value="Member">
-                    <datalist id="org-roles">{% for r in org_roles %}<option value="{{ r }}">{% endfor %}</datalist>
+                    <label for="m_org_role_choice">Organization role</label>
+                    <select id="m_org_role_choice" name="org_role_choice">
+                        {% for r in org_role_choices %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+                        <option value="Others">Others (specify)</option>
+                    </select>
+                    <input id="m_org_role_other" name="org_role_other" maxlength="100" placeholder="Type the role, e.g. Adviser" hidden aria-label="Organization role (others)">
                 </div>
                 <div class="form-field">
                     <label for="m_status">Status</label>
@@ -118,6 +121,20 @@
                         <option value="active">Active</option>
                         <option value="inactive">Inactive / archived</option>
                     </select>
+                </div>
+                <div class="form-field">
+                    <label for="m_access">Portal access</label>
+                    <select id="m_access" name="access">
+                        {% for value, label in access_choices.items() %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-field form-field-full access-help">
+                    <ul>
+                        <li><strong>Admin</strong>: everything.</li>
+                        <li><strong>Encoder</strong>: finances and communications.</li>
+                        <li><strong>Viewer</strong>: view only, especially their own info, and can request exports.</li>
+                    </ul>
+                    <small class="field-hint">Giving access emails them a link to set a password (uses the email below). They sign in with their membership ID.</small>
                 </div>
                 <div class="form-field form-field-full">
                     <label for="m_email">Email for notifications</label>
@@ -143,18 +160,33 @@
             var addUrl = "{{ url_for('add_member') }}";
             var editUrl = "{{ url_for('edit_member', member_id=0) }}".replace(/0\/edit$/, "__ID__/edit");
 
+            var roleChoice = document.getElementById("m_org_role_choice");
+            var roleOther = document.getElementById("m_org_role_other");
+            var knownRoles = Array.prototype.map.call(roleChoice.options, function (o) { return o.value; });
+            function syncRole() {
+                var other = roleChoice.value === "Others";
+                roleOther.hidden = !other;
+                roleOther.required = other;
+            }
+            roleChoice.addEventListener("change", function () { syncRole(); if (!roleOther.hidden) { roleOther.focus(); } });
+
             function open(values, id) {
                 form.reset();
                 Object.keys(values).forEach(function (key) {
                     if (form.elements[key]) { form.elements[key].value = values[key] || ""; }
                 });
+                var role = values.org_role || "Official member";
+                if (knownRoles.indexOf(role) >= 0 && role !== "Others") { roleChoice.value = role; roleOther.value = ""; }
+                else { roleChoice.value = "Others"; roleOther.value = role; }
+                form.elements.access.value = values.access || "none";
+                syncRole();
                 form.action = id ? editUrl.replace("__ID__", id) : addUrl;
                 document.getElementById("member-dialog-title").textContent = id ? "Edit member" : "Add member";
                 document.getElementById("member-submit").textContent = id ? "Save changes" : "Add member";
                 dialog.showModal();
                 form.elements.first_name.focus();
             }
-            document.querySelector("[data-member-add]").addEventListener("click", function () { open({ org_role: "Member", status: "active" }, null); });
+            document.querySelector("[data-member-add]").addEventListener("click", function () { open({ org_role: "Official member", status: "active", access: "none" }, null); });
             table.addEventListener("click", function (event) {
                 if (!event.target.closest("[data-member-edit]")) { return; }
                 var row = event.target.closest("tr");

@@ -110,7 +110,7 @@ def _email_link(profile, ip, link_for, minutes, kind, sent_by, role_label=""):
         return "failed"
     link = link_for(token)
     if kind == "account_invite":
-        subject, body = messages.account_invite(_first_name(profile), link, profile.email,
+        subject, body = messages.account_invite(_first_name(profile), link, profile.membership_id or profile.email,
                                                 role_label, minutes // 60)
     else:
         subject, body = messages.password_reset(_first_name(profile), link, minutes)

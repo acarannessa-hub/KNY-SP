@@ -84,9 +84,13 @@
                     <button type="button" class="link-btn" id="clear-filters" hidden>Clear filters</button>
                 </div>
                 <div class="toolbar-actions">
+                    {% if read_only %}
+                    <span class="muted">View only. Names of other people are hidden.</span>
+                    {% else %}
                     <a class="btn btn-secondary" href="{{ url_for('download_import_template', ledger_key=ledger_key) }}" download>Download template</a>
                     <button class="btn btn-secondary" type="button" data-open="import-dialog">Import file</button>
                     <button class="btn btn-primary" type="button" data-action="add">+ Add record</button>
+                    {% endif %}
                 </div>
             </div>
 
@@ -110,7 +114,7 @@
                                 <button type="button" class="col-filter" aria-haspopup="true" aria-expanded="false">{{ heading }}<span class="caret" aria-hidden="true">▾</span></button>
                             </th>
                             {% endfor %}
-                            <th class="actions-col"><span class="sr-only">Actions</span></th>
+                            {% if not read_only %}<th class="actions-col"><span class="sr-only">Actions</span></th>{% endif %}
                         </tr>
                     </thead>
                     <tbody>
@@ -127,10 +131,12 @@
                                 <td data-value=""><span class="empty">—</span></td>
                                 {% endif %}
                             {% endfor %}
+                            {% if not read_only %}
                             <td class="row-actions">
                                 <button class="link-btn" type="button" data-action="edit">Edit</button>
                                 <button class="link-btn link-danger" type="button" data-action="delete">Delete</button>
                             </td>
+                            {% endif %}
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -186,6 +192,7 @@
         {% endif %}
     </main>
 
+    {% if not read_only %}
     <!-- Add / edit -->
     <dialog id="record-dialog" class="ledger-dialog" aria-labelledby="record-dialog-title">
         <form method="POST" id="record-form" action="{{ add_url }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -262,6 +269,7 @@
             </footer>
         </form>
     </dialog>
+    {% endif %}
 
     <script>
         window.LEDGER = {
