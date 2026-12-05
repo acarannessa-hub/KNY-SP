@@ -11,6 +11,9 @@
     function openDialog(dialog) {
         if (typeof dialog.showModal === "function") { dialog.showModal(); }
         else { dialog.setAttribute("open", ""); }
+        // Start in the first field (not on the close button).
+        var first = dialog.querySelector(".dialog-body input:not([type=hidden]):not([disabled]), .dialog-body select, .dialog-body textarea, .dialog-footer .btn-primary, .dialog-footer .btn-danger");
+        if (first && first.offsetParent !== null) { first.focus(); }
     }
     function closeDialog(dialog) {
         if (typeof dialog.close === "function") { dialog.close(); }

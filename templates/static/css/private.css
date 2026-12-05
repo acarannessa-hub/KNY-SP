@@ -2493,3 +2493,36 @@ td input[type="checkbox"], td input[type="radio"] { min-width: 0; min-height: 0;
 .dialog-footer { padding: 14px 24px; }
 .dialog-body.form-grid { gap: 16px 18px; }
 .dialog-body .field-hint { margin-top: 6px; line-height: 1.45; }
+
+/* ---- dialogs placed inside table rows don't inherit the row's alignment or input sizing ---- */
+.ledger-dialog { text-align: left; white-space: normal; font-weight: 400; }
+.ledger-dialog .dialog-footer { text-align: right; }
+.ledger-dialog input, .ledger-dialog select, .ledger-dialog textarea { min-width: 0; }
+.ledger-dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.ledger-dialog select { width: 100%; min-height: 40px; padding: 8px 12px; }
+.ledger-dialog .inline-password-form input { flex: 1 1 220px; width: auto; height: 40px; }
+.ledger-dialog .dialog-x:focus:not(:focus-visible) { outline: none; }
+
+/* ---- dropdowns: one drawn arrow with room around it, same height as text boxes ---- */
+select:not([multiple]) {
+    -webkit-appearance: none; appearance: none;
+    min-height: 40px; padding: 8px 40px 8px 12px; line-height: 1.3;
+    background-color: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235b6170' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
+    cursor: pointer;
+}
+select:not([multiple]):hover { border-color: #b9b9c8; }
+select:not([multiple]):disabled { cursor: not-allowed; opacity: 0.6; }
+.quarter-picker select { width: auto; min-width: 110px; }
+
+/* ---- file pickers match the secondary button ---- */
+input[type="file"] { font-size: var(--type-ui); color: var(--ink-2); }
+input[type="file"]::file-selector-button {
+    margin-right: 12px; padding: 0 14px; height: 36px;
+    font: 600 var(--type-ui)/1 var(--ui-font); color: var(--ink);
+    background: var(--surface); border: 1px solid var(--hairline-2); border-radius: 8px; cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover { background: #f3f3f7; border-color: #c4c4d0; }
+.ledger-dialog .inline-password-form { flex-direction: row; align-items: center; max-height: none; }
+.ledger-dialog .inline-password-form input { flex: 1 1 220px; height: 40px; }
