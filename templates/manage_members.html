@@ -122,24 +122,17 @@
                         <option value="inactive">Inactive / archived</option>
                     </select>
                 </div>
-                <div class="form-field">
-                    <label for="m_access">Portal access</label>
-                    <select id="m_access" name="access">
-                        {% for value, label in access_choices.items() %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
-                    </select>
-                </div>
-                <div class="form-field form-field-full access-help">
-                    <ul>
-                        <li><strong>Admin</strong>: everything.</li>
-                        <li><strong>Encoder</strong>: finances and communications.</li>
-                        <li><strong>Viewer</strong>: view only, especially their own info, and can request exports.</li>
-                    </ul>
-                    <small class="field-hint">Giving access emails them a link to set a password (uses the email below). They sign in with their membership ID.</small>
-                </div>
                 <div class="form-field form-field-full">
                     <label for="m_email">Email for notifications</label>
                     <input id="m_email" name="email" type="email" maxlength="254" placeholder="name@example.com">
                     <small class="field-hint">Dues reminders, meeting/event reminders and notices go here. If left blank and the member has a login, their login email is used.</small>
+                </div>
+                <div class="form-field form-field-full">
+                    <label for="m_access">Portal access</label>
+                    <select id="m_access" name="access" aria-describedby="m_access_help">
+                        {% for value, label in access_choices.items() %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                    <small class="field-hint" id="m_access_help"></small>
                 </div>
             </div>
             <footer class="dialog-footer">
@@ -170,16 +163,33 @@
             }
             roleChoice.addEventListener("change", function () { syncRole(); if (!roleOther.hidden) { roleOther.focus(); } });
 
+            var accessSelect = document.getElementById("m_access");
+            var accessHelp = document.getElementById("m_access_help");
+            var accessText = {
+                none: "Can't sign in to the portal. Notices still go to their email.",
+                viewer: "View only: their own info, finances without other people's names, meetings and events. Can request exports.",
+                encoder: "Finances (add, edit, import) and communications (meetings, events, reminders, warnings).",
+                admin: "Everything, including members, portal access, export approvals, backups and the audit log."
+            };
+            function syncAccess() {
+                var text = accessText[accessSelect.value] || "";
+                if (accessSelect.value !== "none") { text += " Signs in with their membership ID; new access emails a link to set a password."; }
+                accessHelp.textContent = text;
+            }
+            accessSelect.addEventListener("change", syncAccess);
+
             function open(values, id) {
                 form.reset();
                 Object.keys(values).forEach(function (key) {
                     if (form.elements[key]) { form.elements[key].value = values[key] || ""; }
                 });
                 var role = values.org_role || "Official member";
+                if (role === "Member") { role = "Official member"; }   // the old default
                 if (knownRoles.indexOf(role) >= 0 && role !== "Others") { roleChoice.value = role; roleOther.value = ""; }
                 else { roleChoice.value = "Others"; roleOther.value = role; }
                 form.elements.access.value = values.access || "none";
                 syncRole();
+                syncAccess();
                 form.action = id ? editUrl.replace("__ID__", id) : addUrl;
                 document.getElementById("member-dialog-title").textContent = id ? "Edit member" : "Add member";
                 document.getElementById("member-submit").textContent = id ? "Save changes" : "Add member";

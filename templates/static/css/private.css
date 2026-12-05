@@ -2480,3 +2480,16 @@ td input[type="checkbox"], td input[type="radio"] { min-width: 0; min-height: 0;
 #m_org_role_other { margin-top: 8px; }
 .access-help ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: var(--type-meta); }
 .access-help li + li { margin-top: 2px; }
+
+/* dialogs: roomier, with a thin quiet scrollbar only when the content needs it */
+.ledger-dialog { max-height: calc(100vh - 32px); overflow: hidden; }
+.ledger-dialog form { max-height: calc(100vh - 32px); }
+.dialog-header { padding: 18px 24px; }
+.dialog-body { padding: 20px 24px 24px; scrollbar-width: thin; scrollbar-color: #cfcfdb transparent; overscroll-behavior: contain; }
+.dialog-body::-webkit-scrollbar { width: 10px; }
+.dialog-body::-webkit-scrollbar-track { background: transparent; }
+.dialog-body::-webkit-scrollbar-thumb { background: #d6d6e0; border-radius: 999px; border: 3px solid #fff; }
+.dialog-body::-webkit-scrollbar-thumb:hover { background: #b9b9c8; }
+.dialog-footer { padding: 14px 24px; }
+.dialog-body.form-grid { gap: 16px 18px; }
+.dialog-body .field-hint { margin-top: 6px; line-height: 1.45; }
